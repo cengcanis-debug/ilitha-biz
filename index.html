@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilitha Biz — Privacy-first business &amp; jobs</title>
+<style>
+  :root{--green:#0E5B4A;--green-l:#3E8E7E;--gold:#F2B705;--ink:#12150F;--paper:#F6F6F4;--card:#FFFFFF;--line:#E4E4DE;--muted:#6B7268;--red:#B3261E}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:linear-gradient(160deg,#0B2E26 0%,#123F33 40%,#0E5B4A 100%);min-height:100vh;padding:28px 16px;color:var(--ink)}
+  .wrap{max-width:1100px;margin:0 auto;display:flex;gap:32px;flex-wrap:wrap;justify-content:center}
+  .intro{flex:1 1 320px;color:#EAF4F0;max-width:420px;padding-top:24px}
+  .intro h1{font-size:2.1rem;line-height:1.15;margin-bottom:12px}
+  .intro h1 span{color:var(--gold)}
+  .intro p{color:#BFD8D1;line-height:1.6;margin-bottom:14px}
+  .pledge{background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.4);border-radius:14px;padding:14px 16px;color:#FBEBC2;font-size:.92rem}
+  .legend{margin-top:18px;font-size:.82rem;color:#9FC2B8;line-height:1.8}
+  .legend b{color:#EAF4F0}
+  .langbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .langbar button{font-size:.72rem;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#EAF4F0;border:1px solid rgba(255,255,255,.28);cursor:pointer;transition:.15s}
+  .langbar button:hover{background:rgba(242,183,5,.25)}
+  .langbar button.on{background:var(--gold);color:#3A2E00;font-weight:700;border-color:var(--gold)}
+  .phone{width:390px;height:780px;background:var(--paper);border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;position:relative;display:flex;flex-direction:column;flex:0 0 auto}
+  .status{background:var(--green);color:#fff;font-size:.72rem;display:flex;justify-content:space-between;padding:10px 22px 6px}
+  .appbar{background:var(--green);color:#fff;padding:10px 18px 16px;display:flex;align-items:center;gap:10px}
+  .appbar .shield{font-size:1.25rem}
+  .appbar h2{font-size:1.12rem;font-weight:700;flex:1}
+  .appbar .icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:34px;height:34px;font-size:1rem;cursor:pointer}
+  .content{flex:1;overflow-y:auto;padding:14px 16px 20px;scroll-behavior:smooth}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .bottomnav{display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 4px 12px}
+  .bottomnav button{flex:1;background:none;border:none;padding:6px 2px;font-size:.66rem;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+  .bottomnav button .ic{font-size:1.15rem}
+  .bottomnav button.active{color:var(--green);font-weight:700;background:#EAF2EF}
+  .search{width:100%;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);font-size:.9rem;margin:4px 0 12px;background:#fff}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px}
+  .chip{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.76rem;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;transition:box-shadow .15s}
+  .card:hover{box-shadow:0 6px 18px rgba(14,91,74,.12)}
+  .card .row{display:flex;align-items:center;gap:8px}
+  .card h3{font-size:.98rem;flex:1}
+  .tag{font-size:.62rem;padding:3px 9px;border-radius:999px;background:#EAF2EF;color:var(--green);font-weight:600}
+  .tag.gold{background:#FDF3D4;color:#8A6A02}
+  .tag.grey{background:#EFEFEB;color:var(--muted)}
+  .tag.red{background:#FBE9E7;color:var(--red)}
+  .sub{color:var(--muted);font-size:.78rem;margin:3px 0}
+  .stars{color:#C79400;font-size:.78rem}
+  .promo{color:var(--green);font-size:.78rem;margin-top:5px;font-weight:600}
+  .btn{display:block;width:100%;padding:12px;border-radius:14px;border:none;background:var(--green);color:#fff;font-size:.92rem;font-weight:700;cursor:pointer;margin:8px 0}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.out{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .btn.gold{background:var(--gold);color:#3A2E00}
+  .btn.danger{background:var(--red)}
+  .banner{background:#E3F0EB;border:1px solid #B7D8CC;border-radius:14px;padding:11px 13px;font-size:.78rem;line-height:1.5;margin:8px 0}
+  .banner.gold{background:#FDF3D4;border-color:#EED98F}
+  .banner.red{background:#FBE9E7;border-color:#E5B3AD}
+  .section-title{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px}
+  .progress{height:6px;background:#E2E2DC;border-radius:999px;margin:10px 0 16px;overflow:hidden}
+  .progress .fill{height:100%;background:var(--green);border-radius:999px;transition:width .4s}
+  .field-row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .field-row .lbl{flex:1}
+  .field-row .lbl b{font-size:.86rem;display:block}
+  .field-row .lbl small{font-family:monospace;color:var(--muted);font-size:.72rem}
+  .switch{position:relative;width:44px;height:25px;background:#CCC;border-radius:999px;cursor:pointer;transition:.2s;flex:0 0 auto}
+  .switch.on{background:var(--green)}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;background:#fff;border-radius:50%;transition:.2s}
+  .switch.on::after{left:22px}
+  .checkrow{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+  .check{width:22px;height:22px;border:2px solid var(--green);border-radius:6px;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
+  .check.on{background:var(--green)}
+  .steps{display:flex;justify-content:space-between;margin:2px 0 8px;font-size:.68rem;color:var(--muted)}
+  .steps b{color:var(--green)}
+  .spin{width:52px;height:52px;border:5px solid #D9E8E2;border-top-color:var(--green);border-radius:50%;margin:28px auto;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .code{font-family:monospace;font-size:1.55rem;font-weight:800;letter-spacing:.08em;text-align:center;background:#EAF2EF;border-radius:14px;padding:14px;margin:10px 0;color:var(--green)}
+  .ok-card{background:#E3F0EB;border:1px solid #B7D8CC;border-radius:16px;padding:14px;margin:10px 0}
+  .ok-card h3{font-size:.95rem;color:var(--green)}
+  .cond{display:flex;gap:8px;font-size:.76rem;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .cond .n{color:var(--green);font-weight:800;flex:0 0 auto}
+  .log{font-family:monospace;font-size:.68rem;color:var(--muted);background:#EFEFEB;border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.5}
+  .mask-toggle{display:flex;gap:8px;margin:8px 0}
+  .mask-toggle button{flex:1;padding:9px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:.78rem;cursor:pointer}
+  .mask-toggle button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#22312B;color:#fff;padding:11px 18px;border-radius:12px;font-size:.8rem;opacity:0;transition:.3s;pointer-events:none;max-width:320px;text-align:center;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:absolute;inset:0;background:rgba(10,25,20,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:22px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:18px;padding:18px;max-height:75%;overflow-y:auto;width:100%}
+  .modal pre{font-family:monospace;font-size:.66rem;white-space:pre-wrap;word-break:break-all;background:#F2F2EE;border-radius:10px;padding:10px;margin:8px 0}
+  .qr{display:block;width:150px;height:150px;margin:10px auto;border-radius:12px;border:1px solid var(--line)}
+
+  .big-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:20px 18px;border-radius:20px;border:none;background:var(--green);color:#fff;cursor:pointer;margin:12px 0;text-align:left;box-shadow:0 6px 16px rgba(14,91,74,.18)}
+  .big-btn .b-ic{font-size:1.5rem;line-height:1}
+  .big-btn .b-t{font-size:1.12rem;font-weight:800;margin-top:6px}
+  .big-btn .b-s{font-size:.75rem;font-weight:500;opacity:.88}
+  .big-btn.gold{background:var(--gold);color:#3A2E00}
+  .big-btn.out{background:#fff;color:var(--green);border:2px solid var(--green)}
+  .home-wrap{padding-top:10px}
+  .vault-actions{display:flex;gap:8px}
+  .vault-actions .btn{flex:1}
+  .doc-actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+  .doc-actions .btn{width:auto;margin:0;padding:8px 14px;font-size:.76rem}
+  .protect{position:relative;user-select:none;-webkit-user-select:none}
+  .protect .veil{position:absolute;inset:0;background:#0B2E26;color:#EAF4F0;display:none;align-items:center;justify-content:center;border-radius:14px;font-size:.78rem;text-align:center;padding:12px;z-index:5}
+  .protect.covered .veil{display:flex}
+  .coach-q{font-size:1rem;font-weight:800;margin:4px 0 8px}
+  .ad-actions{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+  .ad-actions .btn{flex:1;width:auto;margin:0;min-height:44px;padding:10px 8px;font-size:.78rem}
+  .ad-preview{border:1px solid #dbe9e2;border-radius:14px;background:#f8fcf9;padding:13px;margin-top:10px}
+  .ad-preview .preview-label{color:#0C5A46;font-size:.68rem;letter-spacing:.08em;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+  .ad-account{display:flex;gap:8px;align-items:center;margin:10px 0;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .ad-account input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:.82rem}
+  .ad-account .btn{width:auto;margin:0;padding:8px 10px;font-size:.74rem}
+  .coach-ta{width:100%;padding:10px;border-radius:12px;border:1.5px solid var(--line);font-size:.9rem;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="intro">
+    <h1>Ilitha <span>Biz</span><br>Privacy-first business &amp; jobs</h1>
+    <p style="font-size:.75rem;opacity:.75;margin-top:-6px">© 2026 Siseko Cengcani / Ilitha FinTech Operations.</p>
+    <p data-i18n="intro_text">Find a job, practise interviews and keep your documents in a private, encrypted vault on your phone. Your data stays on your device — shared only when you say so.</p>
+    <div class="pledge">🛡️ <b data-i18n="pledge_title">Your data stays on your device. Always.</b><br><span data-i18n="pledge_body">Shared only when you say so — masked until you authorise otherwise.</span></div>
+    <div class="langbar" id="introLangs"></div>
+  </div>
+
+  <!-- ================= PHONE ================= -->
+  <div class="phone">
+    <div class="status"><span>09:41</span><span>●●●○ 🔋 82%</span></div>
+    <div class="appbar">
+      <span class="shield">🛡️</span>
+      <h2 id="appTitle" style="font-size:.95rem;line-height:1.25">Ilitha Biz — Privacy-first business &amp; jobs</h2>
+      <button class="icon-btn" onclick="go('settings')" title="Settings">⚙️</button>
+    </div>
+
+    <div class="content">
+
+      <div class="screen active" id="scr-home">
+        <div class="home-wrap">
+          <button class="big-btn" onclick="go('jobs')"><span class="b-ic">💼</span><span class="b-t" data-i18n="home_find_job">Find a Job</span><span class="b-s" data-i18n="home_find_job_sub">Browse jobs, filter, apply</span></button>
+          <button class="big-btn gold" onclick="go('coach')"><span class="b-ic">🎤</span><span class="b-t" data-i18n="home_practice">Practice Interview</span><span class="b-s" data-i18n="home_practice_sub">Practise answers · get your Coach Score</span></button>
+          <button class="big-btn" onclick="go('vault')"><span class="b-ic">🗂️</span><span class="b-t" data-i18n="home_docs">My Documents</span><span class="b-s" data-i18n="home_docs_sub">Your private document vault</span></button>
+          <div class="banner">🛡️ <span data-i18n="pledge_title">Your data stays on your device. Always.</span></div>
+        </div>
+      </div>
+
+      <div class="screen" id="scr-directory">
+        <input class="search" id="dirSearch" data-i18n-ph="search_business" placeholder="Search businesses…" oninput="renderDirectory()">
+        <div class="chips" id="catChips"></div>
+        <div class="chips" id="provChips"></div>
+        <div id="dirList"></div>
+      </div>
+
+      <div class="screen" id="scr-biz">
+        <button class="btn out" onclick="go('directory')">← <span data-i18n="back_btn">Back</span></button>
+        <div id="bizDetail"></div>
+      </div>
+
+      <div class="screen" id="scr-jobs">
+        <input class="search" id="jobSearch" data-i18n-ph="search_jobs" placeholder="Search jobs…" oninput="renderJobs()">
+        <div class="chips" id="typeChips"></div>
+        <div class="chips" id="jobProvChips"></div>
+        <label style="font-size:.8rem;display:flex;align-items:center;gap:8px;margin:2px 0 8px">
+          <input type="checkbox" id="remoteOnly" onchange="renderJobs()"> <span data-i18n="remote_only">Remote only</span>
+        </label>
+        <div id="jobList"></div>
+      </div>
+
+      <div class="screen" id="scr-job">
+        <button class="btn out" onclick="go('jobs')">← <span data-i18n="back_btn">Back</span></button>
+        <div id="jobDetail"></div>
+      </div>
+
+      <div class="screen" id="scr-apply">
+        <div class="steps"><span id="stp1"><b>1 Share</b></span><span id="stp2">2 Consent</span><span id="stp3">3 Send</span><span id="stp4">4 Done</span></div>
+        <div class="progress"><div class="fill" id="applyFill" style="width:25%"></div></div>
+        <div id="applyJobLine" class="sub"></div>
+
+        <div id="applyStep1">
+          <div class="section-title" data-i18n="choose_share_t">Choose what to share</div>
+          <div class="banner" data-i18n="choose_share">Only the fields you tick are sent to this employer. Everything else stays private on your device.</div>
+          <div id="fieldToggles"></div>
+          <button class="btn" onclick="applyGoConsent()" data-i18n="continue_btn">Continue</button>
+        </div>
+
+        <div id="applyStep2" style="display:none">
+          <div class="section-title" data-i18n="step2">2 Your consent</div>
+          <div class="banner"><b data-i18n="purpose_t">Purpose:</b> <span data-i18n="purpose_body">assessing your suitability for this vacancy. The employer receives only the fields you selected.</span></div>
+          <div class="banner gold"><b data-i18n="retention_t">Retention:</b> <span data-i18n="retention_body">your information is not retained on BizConnect servers after transmission. It goes directly to the employer.</span></div>
+          <div class="section-title" data-i18n="info_shared">Information to be shared</div>
+          <div class="chips" id="consentFields"></div>
+          <div class="section-title" data-i18n="employer_sees">What the employer will see</div>
+          <div class="banner">🛡️ <span data-i18n="employer_sees_note">This is exactly how your information appears before you authorise full release — contact details stay masked.</span></div>
+          <div id="employerPreview"></div>
+          <div class="checkrow">
+            <div class="check" id="consentBox" onclick="toggleConsent()">✓</div>
+            <div style="font-size:.82rem;line-height:1.5" data-i18n="consent_cb">I consent to sharing the selected information with this employer for this purpose only.</div>
+          </div>
+          <button class="btn" id="shareBtn" disabled onclick="applySubmit()">🔒 <span data-i18n="share_now">Encrypt &amp; send</span></button>
+          <button class="btn out" onclick="applyBackToFields()" data-i18n="back_btn">Back</button>
+        </div>
+
+        <div id="applyStep3" style="display:none">
+          <div class="section-title" data-i18n="step3">3 Encrypting &amp; sending</div>
+          <div class="spin"></div>
+          <div style="text-align:center;font-size:.9rem;font-weight:600" id="progressLabel">Encrypting on device…</div>
+          <div class="banner gold" style="margin-top:20px">🛡️ <span data-i18n="antiscreenshot">Anti-screenshot protection is active on this screen.</span></div>
+        </div>
+
+        <div id="applyStep4" style="display:none">
+          <div class="section-title" data-i18n="step4">Application sent ✓</div>
+          <div class="sub" data-i18n="confirm_code">Confirmation code</div>
+          <div class="code" id="confirmCode">BZ-0000</div>
+          <div class="section-title" data-i18n="info_shared">Information shared</div>
+          <div class="chips" id="sharedSummary"></div>
+          <div class="chips"><span class="tag gold" data-i18n="not_retained">NOT RETAINED BY BIZCONNECT</span></div>
+          <div class="section-title" data-i18n="what_next">What happens next</div>
+          <div class="sub" data-i18n="what_next_body">The employer sees your information masked until you authorise full release, they request contact unlocking, or you both agree to connect.</div>
+          <button class="btn" onclick="go('compliance')" data-i18n="view_history">View sharing history</button>
+          <button class="btn out" onclick="go('jobs')" data-i18n="done_btn">Done</button>
+        </div>
+      </div>
+
+      <div class="screen" id="scr-coach">
+        <button class="btn out" onclick="go('home')">← <span data-i18n="back_btn">Back</span></button>
+        <div class="section-title" data-i18n="coach_title">Practice Interview</div>
+        <div class="banner gold"><b>Trains youth to be Interview Ready — to PASS the interview. Job skills are trained by employer on the job.</b></div>
+        <div id="coachBody"></div>
+      </div>
+
+      <div class="screen" id="scr-vault">
+        <button class="btn out" onclick="go('home')">← <span data-i18n="back_btn">Back</span></button>
+        <div class="section-title" data-i18n="vault_title">My Documents</div>
+        <div class="banner">🛡️ <span data-i18n="vault_note">Documents are encrypted on your device. Nothing is uploaded to a server. Not shared unless you switch Share on.</span></div>
+        <div class="banner gold">📄 <span data-i18n="vault_rules">PDF, JPG or PNG · max 5 MB per document</span></div>
+        <div id="vaultList"></div>
+        <div class="section-title" data-i18n="vault_upload">Upload a document</div>
+        <div class="chips" id="docTypeChips"></div>
+        <div id="matricResultRow" style="display:none">
+          <label style="font-size:.78rem;display:block;margin:4px 0">Result on certificate (shown masked to employers)
+            <select id="matricResult" style="width:100%;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:#fff;margin-top:4px;font-family:inherit">
+              <option value="">Not shared</option><option value="Pass">Pass</option>
+            </select>
+          </label>
+        </div>
+        <div class="vault-actions">
+          <button class="btn" onclick="document.getElementById('docFile').click()">📁 <span data-i18n="vault_choose">Choose file</span></button>
+          <button class="btn gold" onclick="document.getElementById('docCam').click()">📷 <span data-i18n="vault_camera">Take photo</span></button>
+        </div>
+        <input type="file" id="docFile" accept="application/pdf,image/jpeg,image/png" style="display:none" onchange="vaultFileChosen(this)">
+        <input type="file" id="docCam" accept="image/*" capture="environment" style="display:none" onchange="vaultFileChosen(this)">
+      </div>
+
+      <div class="screen" id="scr-docview">
+        <button class="btn out" onclick="closeDocViewer()">← <span data-i18n="back_btn">Back</span></button>
+        <div class="banner gold">🔒 <span data-i18n="docview_protect">Protected view — screenshots are blocked in the Android app (FLAG_SECURE).</span></div>
+        <div id="docViewer" class="protect" oncontextmenu="return false"></div>
+      </div>
+
+      <div class="screen" id="scr-talent">
+        <div class="banner">🛡️ <b data-i18n="privacy_protected_t">Privacy-protected profiles</b> — <span data-i18n="privacy_protected">businesses search skills, never personal data.</span></div>
+        <input class="search" id="talentSearch" data-i18n-ph="search_skills" placeholder="Search skills…" oninput="renderTalent()">
+        <div id="talentList"></div>
+      </div>
+
+      <div class="screen" id="scr-dash">
+        <div class="mask-toggle">
+          <button id="m_strict" onclick="setMaskMode('strict')" data-i18n="mask_strict">Employer (strict)</button>
+          <button class="on" id="m_employer" onclick="setMaskMode('employer')" data-i18n="mask_standard">Standard</button>
+          <button id="m_revealed" onclick="setMaskMode('revealed')" data-i18n="mask_revealed">Authorised reveal</button>
+        </div>
+        <div class="chips">
+          <span class="chip on" id="tabAds" onclick="dashTab('ads')" data-i18n="tab_ads">Ads</span>
+          <span class="chip" id="tabJobs" onclick="dashTab('jobs')" data-i18n="tab_jobs">Jobs</span>
+          <span class="chip" id="tabApps" onclick="dashTab('apps')" data-i18n="tab_apps">Applications</span>
+          <span class="chip" id="tabPay" onclick="dashTab('pay')" data-i18n="tab_payments">Payments</span>
+        </div>
+        <div id="dashBody"></div>
+      </div>
+
+      <div class="screen" id="scr-compliance">
+        <div class="ok-card">
+          <h3>✅ <span data-i18n="popia_status">POPIA status: Compliant</span></h3>
+          <div class="sub" data-i18n="popia_sub">All eight conditions for lawful processing are addressed.</div>
+        </div>
+        <div class="section-title" data-i18n="conditions">Conditions for lawful processing</div>
+        <div id="condList"></div>
+        <div class="section-title" data-i18n="active_consents">Active consents</div>
+        <div id="consentList"><div class="sub" data-i18n="no_consents">No active consents</div></div>
+        <div class="section-title" data-i18n="shared_history">Shared information history</div>
+        <div id="historyList"><div class="sub" data-i18n="no_history">Nothing shared yet</div></div>
+        <div class="section-title" data-i18n="audit_log">Consent audit log</div>
+        <div id="auditList"><div class="sub">Empty</div></div>
+        <div class="section-title" data-i18n="security_layers">Security layers — stateless tokens</div>
+        <div class="banner" data-i18n="token_note">Every value outside the encrypted vault becomes a device-keyed, one-way token. Tokens are stateless — nothing can reverse them off-device.</div>
+        <div id="tokenList"></div>
+        <div class="section-title" data-i18n="rights">Your data subject rights</div>
+        <button class="btn out" onclick="exportData()">📄 <span data-i18n="export_data">Export my data (access request)</span></button>
+        <button class="btn danger" onclick="confirmDelete()">🗑️ <span data-i18n="delete_all">Delete all my data</span></button>
+      </div>
+
+      <div class="screen" id="scr-settings">
+        <div class="section-title" data-i18n="language_label">Language / Taal / Ulimi</div>
+        <div class="langbar" id="settingsLangs"></div>
+        <div class="sub" data-i18n="language_note">Tap a language — the entire interface switches instantly.</div>
+        <div class="section-title" data-i18n="security_privacy">Security &amp; privacy</div>
+        <div class="card"><div class="row"><h3 data-i18n="biometric">Biometric login</h3><div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="sub" data-i18n="biometric_desc">Unlock the app with fingerprint or face.</div></div>
+        <div class="card"><div class="row"><h3 data-i18n="anti_screenshot">Anti-screenshot protection</h3><div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="sub" data-i18n="anti_screenshot_desc">Block screenshots on sensitive screens.</div></div>
+        <div class="section-title" data-i18n="get_the_app">Get the app</div>
+        <button class="btn gold" onclick="window.location.href='download.html'" data-i18n="download_apk">⬇ Download / QR code</button>
+        <div class="section-title" data-i18n="privacy_notice">Privacy notice</div>
+        <div class="banner" data-i18n="privacy_body">The platform collects the minimum data needed and never stores personal information on central servers. Your CV, ID and contact details stay encrypted on your device.</div>
+        <div class="section-title" data-i18n="legal_notice">Ownership &amp; licence</div>
+        <div class="banner gold">© 2026 <b>Siseko Cengcani</b> / Ilitha FinTech Operations. <span data-i18n="legal_body">All rights reserved. Solely leased to Ilitha FinTech Operations. Revenue is collected by Siseko Cengcani Innovation until agreements are in place. Unlawful copying, use or distribution is prohibited and may be prosecuted under the South African Copyright Act 98 of 1978.</span></div>
+        <div class="sub" style="text-align:center;margin:10px 0">An Ilitha FinTech Enterprise Solution · <a href="https://ilithafintech.co.za" style="color:#0E5B4A;font-weight:600;text-decoration:underline">← Back to Ilitha FinTech Operations</a></div>
+        <div class="sub" style="text-align:center;margin:16px 0">Version 0.3.0 · Ilitha Biz</div>
+      </div>
+
+    </div>
+
+    <div class="bottomnav" id="bottomNav">
+      <button class="active" data-scr="home" onclick="go('home')"><span class="ic">🏠</span><span data-i18n="nav_home">Home</span></button>
+      <button data-scr="directory" onclick="go('directory')"><span class="ic">🏢</span><span data-i18n="nav_directory">Directory</span></button>
+      <button data-scr="talent" onclick="go('talent')"><span class="ic">👥</span><span data-i18n="nav_talent">Talent</span></button>
+      <button data-scr="dash" onclick="go('dash')"><span class="ic">📊</span><span data-i18n="nav_business">Business</span></button>
+      <button data-scr="compliance" onclick="go('compliance')"><span class="ic">🛡️</span><span data-i18n="nav_compliance">Compliance</span></button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="modal">
+      <div class="box">
+        <h3 id="modalTitle" style="margin-bottom:8px"></h3>
+        <div id="modalBody"></div>
+        <button class="btn" onclick="closeModal()" data-i18n="close_btn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================ i18n — WORKING LANGUAGE SWITCHER ============================ */
+const _mem={};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return _mem[k]!==undefined?_mem[k]:null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){_mem[k]=v}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){delete _mem[k]}}
+function esc(s){ return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function L10N(key,fb){ const v=I18N[LANG]&&I18N[LANG][key]; return (v!==undefined&&v!==null&&v!=="")?v:(fb!==undefined?fb:key); }
+let LANG = lsGet("bz_lang") || "en";
+const I18N = {
+  en: {
+    intro_text:"Find a job, practise interviews and keep your documents in a private, encrypted vault on your phone. Your data stays on your device — shared only when you say so.",
+    home_find_job:"Find a Job", home_find_job_sub:"Browse jobs, filter, apply", home_practice:"Practice Interview", home_practice_sub:"Practise answers · get your Coach Score", home_docs:"My Documents", home_docs_sub:"Your private document vault",
+    nav_home:"Home", nav_directory:"Directory", nav_talent:"Talent", nav_business:"Business", nav_compliance:"Compliance",
+    coach_title:"Practice Interview", coach_score:"Coach Score", coach_get:"Get my Coach Score", coach_privacy:"Answers never leave your device. Coach Score is a practice guide, not an official assessment.",
+    vault_title:"My Documents", vault_note:"Documents are encrypted on your device. Nothing is uploaded to a server. Not shared unless you switch Share on.", vault_rules:"PDF, JPG or PNG · max 5 MB per document", vault_upload:"Upload a document", vault_choose:"Choose file", vault_camera:"Take photo", vault_share:"Share with employer", vault_view:"View", vault_delete:"Delete", vault_empty:"No documents yet. Upload your SA ID copy, CV, matric certificate or proof of address — it stays encrypted on this device.", docview_protect:"Protected view — screenshots are blocked in the Android app (FLAG_SECURE).",
+    pledge_title:"Your data stays on your device. Always.", pledge_body:"Shared only when you say so — hidden until you authorise.",
+    search_business:"Search businesses…", search_jobs:"Search jobs…", search_skills:"Search skills…", back_btn:"Back", remote_only:"Remote only", save_job:"Save job",
+    choose_share_t:"Choose what to share", choose_share:"Only the fields you tick are sent to the employer. Everything else stays hidden.",
+    employer_sees:"What the employer will see", employer_sees_note:"This is exactly how your information appears before you grant full reveal.",
+    purpose_t:"Purpose:", purpose_body:"suitability for this vacancy. The employer receives only masked data.",
+    retention_t:"Retention:", retention_body:"your information is not kept on servers after sending",
+    mask_strict:"Employer (strict)", mask_standard:"Standard", mask_revealed:"Authorised reveal",
+    what_next:"What happens next", what_next_body:"The employer sees your information hidden until you authorise, and it is wiped from the app after sending.",
+    step2:"2 Your consent", step3:"3 Encrypt and send", step4:"Application sent \u2713", share_now:"Encrypt and send", not_retained:"NOT RETAINED",
+    consent_cb:"I consent to the selected information being shared with this employer for this application.",
+    consent_checkbox:"I consent to the selected information being shared with this employer for this application.",
+    conditions:"Conditions for lawful processing", apply_now:"Apply now", continue_btn:"Continue", done_btn:"Done", close_btn:"Close", withdraw:"Withdraw",
+    info_shared:"Information shared", application_ready:"Application ready", application_error:"Something went wrong", email_only:"Email only", phone_only:"Phone only", email_and_phone:"Email and phone", cover_note:"Cover note", phone_hint:"Only shared with your consent.", letter_btn:"Download letter",
+    bursary:"Bursaries", learnership:"Learnerships", internships:"Internships", short_courses:"Short courses", download_more:"Get the app to see more",
+    share_token:"Share token", token_validity:"Single-use · device-bound · 30 minutes", view_history:"History", no_history:"Nothing shared yet", export_data:"Export my data", delete_all:"Delete all my data",
+    directory_sort:"Sort", new_first:"Newest first", a_z:"A–Z", distance:"Distance", rating:"Rating", price_range:"Price", core_services:"Core services", add_core_service:"Add", trial_until:"Trial until", remove:"Remove",
+    allow_always:"Always allow", allow_once:"Allow once", decline:"Decline", consent_apply_msg:"I consent to the selected fields being shared with this employer for this vacancy.", consent_choose_msg:"I consent to the selected fields being shared with this business.", consent_off:"Consent is off — nothing is shared.", consent_saved:"Consent saved", share_with:"Share with", sent_wiped:"Sent · wiped from device",
+    save_success:"Saved", save_error:"Could not save", login:"Sign in", password:"Password", website:"Website", payment_history:"Payment history", add_payment:"Add payment", choose_plan:"Choose a plan", no_plan:"No plan yet", start_now:"Start now",
+    estimated_revenue:"Estimated revenue", payments:"Payments", no_payments:"No payments yet", make_payment:"Make payment", reference:"Reference",
+    payment_hub:"Payment Hub", choose_product:"Choose a product", invoice:"Pro-forma invoice", pay_details:"Payment details", confirm_payment:"Payment confirmation", pay_eft:"Pay by EFT",
+    help_others_find_work:"Help someone find work", legal_notice:"Ownership and licence", legal_body:"All rights reserved. Exclusively leased to Ilitha FinTech Operations.",
+    privacy_notice:"Privacy notice", privacy_body:"The platform collects minimal data and never stores personal information on servers.",
+    security_privacy:"Security and privacy", security_layers:"Security layers — stateless tokens", token_note:"Every value outside the vault becomes a device-bound, single-use token.",
+    anti_screenshot:"Anti-screenshot", anti_screenshot_desc:"Blocks screenshots on sensitive screens.", antiscreenshot:"Anti-screenshot protection is active.",
+    biometric:"Biometric sign-in", biometric_desc:"Unlock with fingerprint or face.", confirm_code:"Confirmation code", active_consents:"Active consents", no_consents:"No active consents", audit_log:"Consent audit log",
+    popia_status:"POPIA status: Compliant", popia_sub:"All eight conditions are addressed.", rights:"Your rights as a data subject",
+    privacy_protected_t:"Privacy-protected profiles", privacy_protected:"businesses search skills, never personal data.",
+    language_label:"Taal / Language / Ulimi", language_note:"Type a language — the whole interface switches instantly.",
+    all:"All", all_provinces:"All provinces", tab_ads:"Ads", tab_jobs:"Jobs", tab_apps:"Applications", tab_payments:"Payments", nav_jobs:"Jobs",
+    get_the_app:"Get the app", download_apk:"\u2b07 Download / QR code", shared_history:"Shared information history", withdraw_confirm:"Withdraw this consent?",
+    i_have_paid:"I have paid — submit proof", awaiting_confirm:"Awaiting confirmation", pending_payment:"Awaiting payment", live_status:"LIVE",
+    pay_note:"Pay from your own banking app. Use your phone number as the payment reference.",
+    payment_details:"Payment details", copy_btn:"Copy", copied:"Copied!",
+    phone_ref:"Use your phone number as reference",
+    pay_secure_note:"Payment by EFT — Bank details are provided ONLY on your official Quotation / Pro-forma Invoice after RFQ. No bank details are shown on the public app or website."
+  }, /* English is the base */
+  af: {
+    intro_text:"Kry werk, oefen onderhoude en hou jou dokumente in 'n private, geïnkripteerde kluis op jou foon. Jou data bly op jou toestel — slegs gedeel wanneer jy so sê.",
+    home_find_job:"Kry 'n werk", home_find_job_sub:"Blaai werk, filter, doen aansoek", home_practice:"Oefen onderhoud", home_practice_sub:"Oefen antwoorde · kry jou Coach Score", home_docs:"My dokumente", home_docs_sub:"Jou private dokumentkluis",
+    nav_home:"Tuis", nav_directory:"Besighede", nav_talent:"Talent", nav_business:"Besigheid", nav_compliance:"Voldoening",
+    coach_title:"Oefen onderhoud", coach_score:"Coach Score", coach_get:"Kry my Coach Score", coach_privacy:"Antwoorde verlaat nooit jou toestel nie. Coach Score is 'n oefengids, nie 'n amptelike assessering nie.",
+    vault_title:"My dokumente", vault_note:"Dokumente word op jou toestel geïnkripteer. Niks word na 'n bediener opgelaai nie. Nie gedeel tensy jy Deel aanskakel nie.", vault_rules:"PDF, JPG of PNG · maks 5 MB per dokument", vault_upload:"Laai dokument op", vault_choose:"Kies lêer", vault_camera:"Neem foto", vault_share:"Deel met werkgewer", vault_view:"Bekyk", vault_delete:"Verwyder", vault_empty:"Nog geen dokumente nie. Laai jou SA ID-kopie, CV, matrieksertifikaat of adresbewys op — dit bly op hierdie toestel geïnkripteer.", docview_protect:"Beskermde aansig — skermskote word in die Android-app geblokkeer (FLAG_SECURE).",
+    pledge_title:"Jou data bly op jou toestel. Altyd.", pledge_body:"Slegs gedeel as jy dit toelaat — versteek totdat jy magtig.",
+    search_business:"Soek besighede…", search_jobs:"Soek werk…", search_skills:"Soek vaardighede…",
+    all:"Alle", all_provinces:"Alle provinsies", remote_only:"Afgeleë slegs",
+    back_btn:"Terug", continue_btn:"Gaan voort", done_btn:"Klaar", close_btn:"Maak toe",
+    apply_now:"Doen nou aansoek", save_job:"Stoor werk",
+    step2:"2 Jou toestemming", step3:"3 Enkripteer en stuur", step4:"Aansoek gestuur ✓",
+    choose_share_t:"Kies wat om te deel", choose_share:"Slegs die velde wat jy merk word na die werkgewer gestuur. Die res bly privaat.",
+    purpose_t:"Doel:", purpose_body:"geskiktheid vir hierdie vakature. Die werkgewer ontvang slegs die velde wat jy gekies het.",
+    retention_t:"Bewaring:", retention_body:"jou inligting word nie op bedieners bewaar na versending nie. Dit gaan direk na die werkgewer.",
+    info_shared:"Inligting gedeel", employer_sees:"Wat die werkgewer sal sien",
+    employer_sees_note:"Dit is presies hoe jou inligting verskyn voordat jy volle vrystelling magtig — kontakbesonderhede bly versteek.",
+    consent_cb:"Ek stem daartoe om die geselekteerde inligting met hierdie werkgewer te deel, slegs vir hierdie doel.",
+    share_now:"Enkripteer en stuur", confirm_code:"Bevestigingskode", not_retained:"NIE BEHOUE NIE",
+    what_next:"Wat volgende gebeur", what_next_body:"Die werkgewer sien jou inligting versteek totdat jy magtig, of 'n ontsluitingsversoek goedkeur.",
+    view_history:"Geskiedenis", antiscreenshot:"Anti-skermkiekie-beskerming is aktief.",
+    privacy_protected_t:"Privaatheid-beskermde profiele", privacy_protected:"besighede soek vaardighede, nooit persoonlike data nie.",
+    mask_strict:"Werkgewer (streng)", mask_standard:"Standaard", mask_revealed:"Gemagtigde openbaring",
+    tab_ads:"Advertensies", tab_jobs:"Werk", tab_apps:"Aansoeke", tab_payments:"Betalings",
+    popia_status:"POPIA-status: Voldoen", popia_sub:"Al agt voorwaardes is aangespreek.",
+    conditions:"Voorwette vir wettige verwerking", active_consents:"Aktiewe toestemmings", withdraw:"Trek terug",
+    shared_history:"Gedeelde inligting geskiedenis", audit_log:"Toestemmings-ouditlog",
+    security_layers:"Sekuriteitsvlakke — staatlose tokens", token_note:"Elke waarde buite die kluis word 'n toestel-gekoppelde, eenrigting-token.",
+    rights:"Jou regte as dataonderwerp", export_data:"Voer my data uit", delete_all:"Verwyder al my data",
+    no_consents:"Geen aktiewe toestemmings nie", no_history:"Niks gedeel nie",
+    language_label:"Taal / Language / Ulimi", language_note:"Tik 'n taal — die hele koppelvlak skakel onmiddellik.",
+    security_privacy:"Sekuriteit en privaatheid", biometric:"Biometriese aanmelding", biometric_desc:"Ontsluit met vingerafdruk of gesig.",
+    anti_screenshot:"Anti-skermkiekie", anti_screenshot_desc:"Blokkeer skermkiekies op sensitiewe skerms.",
+    get_the_app:"Kry die app", download_apk:"⬇ Laai af / QR-kode",
+    privacy_notice:"Privaatheidskennisgewing", privacy_body:"Die platform versamel die minimum data en stoor nooit persoonlike inligting op bedieners nie.",
+    legal_notice:"Eienaarskap en lisensie", legal_body:"Alle regte voorbehou. Uitsluitlik verhuur aan Ilitha FinTech Operations. Inkomste word deur Siseko Cengcani Innovation totdat ooreenkomste in plek is. Onwettige kopieer of gebruik word vervolg.",
+    pay_eft:"Betaal per EFT", payment_hub:"Betalingsentrum", reference:"Verwysing",
+    i_have_paid:"Ek het betaal — dien bewys in", awaiting_confirm:"Wag vir bevestiging", confirm_payment:"Bevestiging van betaling", pending_payment:"Wag vir betaling", live_status:"LIVE", pay_note:"Betaal vanaf jou eie bank-app. Gebruik jou selfoonnommer as die betalingsverwysing.", payment_details:"Betalingsbesonderhede", copy_btn:"Kopieer", copied:"Gekopieer!", phone_ref:"Gebruik jou selfoonnommer as verwysing", details_unavailable:"Betalingsbesonderhede is tans nie beskikbaar nie — kontak Ilitha FinTech Operations."
+  },
+  zu: {
+    intro_text:"Thola umsebenzi, zilolonge izinhlolokhono futhi ugcine amadokhumenti akho endaweni eyimfihlo, ebethelwe ocingweni lwakho. Idatha yakho ihlala kudivayisi yakho — yabelwa kuphela uma usho.",
+    home_find_job:"Thola umsebenzi", home_find_job_sub:"Bheka imisebenzi, hlola, faka isicelo", home_practice:"Zilolonge inhlolokhono", home_practice_sub:"Zilolonge izimpendulo · thola i-Coach Score yakho", home_docs:"Amadokhumenti ami", home_docs_sub:"Idivayisi yakho yamadokhumenti eyimfihlo",
+    nav_home:"Ikhaya", nav_directory:"Amabhizinisi", nav_talent:"Amathalente", nav_business:"Ibhizinisi", nav_compliance:"Ukuhambisana",
+    coach_title:"Zilolonge inhlolokhono", coach_score:"Coach Score", coach_get:"Thola i-Coach Score yami", coach_privacy:"Izimpendulo aziphumi kudivayisi yakho. I-Coach Score iwumhlahlandlela wokuzilolonga, hhayi ukuhlolwa okusemthethweni.",
+    vault_title:"Amadokhumenti ami", vault_note:"Amadokhumenti abethelwe kudivayisi yakho. Akukho okulayishwa kuseva. Awaabelwa ngaphandle uma uvula Ukwabelana.", vault_rules:"PDF, JPG noma PNG · ubuningi 5 MB idokhumenti", vault_upload:"Layisha idokhumenti", vault_choose:"Khetha ifayela", vault_camera:"Thatha isithombe", vault_share:"Yabelana nomqashi", vault_view:"Buka", vault_delete:"Susa", vault_empty:"Awekho amadokhumenti okwamanje. Layisha ikhophi yakho ye-SA ID, i-CV, isitifiketi sikamatikuletsheni noma ubufakazi bekheli — ihlala ibethelwe kule divayisi.", docview_protect:"Umbono ovikelwe — izithombe zesikrini zivinjelwe ku-app ye-Android (FLAG_SECURE).",
+    pledge_title:"Idatha yakho ihlala kudivayisi yakho. Njalo.", pledge_body:"Yabelwa kuphela uma uvuma — kufihliwe uze uvumele.",
+    search_business:"Sesha amabhizinisi…", search_jobs:"Sesha imisebenzi…", search_skills:"Sesha amakhono…",
+    all:"Konke", all_provinces:"Zonke izifundazwe", remote_only:"Kude kuphela",
+    back_btn:"Emuva", continue_btn:"Qhubeka", done_btn:"Kuqediwe", close_btn:"Vala",
+    apply_now:"Faka isicelo manje", save_job:"Gcina umsebenzi",
+    step2:"2 Imvume yakho", step3:"3 Kubhalwa ngokuyimfihlo kuthunyelwe", step4:"Isicelo sithunyelwe ✓",
+    choose_share_t:"Khetha okuzabelwana ngakho", choose_share:"Kuthunyelwa kuphela amafilda omakiwe. Okunye kuhlala kuyimfihlo.",
+    purpose_t:"Injongo:", purpose_body:"ukubheka ukufaneleka kwakho kulo msebenzi. Umsebenzi uthola kuphela amafilda okukhethile.",
+    retention_t:"Ukugcinwa:", retention_body:"ulwazi alugcinwa kuseva ngemva kokuthunyelwa. Luyaqondiswa kumsebenzi.",
+    info_shared:"Ulwazi olwabelwana ngakho", employer_sees:"Lokho umsebenzi akuzobona",
+    employer_sees_note:"Yilokhu okubonakala ngempela ngaphambi kokuba uvumele ukukhululwa okugcwele — imininingwane yokuxhumana ihlala ifihliwe.",
+    consent_cb:"Ngivuma ukwabelana ngolwazi olukhethiwe nalo msebenzi ngale njongo kuphela.",
+    share_now:"Bhala ngokuyimfihlo uthumele", confirm_code:"Ikhodi yokuqinisekisa", not_retained:"AKUGCINWANGA",
+    what_next:"Okulandelayo", what_next_body:"Umsebenzi ubona ulwazi lwakho lifihliwe uze uvumele, noma uvumele isicelo sokuvula.",
+    view_history:"Buka umlando", antiscreenshot:"Ukuvimba izithombe zesikrini kuyasebenza.",
+    privacy_protected_t:"Ama-profile avikelwe", privacy_protected:"amabhizinisi sesha amakhono, akulona lwazi lomuntu.",
+    mask_strict:"Umsebenzi (qinile)", mask_standard:"Okuvamile", mask_revealed:"Ukudalulwa okuvunyelwe",
+    tab_ads:"Izikhangiso", tab_jobs:"Imisebenzi", tab_apps:"Izicelo", tab_payments:"Izinkokhelo",
+    popia_status:"Isimo se-POPIA: Kuyahambisana", popia_sub:"Zonke izimiso eziyisishiyagalombili zibhekiwe.",
+    conditions:"Izimiso zokucubungula okomthetho", active_consents:"Izivume ezisebenzayo", withdraw:"Hoxisa",
+    shared_history:"Umlando wolwazi olwabelwana ngakho", audit_log:"Ilogi yezivume",
+    security_layers:"Izigaba zokuphepha — ama-token", token_note:"Yonke indelela ngaphandle kwe-vault iba yi-token ye-device, engabuyiseki.",
+    rights:"Amalungelo akho", export_data:"Khipha idatha yami", delete_all:"Susa yonke idatha yami",
+    no_consents:"Akukho zivume ezisebenzayo", no_history:"Akukwabelwana ngalutho",
+    language_label:"Ulimi / Language / Taal", language_note:"Cindezela ulimi — i-interface yonke iyashintsha.",
+    security_privacy:"Ukuphepha nezimfihlo", biometric:"Ukungena nge-biometric", biometric_desc:"Vula ngesithupha noma ubuso.",
+    anti_screenshot:"Ukuvimba izithrini", anti_screenshot_desc:"Vimba izithombe zesikrini kumasikrini abucayi.",
+    get_the_app:"Thola i-app", download_apk:"⬇ Landa / Ikhodi ye-QR",
+    privacy_notice:"Isaziso semfihlo", privacy_body:"Iplatform iqoqa ulwazi oluncane futhi ayigcini ulwazi lomuntu kuseva.",
+    legal_notice:"Ubunikazi nelayisensi", legal_body:"Onke amalungelo agciniwe. Iqashwe ku-Iliitha FinTech Operations kuphela. Imali iqoqwa yi-Siseko Cengcani Innovation kuze kufike izivumelwano. Ukukopela okungemthetho kuyaphinyiselwa.",
+    pay_eft:"Khokha nge-EFT", payment_hub:"Isikhungo sezinkokhelo", reference:"Ireferensi",
+    i_have_paid:"Sengikhokhile — faka ubufakazi", awaiting_confirm:"Kulindele ukuqinisekiswa", confirm_payment:"Ukuqinisekisa inkokhelo", pending_payment:"Kulindele inkokhelo", live_status:"KUPHILA", pay_note:"Khokha esuka ebhange lakho. Sebenzisa inombolo yakho yocingo njengereferensi yenkokhelo.", payment_details:"Imininingwane yenkokhelo", copy_btn:"Kopisha", copied:"Kukopishiwe!", phone_ref:"Sebenzisa inombolo yakho yocingo njengereferensi", details_unavailable:"Imininingwane yenkokhelo ayitholakali okwamanje — xhumana ne-Ilitha FinTech Operations."
+  },
+  xh: {
+    intro_text:"Fumana umsebenzi, ziqhelise udliwanondlebe kwaye ugcine amaxwebhu akho kwindawo efihlakeleyo, efihliweyo kwifoweni yakho. Idatha yakho ihlala kwisixhobo sakho — yabelwa kuphela xa usitsho.",
+    home_find_job:"Fumana umsebenzi", home_find_job_sub:"Khangela imisebenzi, hlola, faka isicelo", home_practice:"Ziqhelise udliwanondlebe", home_practice_sub:"Ziqhelise iimpendulo · fumana i-Coach Score yakho", home_docs:"Amaxwebhu am", home_docs_sub:"Ikhadi lakho lamaxwebhu elifihlakeleyo",
+    nav_home:"Ikhaya", nav_directory:"Amashishini", nav_talent:"Iitalente", nav_business:"Ishishini", nav_compliance:"Ukuhambelana",
+    coach_title:"Ziqhelise udliwanondlebe", coach_score:"Coach Score", coach_get:"Fumana i-Coach Score yam", coach_privacy:"Iimpendulo aziphumi kwisixhobo sakho. I-Coach Score sisikhokelo sokuqhelisa, asilo vavanyo lusemthethweni.",
+    vault_title:"Amaxwebhu am", vault_note:"Amaxwebhu afihlwe kwisixhobo sakho. Akukho nto ilayishwa kwiseva. Awaabelwa ngaphandle kokuba uvule Ukwabelana.", vault_rules:"PDF, JPG okanye PNG · ubuninzi 5 MB uxwebhu", vault_upload:"Layisha uxwebhu", vault_choose:"Khetha ifayile", vault_camera:"Thatha umfanekiso", vault_share:"Yabelana nomqeshi", vault_view:"Jonga", vault_delete:"Cima", vault_empty:"Akukho maxwebhu okwangoku. Layisha ikopi yakho ye-SA ID, i-CV, isatifikethi se-matric okanye ubungqina bedilesi — ihlala ifihlwe kwesi sixhobo.", docview_protect:"Umbono okhuselweyo — iiskrini zivaliwe kwi-app ye-Android (FLAG_SECURE).",
+    pledge_title:"Idatha yakho ihlala kwisixhobo sakho. Ngalo lonke ixesha.", pledge_body:"Iabelwa kuphela xa uyivuma — ifihliwe de uyivumele.",
+    search_business:"Khangela amabhizinisi…", search_jobs:"Khangela imisebenzi…", search_skills:"Khangela izakhono…",
+    all:"Konke", all_provinces:"Zonke iiprovinsi", remote_only:"Kude kuphela",
+    back_btn:"Emva", continue_btn:"Qhubeka", done_btn:"Kugqityiwe", close_btn:"Vala",
+    apply_now:"Faka isicelo ngoku", save_job:"Gcina umsebenzi",
+    step2:"2 Imvume yakho", step3:"3 Kubhalwa kuthunyelwa", step4:"Isicelo sithunyelwe ✓",
+    choose_share_t:"Khetha oko uza kwabelana ngakho", choose_share:"Kuthunyelwa kuphela iifiledi ozikhethileyo. Okunye kuhlala kuyimfihlo.",
+    purpose_t:"Injongo:", purpose_body:"ujonga ukufaneleka yakho kwesi sithuba. Umsebenzi ufumana kuphela iifiledi ozikhethileyo.",
+    retention_t:"Ukugcinwa:", retention_body:"ulwazi alugcinwanga kwiziseva emva kokuthunyelwa. Luqhubela ngqo kumsebenzi.",
+    info_shared:"Ulwazi olwabelwana ngakho", employer_sees:"Ako umsebenzi azokubona",
+    employer_sees_note:"Yilokhu ubonakalisiweyo ngaphambi kokuba uvumele ukukhutshwa okupheleleyo — iinkcukacha zonxibelelwano zihlala zifihliwe.",
+    consent_checkbox:"Ndivuma ukwabelana ngolwazi olikhethiweyo nomsebenzi ngalo msebenzi kuphela.",
+    consent_cb:"Ndivuma ukwabelana ngolwazi olikhethiweyo nomsebenzi ngalo msebenzi kuphela.",
+    share_now:"Bhala ngokuntsonkothileyo", confirm_code:"Ikhowudi yokuqinisekisa", not_retained:"AYIGCINWANGA",
+    what_next:"Okulandelayo", what_next_body:"Umsebenzi ubona ulwazi lwakho lufihliwe de uvumele, okanye uvumele isicelo sokuvula.",
+    view_history:"Jonga imbali", antiscreenshot:"Ukuthintela izithrini zekrini iyasebenza.",
+    privacy_protected_t:"Ii-profayile ezikhuselweyo", privacy_protected:"amabhizinisi akhangela izakhono, akukho lwazi lomntu.",
+    mask_strict:"Umsebenzi (gqithileyo)", mask_standard:"Okuqhelekileyo", mask_revealed:"Ukudalula okuvunyelweyo",
+    tab_ads:"Izikhangiso", tab_jobs:"Imisebenzi", tab_apps:"Izicelo", tab_payments:"Intlawulo",
+    popia_status:"Imeko ye-POPIA: Kuhambelana", popia_sub:"Zonke iimeko ezisibhozo zijongiwe.",
+    conditions:"Imimiselo yokuqhubekeka okusemthethweni", active_consents:"Izivume ezisebenzayo", withdraw:"Rhoxisa",
+    shared_history:"Imbali yolwazi olwabelwana ngakho", audit_log:"Ilogi yezivume",
+    security_layers:"Imigangatho yokhuseleko — ii-token", token_note:"Yonke ixabiso ngaphandle kwe-vault iba yi-token yesixhobo, engabuyiseki.",
+    rights:"Amalungelo akho", export_data:"Khupha idatha yam", delete_all:"Cima yonke idatha yam",
+    no_consents:"Akukho zivume ezisebenzayo", no_history:"Akukwabelwana nganto",
+    language_label:"Ulwimi / Language / Taal", language_note:"Cofa ulwimi — i-interface iphelele iyatshintsha.",
+    security_privacy:"Ukhuseleko nobumfihlo", biometric:"Ukungena nge-biometric", biometric_desc:"Vula ngesandla okanye ubuso.",
+    anti_screenshot:"Ukuthintela izithrini", anti_screenshot_desc:"Thintela izithrini kwiiscreen ezinobungozi.",
+    get_the_app:"Fumana i-app", download_apk:"⬇ Khupha / Ikhowudi ye-QR",
+    privacy_notice:"Isaziso sobumfihlo", privacy_body:"Iplatform iqokelela ulwazi oluncinci kwaye ayigcini lwazi lomntu kwiiseva.",
+    legal_notice:"Ubunini nokuvunyelwa", legal_body:"Onke amalungelo agciniwe. Iqeshwe kuphela kwi-Ilitha FinTech Operations. Ingeniso iqokelelwa yi-Siseko Cengcani Innovation de kufike izivumelwano. Ukukopa okungemthetho kuqhawuliswa.",
+    pay_eft:"Hlawula nge-EFT", payment_hub:"Isikhungo sentlawulo", reference:"Irreferensi",
+    i_have_paid:"Sele ndihlawulile — faka ubungqina", awaiting_confirm:"Kulindele ukuqinisekiswa", confirm_payment:"Ukuqinisekisa intlawulo", pending_payment:"Kulindele intlawulo", live_status:"IYAPHILA", pay_note:"Hlawula usuka ebhankini yakho. Sebenzisa inombolo yakho yefowuni njengereferensi yentlawulo.", payment_details:"Iinkcukacha zentlawulo", copy_btn:"Kopa", copied:"Kukotshiwe!", phone_ref:"Sebenzisa inombolo yakho yefowuni njengereferensi", details_unavailable:"Iinkcukacha zentlawulo azikho okwangoku — qhagamshelana ne-Ilitha FinTech Operations."
+  },
+  nso: {
+    intro_text:"Hwetša mošomo, ikwetše dipoledišano gomme o boloke ditokumente tša gago polokelong ya sephiri, e šireletšitšwego mogaleng wa gago. Data ya gago e dula mo sejaneng sa gago — e abelanwa fela ge o realo.",
+    home_find_job:"Hwetša mošomo", home_find_job_sub:"Lebelela mešomo, hlola, dira kopo", home_practice:"Ikwetša dipoledišano", home_practice_sub:"Ikwetša dikarabo · hwetša Coach Score ya gago", home_docs:"Ditokumente tša ka", home_docs_sub:"Polokelo ya gago ya ditokumente ya sephiri",
+    nav_home:"Gae", nav_directory:"Dikgwebo", nav_talent:"Ditalente", nav_business:"Kgwebo", nav_compliance:"Pumelana",
+    coach_title:"Ikwetša dipoledišano", coach_score:"Coach Score", coach_get:"Hwetša Coach Score ya ka", coach_privacy:"Dikarabo ga di tšwe mo sejaneng sa gago. Coach Score ke taetšo ya go ikwetša, ga se tlhahlobo ya semolao.",
+    vault_title:"Ditokumente tša ka", vault_note:"Ditokumente di šireletšitšwe mo sejaneng sa gago. Ga go selo se se romelwago go servere. Ga di abelanwe ntle le ge o bula Kabo.", vault_rules:"PDF, JPG goba PNG · bontši 5 MB tokumente", vault_upload:"Laiša tokumente", vault_choose:"Kgetha faele", vault_camera:"Tšea seswantšho", vault_share:"Abelana le mmošomi", vault_view:"Lebelela", vault_delete:"Phumula", vault_empty:"Ga go na ditokumente gabjale. Laiša khopi ya gago ya SA ID, CV, setifikeiti sa matriki goba bopaki bja aterese — e dula e šireletšitšwe mo sejaneng se.", docview_protect:"Pono e šireletšitšwego — diskrinišote di thibetšwe mo app ya Android (FLAG_SECURE).",
+    pledge_title:"Data ya gago e dula mo ngwagong wa gago. Ka mehla.", pledge_body:"E arolwa feela ge o dumelela — e fitlheledišwe go fihlelela o dumelela.",
+    search_business:"Nyaka dikgwebo…", search_jobs:"Nyaka mešomo…", search_skills:"Nyaka bokgoni…",
+    all:"Tšohle", all_provinces:"Diprofinsi tšohle", remote_only:"Ka thoko feela",
+    back_btn:"Morago", continue_btn:"Tšwela pele", done_btn:"Fedile", close_btn:"Tswala",
+    apply_now:"Dira kopo gona bjale", save_job:"Boloka mošomo",
+    step2:"2 Tumelelo ya gago", step3:"3 Go a kgotsofatsa le go romela", step4:"Kopo e rometšwe ✓",
+    choose_share_t:"Kgetha tšeo o tla di abelanago", choose_share:"Diromelwa feela tše o di kgethilego. Tše tšohle di dula priva.",
+    purpose_t:"Maemo:", purpose_body:"go lekola go nepagala ga gago mo mošomong wo. Mmošomi o hwetša feela tše o di kgethilego.",
+    retention_t:"Polelo:", retention_body:"tshedimošo ya gago ga e bolokwe mo servereng ka morago ga tšomišo. E ya tlase ga mmošomi.",
+    info_shared:"Tshedimošo ye e abelwago", employer_sees:"Tšeo mmošomi a tla di bonago",
+    employer_sees_note:"Se ke seo tshedimošo ya gago e bonagalago ka pele ga ge o dumelela tokollo e tletšego — dikgokagano di dula di fitlheledišitšwe.",
+    consent_cb:"Ke dumela go abelana ka tshedimošo ye e kgethilwego le mmošomi wo, ka motheo wo fela.",
+    share_now:"Kgotsofatsa le go romela", confirm_code:"Khoutu ya netefatšo", not_retained:"GA E BOLOKWE",
+    what_next:"Se se latelago", what_next_body:"Mmošomi o bona tshedimošo ya gago e fitlheledišitšwe go fihlelela o dumelela, goba o dumelela kopo ya go kgotsofatša.",
+    view_history:"Lebelela histori", antiscreenshot:"Thibelo ya diskrinišote e šoma.",
+    privacy_protected_t:"Diprofaele tše di šireletšwego", privacy_protected:"dikgwebo di nyaka bokgoni, ga se tshedimošo ya motho.",
+    mask_strict:"Mmošomi (ka thata)", mask_standard:"Motheo", mask_revealed:"Ponagalo ye e dumeletšwego",
+    tab_ads:"Dipapatšo", tab_jobs:"Mešomo", tab_apps:"Dikopo", tab_payments:"Ditefelo",
+    popia_status:"Maemo a POPIA: E šomana", popia_sub:"Maemo a metso e pedi a lebeleditswe.",
+    conditions:"Maemo a tšhomišo ye molaong", active_consents:"Ditumelelo tšeo di šomago", withdraw:"Gogola",
+    shared_history:"Histori ya tshedimošo ye e abelwago", audit_log:"Lego la ditumelelo",
+    security_layers:"Dikgato tša tšhireletšo — ditoken", token_note:"Boleng bohle ka ntle ga setsha bo dira token ya ngwaga, ye e sa kgutlegelwago.",
+    rights:"Ditshwanelo tša gago", export_data:"Romela data ya me", delete_all:"Phumula data yohle ya me",
+    no_consents:"Ga go ditumelelo tšeo di šomago", no_history:"Ga go sepe se abelwago",
+    language_label:"Polelo / Language / Taal", language_note:"Tobetsa polelo — tshepedišo yohle e fetoga ka pela.",
+    security_privacy:"Tšhireletšo le bofelo", biometric:"Go tsena ka biometric", biometric_desc:"Kgotsofatša ka lentšwe goba sefahlego.",
+    anti_screenshot:"Thibelo ya diskrinišote", anti_screenshot_desc:"Thibela diskrinišote mo dikrineng tše di šelago ka kotsi.",
+    get_the_app:"Amogela app", download_apk:"⬇ Laela / Khoutu ya QR",
+    privacy_notice:"Papatšo ya bofelo", privacy_body:"Sebaka se kgona tshedimošo e le kanene gomme ga se ya boloka tshedimošo ya motho mo servereng.",
+    legal_notice:"Kgwebo le laisense", legal_body:"Ditokelo tšohle di šireletšwe. E laisedišitšwe fela go Ilitha FinTech Operations. Mokgwa o kgontšhwa ke Siseko Cengcani Innovation go fihlelela dikgagano di le gona. Kopišo ye e sego ya molaong e hlaselwa.",
+    pay_eft:"Duela ka EFT", payment_hub:"Lefelo la ditefelo", reference:"Tshwantšo",
+    i_have_paid:"Ke dutše ke duetše — romela bopaki", awaiting_confirm:"E lebeletše netefatšo", confirm_payment:"Netefatšo ya tefelo", pending_payment:"E lebeletše tefelo", live_status:"E DWA", pay_note:"Duela bankeng ya gago. Somisa nomoro ya mogala wa gago ya tshwantšo ya tefelo.", payment_details:"Dintlha tsa tefelo", copy_btn:"Kopisa", copied:"Go kopitswe!", phone_ref:"Somisa nomoro ya mogala wa gago ya tshwantšo", details_unavailable:"Dintlha tsa tefelo ga di gona gona bjale — ikopanye le Ilitha FinTech Operations."
+  },
+  tn: {
+    intro_text:"Batla tiro, ithute dipuisano mme o boloke dikwalo tsa gago mo polokelong ya sephiri, e sireleditsweng mo mogaleng wa gago. Data ya gago e nna mo sedirisweng sa gago — e abelanwa fela fa o rialo.",
+    home_find_job:"Batla tiro", home_find_job_sub:"Lebelela mešomo, tlhopha, dira kopo", home_practice:"Ithuta dipuisano", home_practice_sub:"Ithuta dikarabo · bona Coach Score ya gago", home_docs:"Dikwalo tsa me", home_docs_sub:"Polokelo ya gago ya dikwalo ya sephiri",
+    nav_home:"Gae", nav_directory:"Dikgwebo", nav_talent:"Ditalente", nav_business:"Kgwebo", nav_compliance:"Tshwanelo",
+    coach_title:"Ithuta dipuisano", coach_score:"Coach Score", coach_get:"Bona Coach Score ya me", coach_privacy:"Dikarabo ga di tswa mo sedirisweng sa gago. Coach Score ke kaelo ya go ithuta, ga se tlhathlobo ya semmuso.",
+    vault_title:"Dikwalo tsa me", vault_note:"Dikwalo di sireleditswe mo sedirisweng sa gago. Ga go sepe se se romelwang kwa servereng. Ga di abelanwe ntle le fa o bula Kabo.", vault_rules:"PDF, JPG kgotsa PNG · bontsi 5 MB lokwalo", vault_upload:"Laisa lokwalo", vault_choose:"Tlhopha faele", vault_camera:"Tsaya setshwantsho", vault_share:"Abelana le mohiri", vault_view:"Lebelela", vault_delete:"Phumula", vault_empty:"Ga go na dikwalo gona jaanong. Laisa khopi ya gago ya SA ID, CV, setifikeiti sa matric kgotsa bopaki jwa aterese — e nna e sireleditswe mo sedirisweng se.", docview_protect:"Pono e sireleditsweng — diskrinišote di thibetswe mo app ya Android (FLAG_SECURE).",
+    pledge_title:"Data ya gago e dula mo motshwaneng wa gago. Ka mehla.", pledge_body:"E abelwa fela fa o dumela — e fitlheleditswe gae dumela.",
+    search_business:"Batla dikgwebo…", search_jobs:"Batla mešomo…", search_skills:"Batla bokgoni…",
+    all:"Tsotlhe", all_provinces:"Diprofinsi tsotlhe", remote_only:"Ka thoko fela",
+    back_btn:"Morago", continue_btn:"Tswela pele", done_btn:"Fedile", close_btn:"Tswala",
+    apply_now:"Dira kopo gona jaanong", save_job:"Boloka mošomo",
+    step2:"2 Tumelelo ya gago", step3:"3 Go patefa le go romela", step4:"Kopo e rometswe ✓",
+    choose_share_t:"Kgetha tse o tla di abelanang", choose_share:"Diromelwa fela tse o di kgethilweng. Tsotlhe di dula priva.",
+    purpose_t:"Maemo:", purpose_body:"go lekola go siamang ga gago mo mošomeng oo. Mmotlamedi o amogela fela tse o di kgethilweng.",
+    retention_t:"Poloko:", retention_body:"tshedimoso ya gago ga e a bolokwa mo servereng morago ga tiriso. E ya tlase ga mmotlamedi.",
+    info_shared:"Tshedimoso e e abelwang", employer_sees:"Tse mmotlamedi a tla di bonang",
+    employer_sees_note:"Se ke se o se bonang pele ga o dumela tokololo e e tletsegeng — dikgokagano di dula di fitlheleditswe.",
+    consent_cb:"Ke dumela go abelana ka tshedimoso e e kgethilweng le mmotlamedi oo, ka motheo oo fela.",
+    share_now:"Patefa le go romela", confirm_code:"Khoutu ya netefatšo", not_retained:"GA E A BOLOKWA",
+    what_next:"Se se latelang", what_next_body:"Mmotlamedi o bona tshedimoso ya gago e fitlheleditswe gae dumela, gobe o dumela kopo ya go kgontsha.",
+    view_history:"Lebelela histori", antiscreenshot:"Thibelo ya diskrinišote e dira.",
+    privacy_protected_t:"Diprofaele tse di sireleditsweng", privacy_protected:"dikgwebo di batla bokgoni, ga se tshedimoso ya setho.",
+    mask_strict:"Mmotlamedi (ka thata)", mask_standard:"Motheo", mask_revealed:"Ponagalo e e dumetsweng",
+    tab_ads:"Dipapatšo", tab_jobs:"Mešomo", tab_apps:"Dikopo", tab_payments:"Ditefo",
+    popia_status:"Maemo a POPIA: E tsamaelana", popia_sub:"Maemo a metso e pedi a lebeleditswe.",
+    conditions:"Maemo a tiriso e e molaong", active_consents:"Ditumelelo tse di dirang", withdraw:"Gogola",
+    shared_history:"Histori ya tshedimoso e e abelwang", audit_log:"Lego la ditumelelo",
+    security_layers:"Dikgato tša pabalesego — ditoken", token_note:"Boleng jotlhe ka ntle ga setsha bo dira token ya motshwano, e e sa kgutlegelwang.",
+    rights:"Ditshwanelo tsa gago", export_data:"Romela data ya me", delete_all:"Tlosa data yotlhe ya me",
+    no_consents:"Ga go ditumelelo tse di dirang", no_history:"Ga go sepe se abelwang",
+    language_label:"Puo / Language / Taal", language_note:"Tobetsa puo — tsamaiso yotlhe e fetoga ka pela.",
+    security_privacy:"Pabalesego le bofelo", biometric:"Go tsena ka biometric", biometric_desc:"Kgontsha ka seatla gobe sefatlhego.",
+    anti_screenshot:"Thibelo ya diskrinišote", anti_screenshot_desc:"Thibela diskrinišote mo dikirineng tse di kotsing.",
+    get_the_app:"Amogela app", download_apk:"⬇ Laisa / Khoutu ya QR",
+    privacy_notice:"Papatšo ya bofelo", privacy_body:"Motshwaro o agela tshedimoso e e kwa tlase mme ga o a boloka tshedimoso ya setho mo servereng.",
+    legal_notice:"Kgwebo le laisenše", legal_body:"Ditshwanelo tsotlhe di sireleditswe. E laisenšetswe fela go Ilitha FinTech Operations. Madi a agelwa ke Siseko Cengcani Innovation gae fitlhele dikgagano. Kophelo e e se molaong e tshwarwa.",
+    pay_eft:"Duela ka EFT", payment_hub:"Lefelo la ditefo", reference:"Tshwantšo",
+    i_have_paid:"Ke sentse ke duetse — romela bopaki", awaiting_confirm:"E emetše netefatšo", confirm_payment:"Netefatšo ya tefo", pending_payment:"E emetše tefo", live_status:"E DII", pay_note:"Duela bankeng ya gago. Tshomisa nomoro ya mogala wa gago ya tshwantšo ya tefo.", payment_details:"Dintlha tsa tefo", copy_btn:"Kopa", copied:"Go kopilwe!", phone_ref:"Tshomisa nomoro ya mogala wa gago ya tshwantšo", details_unavailable:"Dintlha tsa tefo ga di gona jaanong — ikolaganye le Ilitha FinTech Operations."
+  }
+};
+function t(key){
+  const v = (I18N[LANG] && I18N[LANG][key]) || null;
+  return v !== null && v !== undefined ? v : (key); // fall back: the HTML default text is English
+}
+function setLang(l){
+  LANG = l; lsSet("bz_lang", l);
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if (LANG === "en") {
+      if (el.dataset.enText === undefined) el.dataset.enText = el.textContent;
+      el.textContent = el.dataset.enText;
+    } else {
+      if (el.dataset.enText === undefined) el.dataset.enText = el.textContent;
+      const v = I18N[LANG] && I18N[LANG][k];
+      if (v) el.textContent = v;
+    }
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-ph");
+    if (el.dataset.enPh === undefined) el.dataset.enPh = el.placeholder || "";
+    el.placeholder = (LANG === "en") ? el.dataset.enPh : ((I18N[LANG] && I18N[LANG][k]) || el.dataset.enPh);
+  });
+  renderLangBars();
+  // re-render dynamic screens so labels follow the language
+  renderDirectory(); renderJobs(); renderTalent(); renderDash(); renderCompliance(); renderCoach(); renderVault();
+}
+function renderLangBars(){
+  const langs=[["en","English"],["af","Afrikaans"],["zu","isiZulu"],["xh","isiXhosa"],["nso","Sepedi"],["tn","Setswana"]];
+  ["introLangs","settingsLangs"].forEach(id=>{
+    const bar=document.getElementById(id); if(!bar) return;
+    bar.innerHTML = langs.map(([code,name])=>
+      `<button class="${LANG===code?'on':''}" onclick="setLang('${code}')">${name}</button>`).join("");
+  });
+}
+
+/* ============================ DATA ============================ */
+const BUSINESSES = [
+  {id:1,name:"Mzansi Builders",cat:"Construction",prov:"Gauteng",city:"Johannesburg",rating:4.5,reviews:128,verified:true,sponsored:true,promo:"10% off renovations this month",desc:"Residential and commercial construction, renovations and civils."},
+  {id:2,name:"Ubuntu Legal",cat:"Legal",prov:"Western Cape",city:"Cape Town",rating:4.7,reviews:89,verified:true,sponsored:false,promo:null,desc:"Labour law, contracts and small business advisory."},
+  {id:3,name:"Lediga Accounting",cat:"Accounting",prov:"Limpopo",city:"Polokwane",rating:4.3,reviews:54,verified:false,sponsored:false,promo:"Free first consultation",desc:"Bookkeeping, tax returns and CIPC registrations."},
+  {id:4,name:"Thuto Learning Centre",cat:"Education",prov:"Limpopo",city:"Mankweng",rating:4.1,reviews:37,verified:false,sponsored:false,promo:null,desc:"Tutoring, learnerships and adult education."},
+  {id:5,name:"Siyafunda Health Clinic",cat:"Healthcare",prov:"Eastern Cape",city:"Gqeberha",rating:4.6,reviews:210,verified:true,sponsored:false,promo:null,desc:"Primary healthcare, screenings and chronic medication."},
+  {id:6,name:"Karibu Transport",cat:"Transport",prov:"KwaZulu-Natal",city:"Durban",rating:4.0,reviews:76,verified:false,sponsored:true,promo:"Corporate shuttle rates available",desc:"Freight, taxi services and staff shuttles."},
+  {id:7,name:"Kopano Mining Supplies",cat:"Mining",prov:"North West",city:"Rustenburg",rating:4.4,reviews:61,verified:true,sponsored:false,promo:null,desc:"PPE, tools and consumables for mining operations."},
+  {id:8,name:"Highveld Agri Services",cat:"Agriculture",prov:"Mpumalanga",city:"Emalahleni",rating:4.2,reviews:45,verified:false,sponsored:false,promo:"Seasonal seed special",desc:"Feed, seed, equipment servicing and agronomy advice."},
+  {id:9,name:"Kgatelopele Manufacturing",cat:"Manufacturing",prov:"Free State",city:"Botshabelo",rating:3.9,reviews:28,verified:false,sponsored:false,promo:null,desc:"Metal fabrication and packaging for local industry."},
+  {id:10,name:"TechVuka",cat:"Technology",prov:"Gauteng",city:"Pretoria",rating:4.8,reviews:152,verified:true,sponsored:true,promo:"SMME website packages from R2 999",desc:"Software development, connectivity and IT support."},
+  {id:11,name:"Imbizo Hospitality",cat:"Hospitality",prov:"KwaZulu-Natal",city:"Umhlanga",rating:4.5,reviews:97,verified:false,sponsored:false,promo:null,desc:"Conference catering, guesthouse and event staffing."},
+  {id:12,name:"Tshwane Real Estate",cat:"Real Estate",prov:"Gauteng",city:"Pretoria",rating:4.2,reviews:83,verified:true,sponsored:false,promo:"Free property valuation",desc:"Residential sales, rentals and commercial property."},
+];
+const CATEGORIES = ["Construction","Legal","Accounting","Education","Healthcare","Transport","Mining","Agriculture","Manufacturing","Technology","Hospitality","Real Estate"];
+const PROVINCES = ["Gauteng","KwaZulu-Natal","Western Cape","Eastern Cape","Limpopo","Mpumalanga","North West","Northern Cape","Free State"];
+const JOBS = [
+  {id:1,bi:1,title:"Site Foreman",type:"Full-time",prov:"Gauteng",city:"Johannesburg",remote:false,band:"R25 000 – R32 000 CTC",featured:true,skills:["Site management","Blueprint reading","Health & safety"],desc:"Oversee residential building sites in Gauteng. Trade test required, 5+ years experience."},
+  {id:2,bi:7,title:"Mining Learnership (NQF 3)",type:"Learnership",prov:"North West",city:"Rustenburg",remote:false,band:"R3 500 stipend",featured:true,skills:["Willingness to learn","Physical fitness","Safety awareness"],desc:"12-month learnership with practical exposure on site. Stipend provided. Grade 10 minimum."},
+  {id:3,bi:10,title:"Junior Android Developer (Internship)",type:"Internship",prov:"Gauteng",city:"Pretoria",remote:true,band:"R7 000 – R9 000",featured:false,skills:["Kotlin","Git","Problem solving"],desc:"6-month paid internship. Kotlin and Jetpack Compose training included."},
+  {id:4,bi:5,title:"Professional Nurse",type:"Full-time",prov:"Eastern Cape",city:"Gqeberha",remote:false,band:"R28 000 CTC",featured:false,skills:["Nursing","Patient care","Chronic medication"],desc:"Primary healthcare clinic in Gqeberha. SANC registration required."},
+  {id:5,bi:3,title:"Bookkeeper (Part-time)",type:"Part-time",prov:"Limpopo",city:"Polokwane",remote:true,band:"R6 500 pm",featured:false,skills:["Bookkeeping","Sage One","VAT returns"],desc:"15 hours per week for a growing SMME portfolio."},
+  {id:6,bi:6,title:"Code 14 Driver",type:"Contract",prov:"KwaZulu-Natal",city:"Durban",remote:false,band:"R14 000",featured:false,skills:["Code 14","PDP","Long distance"],desc:"Freight routes in KZN and Gauteng. PDP required."},
+  {id:7,bi:9,title:"Machine Operator Apprentice",type:"Apprenticeship",prov:"Free State",city:"Mangaung",remote:false,band:"R5 200 escalating",featured:false,skills:["Mechanical aptitude","Maths & Science","Teamwork"],desc:"4-year artisan apprenticeship with block release."},
+  {id:8,bi:11,title:"Events Waiter (Volunteer)",type:"Volunteer",prov:"KwaZulu-Natal",city:"Durban",remote:false,band:"Expenses covered",featured:false,skills:["Customer service","Reliability","Punctuality"],desc:"Volunteer at community events; meals, transport and reference provided."},
+  {id:9,bi:8,title:"Agronomy Field Assistant",type:"Full-time",prov:"Mpumalanga",city:"Emalahleni",remote:false,band:"R11 500",featured:false,skills:["Agronomy","Driver licence","Communication"],desc:"Support farmer visits across Emalahleni and Witbank districts."},
+];
+const TYPES = ["Full-time","Part-time","Contract","Learnership","Internship","Apprenticeship","Volunteer"];
+const TALENT = [
+  {n:"T.M.",h:"Certified diesel mechanic",city:"Emalahleni",skills:["Diesel mechanics","Hydraulics","Maintenance planning"],yrs:8,proj:3},
+  {n:"N.P.",h:"Junior bookkeeper",city:"Polokwane",skills:["Bookkeeping","Payroll","Sage One"],yrs:3,proj:2},
+  {n:"S.D.",h:"Welder & fabricator",city:"Rustenburg",skills:["Arc welding","Fabrication","Blueprint reading"],yrs:6,proj:4},
+  {n:"L.K.",h:"Early childhood educator",city:"Mangaung",skills:["ECD teaching","Curriculum design","First aid"],yrs:5,proj:1},
+  {n:"A.N.",h:"Full-stack developer",city:"Cape Town",skills:["Kotlin","Node.js","UI/UX"],yrs:4,proj:6},
+];
+const PROFILE = {
+  name:"Thabo Mokoena", headline:"Junior artisan · N2 Electrical", city:"Emalahleni",
+  phone:"0821234567", email:"thabo.mokoena@gmail.com", id:"9001015800083", cv:"Thabo_Mokoena_CV.pdf"
+};
+const FIELDS = [
+  {key:"FULL_NAME", label:"Full name", prev:()=>maskName(PROFILE.name), on:true},
+  {key:"HEADLINE", label:"Professional headline", prev:()=>PROFILE.headline, on:true},
+  {key:"PHONE", label:"Phone number", prev:()=>maskPhone(PROFILE.phone), on:false},
+  {key:"EMAIL", label:"Email address", prev:()=>maskEmail(PROFILE.email), on:false},
+  {key:"ID_NUMBER", label:"ID number", prev:()=>maskId(PROFILE.id), on:false},
+  {key:"CITY", label:"City", prev:()=>PROFILE.city, on:true},
+  {key:"CV", label:"CV", prev:()=>PROFILE.cv, on:true},
+  {key:"QUALIFICATIONS", label:"Qualifications", prev:()=>"1 on file", on:false},
+  {key:"CERTIFICATIONS", label:"Certifications", prev:()=>"1 on file", on:false},
+  {key:"EXPERIENCE", label:"Experience", prev:()=>"1 entries", on:false},
+  {key:"PORTFOLIO", label:"Portfolio / projects", prev:()=>"1 projects", on:false},
+];
+const CONDITIONS = [
+  ["Accountability","Consent actions tracked in an append-only audit log."],
+  ["Processing limitation","Minimum collection; explicit opt-in before any share."],
+  ["Purpose specification","Each consent names its purpose; shares are purpose-bound."],
+  ["Further processing limitation","Employers need new consent for anything beyond the vacancy."],
+  ["Information quality","Users edit and verify their own on-device data."],
+  ["Openness","Plain-language privacy notice; no hidden processing."],
+  ["Security safeguards","AES-256, SQLCipher, Keystore, pinning, biometrics, FLAG_SECURE."],
+  ["Data subject participation","Export (DSAR), withdrawal, and full deletion at any time."],
+];
+const PLANS=[
+  ["Sponsored listing","Price on Quotation","Top of your category — labelled Sponsored"],
+  ["Featured job ad","Price on Quotation","Highlighted vacancy for 30 days"],
+  ["Verified business badge","Price on Quotation","Identity & registration verified"],
+  ["Digital storefront","Price on Quotation","Enhanced profile, gallery, QR poster"],
+  ["Growth bundle","Price on Quotation","Storefront + 2 sponsored + 1 featured job"],
+  ["Recruitment Pro","Price on Quotation","Unlimited posts, pipeline tools, talent alerts"]
+];
+
+/* ============================ STATE ============================ */
+const store = {
+  consents: JSON.parse(lsGet("bz_consents")||"[]"),
+  history: JSON.parse(lsGet("bz_history")||"[]"),
+  audit:   JSON.parse(lsGet("bz_audit")||"[]"),
+  applications: JSON.parse(lsGet("bz_apps")||"[]"),
+  payments: JSON.parse(lsGet("bz_payments")||"[]"),
+  docs: JSON.parse(lsGet("bz_docs")||"[]"),
+  save(){ ["consents","history","audit","applications","payments","docs"].forEach(k=>lsSet("bz_"+k,JSON.stringify(this[k]))); },
+  wipe(){ this.consents=[];this.history=[];this.audit=[];this.applications=[];this.payments=[];this.docs=[];
+          ["bz_consents","bz_history","bz_audit","bz_apps","bz_payments","bz_docs","bz_coach","bz_profile"].forEach(k=>lsDel(k)); }
+};
+let activeJob=null, consentGiven=false, maskMode="employer", dashCur="ads", payDraft=null;
+let bulkRows=[], bulkErrors=[], bulkSelectedAds=new Set(), bulkProcessed=false;
+
+/* ============================ MASKING & TOKENS ============================ */
+function maskPhone(p,lv){lv=lv||"standard";const d=p.replace(/\D/g,"");if(lv==="revealed")return p;if(lv==="strict")return "•".repeat(Math.max(d.length-2,3))+d.slice(-2);return d.slice(0,3)+"***"+d.slice(-4)}
+function maskEmail(e,lv){lv=lv||"standard";const [l,d]=e.split("@");if(lv==="revealed")return e;if(lv==="strict")return "•••@"+d;return l.slice(0,2)+"***@"+d}
+function maskId(i,lv){lv=lv||"standard";if(lv==="revealed")return i;if(lv==="strict")return "•".repeat(i.length);return i.slice(0,6)+"*".repeat(7)}
+function maskName(n,lv){lv=lv||"standard";if(lv==="revealed")return n;if(lv==="strict")return n.split(/\s+/)[0][0].toUpperCase()+".•••";return n.split(/\s+/).map(w=>w[0].toUpperCase()+".").join("")}
+function employerPreview(key,val){
+  if(key==="PHONE")return maskPhone(val,"strict");
+  if(key==="EMAIL")return maskEmail(val,"strict");
+  if(key==="ID_NUMBER")return maskId(val,"strict");
+  if(key==="FULL_NAME")return maskName(val,"strict");
+  return val;
+}
+function now(){return new Date().toLocaleString("en-ZA",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}
+function fakeToken(tag,val){let h=0;const s=tag+"|"+val;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0}const body=Math.abs(h).toString(36).padStart(7,"0").slice(0,10);return "BZT1."+tag+"."+body+"…"}
+
+/* ============================ NAV ============================ */
+function go(scr){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  const el=document.getElementById("scr-"+scr); if(el) el.classList.add("active");
+  document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("active",b.dataset.scr===scr));
+  if(scr==="directory")renderDirectory();
+  if(scr==="jobs")renderJobs();
+  if(scr==="talent")renderTalent();
+  if(scr==="dash")renderDash();
+  if(scr==="compliance")renderCompliance();
+  if(scr==="apply")renderApply();
+  if(scr==="coach")renderCoach();
+  if(scr==="vault")renderVault();
+  document.querySelector(".content").scrollTop=0;
+}
+function toast(msg){const tt=document.getElementById("toast");tt.textContent=msg;tt.classList.add("show");setTimeout(()=>tt.classList.remove("show"),2600)}
+function modal(title,html){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=html;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+
+/* ============================ DIRECTORY ============================ */
+let activeCat=null, activeProv=null;
+function getPublishedBusinessAds(){
+  const nowMs=Date.now();
+  return (store.ads||[]).filter(a=>{
+    const raw=a.expiresAt, expiry=raw?(Number.isFinite(Number(raw))?Number(raw):Date.parse(raw)):0;
+    return a.status==="LIVE"&&(!expiry||expiry>nowMs);
+  }).map(a=>({
+    id:a.id,name:a.title||"Local business",desc:a.desc||"",location:a.location||"Mangaung Bloemfontein",
+    province:a.province||"Free State",contact:a.contactEmail||a.ownerEmail||"siseko@ilithafintech.co.za",isFreeFirst:!!(a.isFreeFirst||a.freeFirst),
+    sponsored:!!a.sponsored,cat:a.category||"Local business",publishedAt:a.publishedAt||0
+  }));
+}
+function renderDirectory(){
+  const chips=document.getElementById("catChips");
+  chips.innerHTML=`<span class="chip ${activeCat===null?'on':''}" onclick="activeCat=null;renderDirectory()">${t("all")}</span>`+
+    CATEGORIES.map(c=>`<span class="chip ${activeCat===c?'on':''}" onclick="activeCat='${c}';renderDirectory()">${c}</span>`).join("");
+  const pchips=document.getElementById("provChips");
+  pchips.innerHTML=`<span class="chip ${activeProv===null?'on':''}" onclick="activeProv=null;renderDirectory()">${t("all_provinces")}</span>`+
+    PROVINCES.map(p=>`<span class="chip ${activeProv===p?'on':''}" onclick="activeProv='${p}';renderDirectory()">${p}</span>`).join("");
+  const q=(document.getElementById("dirSearch").value||"").trim().toLowerCase();
+  const businesses=getPublishedBusinessAds();
+  const list=businesses.filter(b=>
+    (!q||b.name.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)||b.location.toLowerCase().includes(q))&&
+    (!activeCat||b.cat===activeCat)&&(!activeProv||b.province===activeProv)
+  ).sort((a,b)=>Number(b.sponsored)-Number(a.sponsored)||b.publishedAt-a.publishedAt);
+  document.getElementById("dirList").innerHTML=list.map(b=>`
+    <div class="card" role="button" tabindex="0" onclick="openBiz('${esc(b.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBiz('${esc(b.id)}')}">
+      <div class="row"><h3>${esc(b.name)}</h3>${b.isFreeFirst?'<span class="tag">FREE</span>':''}${b.sponsored?'<span class="tag gold">Sponsored</span>':''}</div>
+      <div class="sub">${esc(b.location)}</div>
+      <div class="sub" style="margin-top:5px">${esc(b.desc)}</div>
+      <div class="sub" style="margin-top:7px">Contact: <a href="mailto:${esc(b.contact)}" onclick="event.stopPropagation()">${esc(b.contact)}</a></div>
+    </div>`).join("")||(businesses.length?'<div class="sub">No results found</div>':'<div class="sub">No businesses yet. Be the first to publish free.</div>');
+}
+function openBiz(id){
+  const b=getPublishedBusinessAds().find(x=>String(x.id)===String(id));
+  if(!b)return;
+  document.getElementById("bizDetail").innerHTML=`
+    <div class="card" style="cursor:default">
+      <div class="row"><h3>${esc(b.name)}</h3>${b.isFreeFirst?'<span class="tag">FREE</span>':''}${b.sponsored?'<span class="tag gold">Sponsored</span>':''}</div>
+      <div class="sub">${esc(b.location)}</div>
+      <div style="font-size:.86rem;line-height:1.6;margin:8px 0">${esc(b.desc)}</div>
+      <div class="sub">Contact: <a href="mailto:${esc(b.contact)}">${esc(b.contact)}</a></div>
+    </div>
+    <button class="btn out" onclick="go('directory')">← Back to Directory</button>`;
+  go("biz");
+}
+
+/* ============================ JOBS ============================ */
+let activeType=null, activeJobProv=null;
+function renderJobs(){
+  document.getElementById("typeChips").innerHTML=`<span class="chip ${activeType===null?'on':''}" onclick="activeType=null;renderJobs()">${t("all")}</span>`+
+    TYPES.map(x=>`<span class="chip ${activeType===x?'on':''}" onclick="activeType='${x}';renderJobs()">${x}</span>`).join("");
+  document.getElementById("jobProvChips").innerHTML=`<span class="chip ${activeJobProv===null?'on':''}" onclick="activeJobProv=null;renderJobs()">${t("all_provinces")}</span>`+
+    PROVINCES.map(p=>`<span class="chip ${activeJobProv===p?'on':''}" onclick="activeJobProv='${p}';renderJobs()">${p}</span>`).join("");
+  const q=(document.getElementById("jobSearch").value||"").toLowerCase();
+  const remote=document.getElementById("remoteOnly").checked;
+  const list=JOBS.filter(j=>
+    (!q||j.title.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q))&&
+    (!activeType||j.type===activeType)&&(!activeJobProv||j.prov===activeJobProv)&&(!remote||j.remote)
+  ).sort((a,b)=>b.featured-a.featured);
+  document.getElementById("jobList").innerHTML=list.map(j=>`
+    <div class="card" onclick="openJob(${j.id})">
+      <div class="row"><h3>${j.title}</h3>${j.featured?'<span class="tag gold">Featured</span>':''}</div>
+      <div class="sub">${BUSINESSES.find(b=>b.id===j.bi).name} · ${j.city}${j.remote?' · Remote':''}</div>
+      <div class="chips" style="padding-bottom:0"><span class="tag grey">${j.type}</span><span class="tag grey">${j.band}</span></div>
+    </div>`).join("")||'<div class="sub">No results found</div>';
+}
+function openJob(id){
+  activeJob=JOBS.find(x=>x.id===id);
+  const b=BUSINESSES.find(x=>x.id===activeJob.bi);
+  document.getElementById("jobDetail").innerHTML=`
+    <h2 style="font-size:1.15rem">${activeJob.title}</h2>
+    <div class="sub" style="color:#0E5B4A;font-weight:600">${b.name}</div>
+    <div class="sub">${activeJob.city}, ${activeJob.prov}${activeJob.remote?' · Remote':''}</div>
+    <div class="chips"><span class="tag grey">${activeJob.type}</span><span class="tag grey">${activeJob.band}</span></div>
+    <div class="section-title">Description</div>
+    <div style="font-size:.86rem;line-height:1.6">${activeJob.desc}</div>
+    <div class="section-title">Skills required</div>
+    <div class="chips">${activeJob.skills.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+    <button class="btn" onclick="startApply()">${t("apply_now")}</button>`;
+  go("job");
+}
+
+/* ============================ APPLY FLOW ============================ */
+function startApply(){
+  consentGiven=false; applySetStep(1); go("apply");
+}
+function renderApply(){
+  if(!activeJob){document.getElementById("applyJobLine").textContent="";return}
+  const b=BUSINESSES.find(x=>x.id===activeJob.bi);
+  document.getElementById("applyJobLine").innerHTML=`<b>${activeJob.title}</b> · ${b.name}`;
+  document.getElementById("fieldToggles").innerHTML=FIELDS.map((f,i)=>`
+    <div class="field-row">
+      <div class="lbl"><b>${f.label}</b><small>${f.prev()}</small></div>
+      <div class="switch ${f.on?'on':''}" onclick="toggleField(${i})"></div>
+    </div>`).join("");
+}
+function toggleField(i){FIELDS[i].on=!FIELDS[i].on;renderApply()}
+function applySetStep(n){
+  const pct=[25,50,75,100][n-1];
+  document.getElementById("applyFill").style.width=pct+"%";
+  for(let s=1;s<=4;s++){
+    document.getElementById("applyStep"+s).style.display=(s===n)?"block":"none";
+    document.getElementById("stp"+s).innerHTML=(s===n||s<n)?`<b>${s} ${["Share","Consent","Send","Done"][s-1]}</b>`:`${s} ${["Share","Consent","Send","Done"][s-1]}`;
+  }
+}
+function applyGoConsent(){
+  if(!FIELDS.some(f=>f.on)){toast("Select at least one field to share");return}
+  document.getElementById("consentFields").innerHTML=FIELDS.filter(f=>f.on).map(f=>`<span class="tag">${f.label}</span>`).join("");
+  const raw={FULL_NAME:PROFILE.name,PHONE:PROFILE.phone,EMAIL:PROFILE.email,ID_NUMBER:PROFILE.id,CITY:PROFILE.city};
+  document.getElementById("employerPreview").innerHTML=FIELDS.filter(f=>f.on&&raw[f.key]).map(f=>
+    `<div class="field-row"><div class="lbl"><b>${f.label}</b></div><small style="font-family:monospace;color:#0E5B4A;font-size:.78rem">${employerPreview(f.key,raw[f.key])}</small></div>`
+  ).join("");
+  consentGiven=false;
+  document.getElementById("consentBox").classList.remove("on");
+  document.getElementById("shareBtn").disabled=true;
+  applySetStep(2);
+}
+function applyBackToFields(){applySetStep(1)}
+function toggleConsent(){
+  consentGiven=!consentGiven;
+  document.getElementById("consentBox").classList.toggle("on",consentGiven);
+  document.getElementById("shareBtn").disabled=!consentGiven;
+}
+function applySubmit(){
+  applySetStep(3);
+  const labels=["Encrypting on device…","Sending directly to employer…","Wiping temporary data…"];
+  let i=0;
+  document.getElementById("progressLabel").textContent=labels[0];
+  const tt=setInterval(()=>{
+    i++;
+    if(i<labels.length){document.getElementById("progressLabel").textContent=labels[i]}
+    else{
+      clearInterval(tt);
+      const code="BZ-"+Math.random().toString(16).slice(2,6).toUpperCase();
+      const fields=FIELDS.filter(f=>f.on).map(f=>f.key);
+      document.getElementById("confirmCode").textContent=code;
+      document.getElementById("sharedSummary").innerHTML=fields.map(k=>`<span class="tag">${k.replace("_"," ")}</span>`).join("");
+      const rec={code,job:activeJob.title,employer:BUSINESSES.find(b=>b.id===activeJob.bi).name,fields,at:now()};
+      store.history.unshift(rec);
+      store.consents.unshift({purpose:`Application for '${activeJob.title}'`,recipient:rec.employer,fields,at:now()});
+      store.audit.unshift({action:"GRANT",detail:`Consent granted to ${rec.employer} — application for '${activeJob.title}'`,at:now()});
+      store.audit.unshift({action:"SHARE",detail:`Shared ${fields.join(",")} with ${rec.employer} — not retained`,at:now()});
+      store.applications.unshift({...rec,phone:maskPhone(PROFILE.phone),email:maskEmail(PROFILE.email),name:maskName(PROFILE.name)});
+      store.save();
+      applySetStep(4);
+    }
+  },900);
+}
+
+/* ============================ TALENT ============================ */
+function renderTalent(){
+  const q=(document.getElementById("talentSearch").value||"").toLowerCase();
+  const list=TALENT.filter(x=>!q||x.skills.some(s=>s.toLowerCase().includes(q))||x.h.toLowerCase().includes(q));
+  document.getElementById("talentList").innerHTML=list.map(x=>`
+    <div class="card" style="cursor:default">
+      <div class="row"><h3>${x.n}</h3><span class="tag grey">${x.city}</span></div>
+      <div class="sub">${x.h}</div>
+      <div class="chips" style="padding-bottom:0">${x.skills.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+      <div class="sub">${x.yrs} yrs · ${x.proj} projects</div>
+      <button class="btn out" onclick="toast('Connection request sent. The candidate decides what to share.')">Request to connect</button>
+    </div>`).join("")||'<div class="sub">No results found</div>';
+}
+
+/* ============================ BUSINESS DASHBOARD + PAYMENT HUB ============================ */
+
+function dashTab(c){dashCur=c;
+  ["ads","jobs","apps","pay"].forEach(x=>{
+    const el=document.getElementById("tab"+x[0].toUpperCase()+x.slice(1));
+    if(el) el.classList.toggle("on",x===c);
+  });
+  renderDash();
+}
+function setMaskMode(m){maskMode=m;
+  ["strict","employer","revealed"].forEach(x=>document.getElementById("m_"+x).classList.toggle("on",x===m));
+  renderDash();
+}
+function renderDash(){
+  const body=document.getElementById("dashBody");
+  if(dashCur==="ads"){
+    const email=getBusinessEmail();
+    const ads=getBulkVisibleAds();
+    body.innerHTML=`
+      <div class="card" style="cursor:default;background:#F1F7F3">
+        <div class="row"><h3>First promotion is on us</h3><span class="tag">FREE · 30 DAYS</span></div>
+        <div class="sub">Every business gets one free live ad for 30 days. Sponsored placement, boosts and additional ads use a quotation.</div>
+        <label class="sub" for="businessEmail" style="display:block;margin-top:10px">Business account email</label>
+        <div class="ad-account"><input type="email" id="businessEmail" value="${esc(email)}" autocomplete="email" placeholder="you@business.co.za"><button class="btn out" onclick="saveBusinessEmail()">Save</button></div>
+      </div>
+      <button class="btn" onclick="createAd()">+ New promotion</button>
+      ${bulkAdsToolbarHtml()}
+      <div class="banner">🛡️ Draft previews stay visible. Your first standard ad can go LIVE immediately with no payment.</div>
+      <div class="card" onclick="openPricing()" style="background:#FFF8E8"><div class="row"><h3>💰 Grow your business — see all plans</h3></div>
+      <div class="sub">Sponsored · Verified · Storefront · Recruitment Pro · Analytics</div></div>
+      ${ads.map(a=>{
+        const adEmail=a.ownerEmail||email;
+        const freeAvailable=canPublishFreeFirstAd(adEmail,a);
+        const expiry=a.expiresAt?new Date(a.expiresAt).toLocaleDateString("en-ZA"):"";
+        const status=a.status==="LIVE"?'<span class="tag">● LIVE</span>':a.status==="EXPIRED"?'<span class="tag grey">EXPIRED</span>':'<span class="tag gold">DRAFT PREVIEW</span>';
+        return `<div class="card" style="cursor:default"><div class="row"><label style="display:flex;align-items:center;gap:7px"><input type="checkbox" class="bulk-ad-check" ${bulkSelectedAds.has(String(a.id))?"checked":""} onchange="toggleBulkAd('${esc(a.id)}',this.checked)"> Select</label><h3>${esc(a.title||"Promotion")}</h3>${status}</div>
+          <div class="ad-preview"><div class="preview-label">Customer preview · ${a.status==="LIVE"?"Live listing":"Draft listing"}</div><h3>${esc(a.title||"Promotion")}</h3><div class="sub" style="margin-top:5px">${esc(a.desc||"Add a short message about your business or offer.")}</div><div class="sub" style="margin-top:8px">${a.status==="LIVE"?`Local business promotion${expiry?` · live until ${expiry}`:""}`:"Standard listing · not sponsored"}</div></div>
+          ${a.status==="LIVE"?`<div class="sub" style="margin-top:8px">${a.isFreeFirst?"✅ Free first ad · 30 days":"✅ Published"}${expiry?` · expires ${expiry}`:""}</div>`:`<div class="ad-actions"><button class="btn ${freeAvailable?"":"out"}" ${freeAvailable?`onclick="publishFreeFirstAd('${esc(a.id)}')"`:"disabled"}>${freeAvailable?"Publish Free First Ad":"First free ad already used"}</button><button class="btn gold" onclick="openAdQuote('${esc(a.id)}')">Request Quotation (RFQ)</button></div>${!freeAvailable?'<div class="sub" style="margin-top:7px">Payment applies to your second ad, boosts or Sponsored placement.</div>':""}`}
+          <div class="ad-actions"><button class="btn out" onclick="editAd('${esc(a.id)}')">Edit</button><button class="btn out" onclick="deleteAd('${esc(a.id)}')">Delete</button></div>
+        </div>`;
+      }).join("") || `<div class="sub">No promotions yet. Create a draft to see its customer preview, then publish your first ad free for 30 days.</div>`}`;
+  } else if(dashCur==="jobs"){
+    body.innerHTML=`
+      <button class="btn" onclick="toast('Job drafted — goes live after payment confirmation')">+ ${t("tab_jobs")}</button>
+      <div class="card" style="cursor:default;background:#FDF3D4"><div class="row"><h3>✓ Verified badge</h3><span class="tag gold">Price on Quotation</span></div>
+      <div class="sub">Optional extras — core access is always free.</div></div>
+      ${JOBS.filter(j=>j.bi===1).map(j=>`<div class="card" style="cursor:default"><div class="row"><h3>${j.title}</h3><span class="tag grey">${j.type}</span></div>
+        <div class="sub">${j.prov} · ${j.band}</div></div>`).join("")}`;
+  } else if(dashCur==="apps"){
+    const apps=store.applications;
+    const lv=maskMode==="employer"?"standard":maskMode;
+    body.innerHTML=`
+      <div class="banner">🛡️ Applicant information is masked — only the fields each candidate chose to share.</div>
+      ${apps.length?apps.map(a=>`
+        <div class="card" style="cursor:default">
+          <div class="row"><h3>${a.job}</h3><span class="tag gold">${a.code}</span></div>
+          <div class="sub" style="font-family:monospace">Name: ${maskName(PROFILE.name,lv)} | Phone: ${maskPhone(PROFILE.phone,lv)}</div>
+          <div class="sub" style="font-family:monospace">Email: ${maskEmail(PROFILE.email,lv)} | ID: ${maskId(PROFILE.id,lv)}</div>
+          <div class="chips" style="padding-bottom:0">${a.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
+          ${maskMode==="revealed"?'<div class="banner gold">🔓 Authorised reveal (auto re-masks after 30s in the app).</div>':'<div class="sub">🔒 Hidden — revealed only with candidate authorisation</div>'}
+          <button class="btn out" onclick="toast('Unlock request sent — the candidate is in control.')">Request contact unlock</button>
+          ${empDocsHtml(a)}
+        </div>`).join(""):'<div class="sub">No applications yet — when someone applies to your job, it appears here.</div>'}`;
+  } else {
+    // -------- PAYMENT HUB — quotation-only (bank details live on the invoice) --------
+    body.innerHTML=`
+      <div class="banner gold">🏦 <b>${t("payment_hub")||"Payment Hub"}</b> — Payment by EFT — Bank details are provided ONLY on your official Quotation / Pro-forma Invoice after RFQ. No bank details are shown on the public app or website.</div>
+      <div class="section-title">1 · Choose a product</div>
+      <div class="chips">${PLANS.slice(0,6).map((p,i)=>`<span class="chip ${payDraft&&payDraft.plan===i?'on':''}" onclick="paySelect(${i})">${p[0]}</span>`).join("")}</div>
+      ${payDraft?`
+        <div class="section-title">2 · Request Quotation (RFQ)</div>
+        ${payDraft.status==="QUOTATION_REQUESTED"?`
+          <div class="banner">📨 <b>RFQ sent to the Advisor console</b> (reference ${payDraft.ref}). An administrator issues your official Quotation / Pro-forma Invoice — with VAT, bank details, refund rules and the payment reference — and delivers it to you.</div>
+          <button class="btn gold" onclick="quotationIssued()">📄 I have received my quotation</button>
+        `:`
+          <div class="card" style="cursor:default">
+            ${payDetailsBlock()}
+            <div class="field-row"><div class="lbl"><b>Amount</b></div><b style="color:#0E5B4A">As quoted on your invoice</b></div>
+            <div class="sub">🔒 Bank details appear ONLY on your official Quotation / Pro-forma Invoice document — never in the app or on the website.</div>
+          </div>
+          <div class="section-title">3 · Pay & confirm</div>
+          <button class="btn" onclick="paySubmit()">✅ ${t("i_have_paid")||"I have paid — submit proof"}</button>
+          ${payDraft.status==="PROOF_SUBMITTED"?`
+            <div class="banner red">⏳ <b>${t("awaiting_confirm")||"Awaiting confirmation"}</b> — dual control: bank statement match + operator sign-off. Nothing goes live before both.</div>
+            <button class="btn gold" onclick="payConfirm()">👮 Operator: confirm payment (dual control)</button>
+          `:""}
+          ${payDraft.status==="PAYMENT_CONFIRMED"?`
+            <div class="banner">✅ <b>PAYMENT CONFIRMED</b> — your ad is now LIVE. Reference ${payDraft.ref} logged in the audit trail.</div>
+          `:""}
+        `}
+      `:`
+        <div class="sub">Select a product, then request a quotation — pricing is set per RFQ.</div>
+        <button class="btn gold" onclick="requestQuote()">Request Quotation (RFQ)</button>
+      `}`;
+  }
+}
+/* ============================ BULK ADVERT LOADING ============================ */
+function getBulkUserRole(){
+  const stored=localStorage.getItem("bz_user_role");
+  const role=String(stored||"").trim().toLowerCase().replace(/[\s-]+/g,"_");
+  if(role==="admin")return "admin";
+  if(role==="official"||role==="state_loader"||role==="state")return "official";
+  if(role==="business")return "business";
+  return getBusinessEmail()==="siseko@ilithafintech.co.za"?"admin":"business";
+}
+function getBulkRoleLabel(){const r=getBulkUserRole();return r==="admin"?"Admin":r==="official"?"Official / State loader":"Business";}
+function setBulkRole(role){if(!["business","official","admin"].includes(role))return;localStorage.setItem("bz_user_role",role);bulkSelectedAds.clear();renderDash();toast("Prototype role set to "+getBulkRoleLabel());}
+function canBulkManageAll(){return getBulkUserRole()!=="business";}
+function getBulkVisibleAds(){
+  const all=store.ads||[];
+  if(canBulkManageAll())return all;
+  const email=getBusinessEmail();
+  return all.filter(a=>String(a.ownerEmail||email).trim().toLowerCase()===email);
+}
+function bulkAdsToolbarHtml(){
+  const all=getBulkVisibleAds();
+  const selected=all.filter(a=>bulkSelectedAds.has(String(a.id))).length;
+  return `<div class="card" style="cursor:default;background:#F7FAF8;margin:10px 0">
+    <div class="row"><h3>Bulk advert tools</h3><span class="tag">${esc(getBulkRoleLabel())}</span></div>
+    <label class="sub" for="bulkRoleSelect">Prototype role (local demo only)</label><select id="bulkRoleSelect" onchange="setBulkRole(this.value)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:5px 0 10px"><option value="business" ${getBulkUserRole()==="business"?"selected":""}>Business</option><option value="official" ${getBulkUserRole()==="official"?"selected":""}>Official / State loader</option><option value="admin" ${getBulkUserRole()==="admin"?"selected":""}>Admin</option></select>
+    <div class="sub">Bulk loading is local to this device. Businesses can load up to 20 adverts per CSV and manage only their own.</div>
+    <div class="ad-actions"><button class="btn" onclick="openBulkUpload()">Bulk Upload Adverts</button><button class="btn out" onclick="downloadBulkTemplate()">Download Template (CSV)</button></div>
+    <div class="ad-actions"><button class="btn out" onclick="selectAllBulkAds()">${selected===all.length&&all.length?"Clear Selection":"Select All"}</button><button class="btn out" onclick="publishSelectedAds()">Publish Selected</button><button class="btn out" onclick="deleteSelectedAds()">Delete Selected</button><button class="btn out" onclick="extendSelectedAds()">Extend 30 Days</button></div>
+    <div class="sub">${selected} selected · Admin and Official / State loader roles can manage all local adverts.</div>
+    <div class="sub" style="font-size:.68rem">Prototype role: <code>localStorage.bz_user_role</code> = admin, official, state_loader, or business. This is not secure authorization.</div>
+  </div>`;
+}
+const BULK_COLUMNS=["Title","Description","Category","Location","Province","Contact Email","Website","Price","Expiry Date"];
+function downloadBulkTemplate(){
+  const csv=BULK_COLUMNS.map(csvEscape).join(",")+"\r\n";
+  downloadTextFile("ilitha-biz-adverts-template.csv",csv,"text/csv;charset=utf-8");
+}
+function csvEscape(value){const s=String(value??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function downloadTextFile(name,text,type){
+  const blob=new Blob(["\ufeff",text],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function parseBulkCsv(text){
+  text=String(text||"").replace(/^\ufeff/,"");const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}
+    else if(c==='"')quoted=true;
+    else if(c===","){row.push(cell);cell="";}
+    else if(c==="\n"){row.push(cell.replace(/\r$/, ""));rows.push(row);row=[];cell="";}
+    else cell+=c;
+  }
+  if(cell.length||row.length){row.push(cell.replace(/\r$/, ""));rows.push(row);}
+  return rows.filter(r=>r.some(v=>String(v).trim()!==""));
+}
+function bulkValidateRows(text){
+  const matrix=parseBulkCsv(text);if(!matrix.length)return {rows:[],fileError:"The CSV file is empty."};
+  const headers=matrix[0].map(h=>String(h||"").trim().toLowerCase());
+  const indexes={};BULK_COLUMNS.forEach(c=>indexes[c]=headers.indexOf(c.toLowerCase()));
+  const missing=BULK_COLUMNS.filter(c=>indexes[c]<0);
+  if(missing.length)return {rows:[],fileError:"Missing CSV columns: "+missing.join(", ")};
+  const data=matrix.slice(1);if(!data.length)return {rows:[],fileError:"The CSV has a header but no advert rows."};
+  if(getBulkUserRole()==="business"&&data.length>20)return {rows:[],fileError:"Business bulk uploads are limited to 20 rows per CSV."};
+  if(data.length>1000)return {rows:[],fileError:"A CSV can contain no more than 1,000 rows."};
+  const rows=data.map((cells,i)=>{
+    const value={};BULK_COLUMNS.forEach(c=>value[c]=String(cells[indexes[c]]??"").trim());
+    const errors=[];
+    if(!value.Title)errors.push("missing title");
+    if(!value.Description)errors.push("missing description");
+    if(Array.from(value.Description).length>160)errors.push("description too long (max 160 characters)");
+    if(!value.Category)errors.push("missing category");else if(!CATEGORIES.some(c=>c.toLowerCase()===value.Category.toLowerCase()))errors.push("unknown category");
+    if(!value.Location)errors.push("missing location");
+    if(!value.Province)errors.push("missing province");else if(!PROVINCES.some(p=>p.toLowerCase()===value.Province.toLowerCase()))errors.push("unknown province");
+    if(!value["Contact Email"])errors.push("missing contact email");else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value["Contact Email"]))errors.push("invalid contact email");
+    if(value.Website){try{const u=new URL(/^https?:\/\//i.test(value.Website)?value.Website:"https://"+value.Website);if(!u.hostname.includes("."))errors.push("invalid website");}catch(e){errors.push("invalid website");}}
+    if(value.Price&&(!/^(?:\d+(?:\.\d{1,2})?)$/.test(value.Price)||Number(value.Price)<0))errors.push("price must be a non-negative amount");
+    let expiresAt=0;if(value["Expiry Date"]){const t=Date.parse(value["Expiry Date"]);if(!Number.isFinite(t))errors.push("invalid expiry date");else if(t<=Date.now())errors.push("expiry date must be in the future");else expiresAt=t;}
+    return {rowNumber:i+2,value,errors,expiresAt};
+  });
+  return {rows,fileError:""};
+}
+function openBulkUpload(){
+  bulkRows=[];bulkErrors=[];bulkProcessed=false;
+  modal("Bulk Upload Adverts",`<div class="banner">Upload a CSV using the provided template. Green rows are ready; red rows need correction. Business accounts are limited to 20 rows per upload and their own adverts.</div>
+    <div class="ad-actions"><button class="btn out" onclick="downloadBulkTemplate()">Download Template (CSV)</button></div>
+    <label class="sub" for="bulkCsvFile">Choose CSV file</label><input id="bulkCsvFile" type="file" accept=".csv,text/csv" onchange="bulkFileSelected(this)" style="display:block;width:100%;margin:8px 0 12px">
+    <div id="bulkPreview"><div class="sub">No file selected.</div></div>
+    <div id="bulkActions" class="ad-actions" style="display:none"><button class="btn" onclick="processBulkRows('publish')">Publish All Valid</button><button class="btn out" onclick="processBulkRows('draft')">Save All as Drafts</button></div>
+    <button class="btn out" onclick="closeModal()">Cancel</button>`);
+}
+function bulkFileSelected(input){
+  const file=input&&input.files&&input.files[0];if(!file)return;
+  if(!/\.csv$/i.test(file.name)){document.getElementById("bulkPreview").innerHTML='<div class="banner red">Please choose a CSV file.</div>';return;}
+  const reader=new FileReader();reader.onload=()=>{
+    const parsed=bulkValidateRows(reader.result);
+    if(parsed.fileError){bulkRows=[];bulkErrors=[{rowNumber:"—",value:{Title:file.name},errors:[parsed.fileError]}];renderBulkPreview(parsed.fileError);return;}
+    bulkRows=parsed.rows;bulkErrors=[];renderBulkPreview();
+  };reader.onerror=()=>{bulkErrors=[{rowNumber:"—",value:{Title:file.name},errors:["Could not read the CSV file."]}];renderBulkPreview();};reader.readAsText(file);
+}
+function renderBulkPreview(fileError){
+  const target=document.getElementById("bulkPreview");if(!target)return;
+  const valid=bulkRows.filter(r=>!r.errors.length).length,invalid=bulkRows.length-valid;
+  const rows=bulkRows.map(r=>`<tr style="background:${r.errors.length?"#FDECEC":"#EAF7EF"};color:${r.errors.length?"#8B1E1E":"#155A36"}"><td>${r.rowNumber}</td><td>${esc(r.value.Title)}</td><td>${esc(r.value.Description)}</td><td>${esc(r.value.Category)}</td><td>${esc(r.value.Location)}</td><td>${esc(r.value.Province)}</td><td>${esc(r.value["Contact Email"])}</td><td>${r.errors.length?esc(r.errors.join("; ")):"Valid"}</td></tr>`).join("");
+  target.innerHTML=(fileError?`<div class="banner red">${esc(fileError)}</div>`:`<div class="banner">Preview: ${valid} valid · ${invalid} with errors. Invalid rows will not be saved or published.</div>`)+
+    (rows?`<div style="overflow:auto;max-height:310px"><table style="width:100%;border-collapse:collapse;font-size:.68rem"><thead><tr>${["Row","Title","Description","Category","Location","Province","Contact Email","Validation"].map(x=>`<th style="text-align:left;padding:6px;border-bottom:1px solid var(--line)">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`:"")+
+    (fileError&&bulkErrors.length?'<button class="btn out" onclick="downloadBulkErrorReport()">Download error report</button>':"");
+  const actions=document.getElementById("bulkActions");if(actions)actions.style.display=bulkRows.length&&!fileError&&!bulkProcessed?"flex":"none";
+}
+function bulkMakeAd(row,status,isFreeFirst){
+  const v=row.value,email=getBusinessEmail();
+  return {id:"bulk-"+Date.now()+"-"+Math.random().toString(36).slice(2,9),title:v.Title,desc:v.Description,category:CATEGORIES.find(c=>c.toLowerCase()===v.Category.toLowerCase())||v.Category,location:v.Location,province:PROVINCES.find(p=>p.toLowerCase()===v.Province.toLowerCase())||v.Province,contactEmail:v["Contact Email"].toLowerCase(),website:v.Website||"",price:v.Price?Number(v.Price):null,status,ownerEmail:email,createdAt:Date.now(),publishedAt:status==="LIVE"?Date.now():0,expiresAt:row.expiresAt||Date.now()+30*24*60*60*1000,isFreeFirst:!!isFreeFirst,officialLoaded:getBulkUserRole()!=="business"};
+}
+function processBulkRows(mode){
+  if(bulkProcessed){toast("This CSV has already been processed");return;}
+  if(!canBulkManageAll()&&bulkRows.length>20){toast("Business bulk upload limit is 20 adverts");return;}
+  const valid=bulkRows.filter(r=>!r.errors.length);bulkErrors=bulkRows.filter(r=>r.errors.length).map(r=>({rowNumber:r.rowNumber,value:r.value,errors:r.errors.slice()}));
+  if(!valid.length){toast("No valid rows to process");downloadBulkErrorReport();return;}
+  if(!store.ads)store.ads=[];
+  const role=getBulkUserRole(),email=getBusinessEmail();let published=0, savedDrafts=0;
+  let businessFreeAvailable=role==="business"&&canPublishFreeFirstAd(email,null);
+  valid.forEach(row=>{
+    let status="DRAFT",free=false;
+    if(mode==="publish"){
+      if(role!=="business"){status="LIVE";}
+      else if(businessFreeAvailable){status="LIVE";free=true;businessFreeAvailable=false;}
+      else {const reason="Paid quotation/payment required for additional standard ads; saved as draft.";row.errors.push(reason);bulkErrors.push({rowNumber:row.rowNumber,value:row.value,errors:[reason]});}
+    }
+    const ad=bulkMakeAd(row,status,free);store.ads.unshift(ad);
+    if(status==="LIVE")published++;else savedDrafts++;
+  });
+  if(mode==="publish"&&published&&role==="business")localStorage.setItem("bz_free_first_ad_"+email,"used");
+  store.audit.unshift({action:mode==="publish"?"BULK_AD_PUBLISH":"BULK_AD_DRAFT",detail:`Bulk ${mode}: ${published} published, ${savedDrafts} saved as drafts, ${bulkErrors.length} failed`,at:now()});
+  store.save();renderDash();renderDirectory();
+  bulkProcessed=true;renderBulkPreview();
+  const reportBtn=bulkErrors.length?'<button class="btn out" onclick="downloadBulkErrorReport()">Download error report</button>':'';
+  const result=`<div class="banner ${bulkErrors.length?"gold":""}">${mode==="publish"?`${published} published, ${bulkErrors.length} failed.`:`${savedDrafts} saved as drafts, ${bulkErrors.length} failed.`}${savedDrafts&&mode==="publish"?` ${savedDrafts} additional valid advert(s) saved as drafts.`:""}</div>${reportBtn}`;
+  document.getElementById("bulkPreview").insertAdjacentHTML("afterbegin",result);
+  toast(mode==="publish"?`${published} published · ${bulkErrors.length} failed`:`${savedDrafts} drafts saved · ${bulkErrors.length} failed`);
+}
+function downloadBulkErrorReport(){
+  if(!bulkErrors.length){toast("There are no errors to download");return;}
+  const lines=[["Row","Title","Errors"].map(csvEscape).join(",")].concat(bulkErrors.map(e=>[e.rowNumber,e.value&&e.value.Title||"",e.errors.join("; ")].map(csvEscape).join(",")));
+  downloadTextFile("ilitha-biz-bulk-errors.csv",lines.join("\r\n"),"text/csv;charset=utf-8");
+}
+function toggleBulkAd(id,checked){if(checked)bulkSelectedAds.add(String(id));else bulkSelectedAds.delete(String(id));renderDash();}
+function selectAllBulkAds(){const ads=getBulkVisibleAds();if(ads.length&&ads.every(a=>bulkSelectedAds.has(String(a.id))))bulkSelectedAds.clear();else ads.forEach(a=>bulkSelectedAds.add(String(a.id)));renderDash();}
+function getSelectedBulkAds(){const allowed=new Set(getBulkVisibleAds().map(a=>String(a.id)));return (store.ads||[]).filter(a=>allowed.has(String(a.id))&&bulkSelectedAds.has(String(a.id)));}
+function publishSelectedAds(){
+  const ads=getSelectedBulkAds();if(!ads.length){toast("Select adverts first");return;}
+  const role=getBulkUserRole(),email=getBusinessEmail();let count=0,blocked=0;
+  ads.forEach(a=>{
+    if(a.status==="LIVE"){blocked++;return;}
+    if(role==="business"&&!canPublishFreeFirstAd(String(a.ownerEmail||email).toLowerCase(),a)){blocked++;return;}
+    const first=role==="business";a.status="LIVE";a.publishedAt=Date.now();a.expiresAt=Date.now()+30*24*60*60*1000;a.isFreeFirst=first;a.officialLoaded=role!=="business";count++;
+    if(first)localStorage.setItem("bz_free_first_ad_"+String(a.ownerEmail||email).toLowerCase(),"used");
+  });
+  store.save();bulkSelectedAds.clear();renderDash();renderDirectory();toast(`${count} published${blocked?` · ${blocked} need paid quotation/payment`:""}`);
+}
+function deleteSelectedAds(){
+  const ads=getSelectedBulkAds();if(!ads.length){toast("Select adverts first");return;}
+  if(!confirm(`Delete ${ads.length} selected advert(s)? Live adverts will disappear from Directory.`))return;
+  const ids=new Set(ads.map(a=>String(a.id)));store.ads=(store.ads||[]).filter(a=>!ids.has(String(a.id)));
+  store.audit.unshift({action:"BULK_AD_DELETE",detail:`Deleted ${ids.size} selected adverts`,at:now()});store.save();bulkSelectedAds.clear();renderDash();renderDirectory();toast(`${ids.size} adverts deleted`);
+}
+function extendSelectedAds(){
+  const ads=getSelectedBulkAds();if(!ads.length){toast("Select adverts first");return;}
+  let count=0,skipped=0;ads.forEach(a=>{if(a.status!=="LIVE"){skipped++;return;}const current=Number.isFinite(Number(a.expiresAt))?Number(a.expiresAt):Date.parse(a.expiresAt)||0;a.expiresAt=Math.max(Date.now(),current)+30*24*60*60*1000;count++;});
+  store.save();renderDash();renderDirectory();toast(`${count} live adverts extended 30 days${skipped?` · ${skipped} non-live skipped`:""}`);
+}
+
+function paySelect(i){
+  const seq=String(100000+Math.floor(Math.random()*899999)).slice(0,6);
+  payDraft={plan:i,ref:"IB-2026-"+seq,status:"SELECTED"};
+  renderDash();
+}
+function requestQuote(){
+  if(!payDraft){toast("Choose a product first");return;}
+  payDraft.status="QUOTATION_REQUESTED";
+  store.audit.unshift({action:"RFQ",detail:`RFQ ${payDraft.ref} created in the Advisor console — quotation requested for ${PLANS[payDraft.plan][0]}`,at:now()});
+  store.save(); renderDash();
+  toast("RFQ sent — your quotation will be issued");
+}
+function quotationIssued(){
+  payDraft.status="QUOTATION_ISSUED";
+  store.audit.unshift({action:"QUOTATION",detail:`Official Quotation / Pro-forma Invoice issued for ${payDraft.ref} — VAT, bank details and refund rules on the document`,at:now()});
+  store.save(); renderDash();
+  toast("Quotation issued — pay by EFT using the reference on the document");
+}
+function copyRow(btn){
+  const v=btn.getAttribute("data-v")||"";
+  const done=()=>toast(t("copied")||"Copied!");
+  const fb=()=>{const ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(fb);}else fb();
+}
+function payDetailsBlock(){
+  // Bank details NEVER render in the app — they appear ONLY on the official
+  // Quotation / Pro-forma Invoice document issued after the RFQ.
+  const cp=(val)=>`<button class="btn out" style="padding:5px 12px;font-size:.72rem;margin-left:8px" data-v="${val}" onclick="copyRow(this)">${t("copy_btn")||"Copy"}</button>`;
+  return `<div class="field-row"><div class="lbl"><b>Quotation</b></div><b style="font-family:monospace;color:#0E5B4A">${payDraft.ref}</b>${cp(payDraft.ref)}</div>`+
+    `<div class="sub">Pay by EFT using the reference printed on your official Quotation / Pro-forma Invoice.</div>`;
+}
+function paySubmit(){
+  payDraft.status="PROOF_SUBMITTED";
+  store.payments.unshift({ref:payDraft.ref,plan:PLANS[payDraft.plan][0],status:"PROOF_SUBMITTED",at:now()});
+  store.audit.unshift({action:"PAYMENT",detail:`Proof of payment submitted for quotation ${payDraft.ref} — awaiting dual confirmation`,at:now()});
+  store.save(); renderDash();
+  toast("Proof submitted — awaiting strict confirmation");
+}
+function payConfirm(){
+  payDraft.status="PAYMENT_CONFIRMED";
+  const p=store.payments.find(x=>x.ref===payDraft.ref); if(p)p.status="PAYMENT_CONFIRMED";
+  store.audit.unshift({action:"PAYMENT_CONFIRMED",detail:`Payment ${payDraft.ref} dual-confirmed (bank statement + operator sign-off) — placement is LIVE`,at:now()});
+  if(!store.ads)store.ads=[];
+  const ad=payDraft.adId&&store.ads.find(x=>x.id===payDraft.adId);
+  if(ad){ad.status="LIVE";ad.isFreeFirst=false;ad.paid=true;ad.publishedAt=Date.now();ad.expiresAt=Date.now()+30*24*60*60*1000;ad.desc=ad.desc||"Published promotion";}
+  else store.ads.unshift({id:"ad-"+Date.now(),title:PLANS[payDraft.plan][0],desc:"Quotation "+payDraft.ref+" paid & confirmed",status:"LIVE",ownerEmail:getBusinessEmail(),paid:true,publishedAt:Date.now(),expiresAt:Date.now()+30*24*60*60*1000});
+  store.save(); renderDash();
+  toast("Payment confirmed — placement is now LIVE");
+}
+function getBusinessEmail(){return (localStorage.getItem("bz_business_email")||"siseko@ilithafintech.co.za").trim().toLowerCase();}
+function saveBusinessEmail(){
+  const input=document.getElementById("businessEmail"), email=(input&&input.value||"").trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Enter a valid business email");return;}
+  localStorage.setItem("bz_business_email",email);renderDash();toast("Business account saved on this device");
+}
+function canPublishFreeFirstAd(email,ad){
+  if(!email)return false;
+  const key="bz_free_first_ad_"+email;
+  if(localStorage.getItem(key)==="used")return false;
+  return !(store.ads||[]).some(x=>x!==ad&&x.status==="LIVE"&&(!x.ownerEmail||String(x.ownerEmail).toLowerCase()===email));
+}
+function createAd(){
+  const n=(store.ads||[]).length+1;
+  modal("Create a promotion",`<div class="banner">Your first standard business ad is free and can go live for 30 days. Preview it before publishing.</div>
+    <label class="sub" for="newAdTitle">Promotion title</label><input id="newAdTitle" maxlength="70" value="New promotion ${n}" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <label class="sub" for="newAdDesc">What should local customers see?</label><textarea id="newAdDesc" maxlength="220" rows="3" placeholder="Describe your offer, product or service" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px;resize:vertical">A local business promotion — update this message with your offer.</textarea>
+    <label class="sub" for="newAdLocation">Business location</label><input id="newAdLocation" maxlength="90" value="Mangaung Bloemfontein" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <label class="sub" for="newAdContact">Public contact email</label><input id="newAdContact" type="email" maxlength="120" value="${esc(getBusinessEmail())}" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <button class="btn" onclick="saveDraftAd()">Save draft &amp; show preview</button><button class="btn out" onclick="closeModal()">Cancel</button>`);
+}
+function saveDraftAd(){
+  if(!store.ads)store.ads=[];
+  const title=(document.getElementById("newAdTitle").value||"New promotion").trim().slice(0,70);
+  const desc=(document.getElementById("newAdDesc").value||"").trim().slice(0,220);
+  const location=(document.getElementById("newAdLocation").value||"Mangaung Bloemfontein").trim().slice(0,90);
+  const contactEmail=(document.getElementById("newAdContact").value||getBusinessEmail()).trim().toLowerCase();
+  const ad={id:"ad-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),title:title||"New promotion",desc:desc||"Local business promotion",location:location||"Mangaung Bloemfontein",contactEmail, status:"DRAFT",ownerEmail:getBusinessEmail(),createdAt:Date.now()};
+  store.ads.unshift(ad);
+  store.audit.unshift({action:"AD_DRAFT",detail:"Promotion draft created locally — visible preview; no payment required for first ad",at:now()});
+  store.save();closeModal();dashTab("ads");toast("Draft saved — preview shown. Publish your first ad free.");
+}
+function publishFreeFirstAd(id){
+  const ad=(store.ads||[]).find(x=>x.id===id);if(!ad)return;
+  const email=String(ad.ownerEmail||getBusinessEmail()).trim().toLowerCase();
+  if(!canPublishFreeFirstAd(email,ad)){toast("The free first-ad offer has already been used for this business. Use RFQ for another ad or a boost.");renderDash();return;}
+  const admin=email==="siseko@ilithafintech.co.za";
+  ad.status="LIVE";ad.isFreeFirst=true;ad.paid=false;ad.publishedAt=Date.now();ad.expiresAt=Date.now()+30*24*60*60*1000;ad.ownerEmail=email;
+  localStorage.setItem("bz_free_first_ad_"+email,"used");
+  store.audit.unshift({action:"AD_FREE_PUBLISHED",detail:`${admin?"Founder/admin":"Business"} published first ad free for 30 days — ${ad.title}`,at:now()});
+  store.save();renderDash();toast("Published LIVE — free for 30 days. No payment required.");
+}
+function openAdQuote(id){
+  paySelect(0);payDraft.adId=id;dashTab("pay");
+}
+function editAd(id){
+  const ad=(store.ads||[]).find(x=>String(x.id)===String(id));if(!ad)return;
+  modal("Edit promotion",`<label class="sub" for="editAdTitle">Title</label><input id="editAdTitle" maxlength="70" value="${esc(ad.title||"")}" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <label class="sub" for="editAdDesc">Description</label><textarea id="editAdDesc" maxlength="220" rows="3" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">${esc(ad.desc||"")}</textarea>
+    <label class="sub" for="editAdLocation">Location</label><input id="editAdLocation" maxlength="90" value="${esc(ad.location||"Mangaung Bloemfontein")}" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <label class="sub" for="editAdContact">Public contact email</label><input id="editAdContact" type="email" maxlength="120" value="${esc(ad.contactEmail||ad.ownerEmail||"siseko@ilithafintech.co.za")}" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 12px">
+    <button class="btn" onclick="saveEditedAd('${esc(ad.id)}')">Save changes</button><button class="btn out" onclick="closeModal()">Cancel</button>`);
+}
+function saveEditedAd(id){
+  const ad=(store.ads||[]).find(x=>String(x.id)===String(id));if(!ad)return;
+  ad.title=(document.getElementById("editAdTitle").value||"").trim().slice(0,70)||"Local business";
+  ad.desc=(document.getElementById("editAdDesc").value||"").trim().slice(0,220);
+  ad.location=(document.getElementById("editAdLocation").value||"Mangaung Bloemfontein").trim().slice(0,90)||"Mangaung Bloemfontein";
+  ad.contactEmail=(document.getElementById("editAdContact").value||ad.ownerEmail||"siseko@ilithafintech.co.za").trim().toLowerCase();
+  store.save();closeModal();renderDash();renderDirectory();toast("Promotion updated");
+}
+function deleteAd(id){
+  const ad=(store.ads||[]).find(x=>String(x.id)===String(id));if(!ad)return;
+  if(!confirm(`Delete “${ad.title||"this promotion"}”? ${ad.status==="LIVE"?"It will also be removed from Directory.":""}`))return;
+  store.ads=store.ads.filter(x=>String(x.id)!==String(id));
+  store.audit.unshift({action:"AD_DELETED",detail:`${ad.status==="LIVE"?"Live":"Draft"} promotion deleted — ${ad.title||"Untitled"}`,at:now()});
+  store.save();renderDash();renderDirectory();toast("Promotion deleted");
+}
+function openPricing(){
+  modal("Grow your business 💰",
+    `<div class="banner gold"><b>Ilitha Biz is a business platform. Government and companies pay for advert slots via Quotation. Youth is always free.</b> Revenue collected by Siseko Cengcani Innovation.</div>`+
+    PLANS.map(p=>`<div class="field-row"><div class="lbl"><b>${p[0]}</b><small>${p[2]}</small></div><b style="color:#0E5B4A;white-space:nowrap;font-size:.8rem">${p[1]}</b></div>`).join("")+
+    `<div class="banner gold" style="margin-top:10px">💳 <b>Request Quotation (RFQ)</b> — pricing is set per quotation. VAT, bank details and refund rules appear ONLY on your official Quotation / Pro-forma Invoice.</div>
+    <button class="btn gold" onclick="closeModal();dashTab('pay')">Request Quotation (RFQ)</button>
+    <div class="sub" style="margin-top:8px">EFT from your own banking app · Core access is always free</div>`);
+}
+
+/* ============================ COMPLIANCE ============================ */
+function renderCompliance(){
+  document.getElementById("condList").innerHTML=CONDITIONS.map((c,i)=>`
+    <div class="cond"><span class="n">${i+1}.</span><div><b>${c[0]}</b> — ${c[1]} <span class="tag">✓</span></div></div>`).join("");
+  document.getElementById("consentList").innerHTML=store.consents.length?store.consents.map((c,i)=>`
+    <div class="card" style="cursor:default">
+      <div class="row"><h3>${c.purpose}</h3></div>
+      <div class="sub">for ${c.recipient} · ${c.at}</div>
+      <div class="chips" style="padding-bottom:0">${c.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
+      <button class="btn out" onclick="withdraw(${i})">${t("withdraw")}</button>
+    </div>`).join(""):`<div class="sub">${t("no_consents")}</div>`;
+  document.getElementById("historyList").innerHTML=store.history.length?store.history.map(h=>`
+    <div class="card" style="cursor:default">
+      <div class="row"><h3>${h.job}</h3><span class="tag gold">${t("not_retained")}</span></div>
+      <div class="sub">${h.employer} · ${h.at} · <b style="font-family:monospace">${h.code}</b></div>
+      <div class="chips" style="padding-bottom:0">${h.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
+    </div>`).join(""):`<div class="sub">${t("no_history")}</div>`;
+  document.getElementById("auditList").innerHTML=store.audit.length?store.audit.map(a=>`
+    <div class="log">[${a.at}] <b>${a.action}</b> — ${a.detail}</div>`).join(""):'<div class="sub">Empty</div>';
+  document.getElementById("tokenList").innerHTML=[
+    ["Phone number","PH",PROFILE.phone,maskPhone(PROFILE.phone,"strict")],
+    ["Email address","EM",PROFILE.email,maskEmail(PROFILE.email,"strict")],
+    ["ID number","ID",PROFILE.id,maskId(PROFILE.id,"strict")],
+    ["Full name","NM",PROFILE.name,maskName(PROFILE.name,"strict")]
+  ].map(([l,tag,v,masked])=>`
+    <div class="field-row"><div class="lbl"><b>${l}</b><small>${masked} → <b style="font-family:monospace;color:#0E5B4A">${fakeToken(tag,v)}</b></small></div><span class="tag">stateless</span></div>`).join("");
+}
+function withdraw(i){
+  const c=store.consents[i];
+  store.audit.unshift({action:"WITHDRAW",detail:`Consent withdrawn — ${c.purpose}`,at:now()});
+  store.consents.splice(i,1);store.save();renderCompliance();
+  toast("Consent withdrawn and logged");
+}
+function exportData(){
+  const data={profile:PROFILE,consents:store.consents,sharedHistory:store.history.map(h=>({...h,retained:false})),auditLog:store.audit,payments:store.payments,documents:store.docs.map(d=>({type:docLabel(d),name:d.name,size:d.size,sharedWith:docActiveShares(d).map(s=>s.employer),encryptedOnDevice:true}))};
+  modal("Export my data (DSAR)",`<pre>${JSON.stringify(data,null,2)}</pre>`);
+  store.audit.unshift({action:"ACCESS_EXPORT",detail:"Data subject access export generated",at:now()});store.save();
+}
+function confirmDelete(){
+  modal("Delete everything?",`<div class="sub">This permanently erases your profile, CV, consents and history from this device. This cannot be undone.</div>
+    <button class="btn danger" onclick="doDelete()">Yes, delete all my data</button>`);
+}
+function doDelete(){
+  store.wipe(); try{ vault.wipeAll(); }catch(e){} coachLast={best:0,last:0,sessions:[]};
+  closeModal();renderCompliance();renderDash();renderVault();renderCoach();
+  toast("All local data deleted. The device holds nothing.");
+}
+
+
+/* ============================ PRACTICE INTERVIEW (InterviewCoach) ============================ */
+const COACH_QS=[
+  {q:"Tell me about yourself.", tip:"Three sentences: who you are, what you can do, why this job."},
+  {q:"Why do you want this job?", tip:"Link your skills to the job and name the company."},
+  {q:"What is your biggest strength?", tip:"Give one strength and a real example that proves it."},
+  {q:"Tell me about a time you solved a problem.", tip:"Use STAR: Situation, Task, Action, Result."},
+  {q:"Why should we hire you?", tip:"End with confidence: what you will deliver in the first three months."}
+];
+let coachIdx=0, coachLast=JSON.parse(lsGet("bz_coach")||"null")||{best:0,last:0,sessions:[]};
+function coachScore(text){
+  const words=text.trim().split(/\s+/).filter(Boolean); let s=0;
+  if(words.length>=15)s+=15; if(words.length>=30)s+=15; if(words.length>=50)s+=10;
+  const low=text.toLowerCase();
+  ["because","so that","result","achieved","learned","team","example","first","then","finally"].forEach(k=>{ if(low.indexOf(k)>=0) s+=4; });
+  if(/\d/.test(low)) s+=8;
+  if(/(i can|i will|i am able|my strength|i believe)/.test(low)) s+=10;
+  if(low.indexOf("situation")>=0||low.indexOf("task")>=0||low.indexOf("action")>=0||low.indexOf("result")>=0) s+=8;
+  return Math.max(0,Math.min(100,s));
+}
+function coachTips(text){
+  const w=text.trim().split(/\s+/).filter(Boolean).length, low=text.toLowerCase(), out=[];
+  if(w<30) out.push("Write a little more — about 30–60 words is a strong answer.");
+  if(!/\d/.test(low)) out.push("Add a number: how many, how long, or how much.");
+  if(!/(because|so that|result|achieved)/.test(low)) out.push("Say what happened in the end (the result).");
+  if(!/(i can|i will|i am able|i learned)/.test(low)) out.push("Show what you can do: start a sentence with “I can…”.");
+  if(!out.length) out.push("Strong answer — clear, specific and confident.");
+  return out;
+}
+function renderCoach(){
+  const el=document.getElementById("coachBody"); if(!el) return;
+  const q=COACH_QS[coachIdx];
+  const ready=(coachLast.last||0)>=70;
+  el.innerHTML=`
+    <div class="ok-card"><h3>🎯 ${L10N("coach_score","Coach Score")}: ${coachLast.last||"—"}/100</h3>
+      <div class="sub">${ready?"Interview Ready ✓":"Reach 70 to be Interview Ready"}</div></div>
+    <div class="card" style="cursor:default">
+      <div class="sub">Question ${coachIdx+1} of ${COACH_QS.length}</div>
+      <div class="coach-q">${esc(q.q)}</div>
+      <textarea id="coachAnswer" class="coach-ta" rows="4" placeholder="Type your answer…"></textarea>
+      <div class="sub">${esc(q.tip)}</div>
+      <button class="btn" onclick="coachScoreAnswer()">${L10N("coach_get","Get my Coach Score")}</button>
+    </div>
+    <div id="coachResult"></div>
+    <div class="sub" style="margin-top:8px">${L10N("coach_privacy","Answers never leave your device. Coach Score is a practice guide, not an official assessment.")}</div>`;
+}
+function coachScoreAnswer(){
+  const ta=document.getElementById("coachAnswer"); const text=(ta&&ta.value||"").trim();
+  const w=text.split(/\s+/).filter(Boolean).length;
+  if(w<5){ toast("Write a few sentences first"); return; }
+  const sc=coachScore(text);
+  coachLast.last=sc; coachLast.best=Math.max(coachLast.best||0,sc);
+  coachLast.sessions=[{i:coachIdx,score:sc,at:Date.now()}].concat(coachLast.sessions||[]).slice(0,20);
+  lsSet("bz_coach",JSON.stringify(coachLast));
+  const tips=coachTips(text);
+  renderCoach();
+  const res=document.getElementById("coachResult");
+  if(res) res.innerHTML=`<div class="ok-card"><h3>${L10N("coach_score","Coach Score")}: ${sc}/100</h3>
+    <div class="sub">${sc>=70?"Interview Ready ✓ — strong answer":"Keep building — add more detail"}</div>
+    ${tips.map(t=>`<div class="sub">• ${esc(t)}</div>`).join("")}
+    <button class="btn out" onclick="coachNext()">${coachIdx+1<COACH_QS.length?"Next question":"Practise again"}</button></div>`;
+}
+function coachNext(){ coachIdx=(coachIdx+1)%COACH_QS.length; renderCoach(); }
+
+/* ============================ DOCUMENT VAULT — on-device, encrypted (POPIA) ============================ */
+const DOC_TYPES=[["SA_ID_COPY","SA ID Copy"],["CV","CV"],["MATRIC_CERTIFICATE","Matric Certificate"],["PROOF_OF_ADDRESS","Proof of Address"],["OTHER","Other"]];
+let docTypeSel="SA_ID_COPY";
+function docLabel(d){ const t=DOC_TYPES.find(x=>x[0]===d.type); return t?t[1]:(d.name||"Document"); }
+function fmtDate(ms){ return new Date(ms).toLocaleDateString("en-ZA",{day:"2-digit",month:"short",year:"numeric"}); }
+function docMaskedPreview(d){
+  if(d.type==="SA_ID_COPY") return "ID ••••"+String(PROFILE.id).slice(-2);
+  if(d.type==="CV") return "CV: "+maskName(PROFILE.name,"strict");
+  if(d.type==="MATRIC_CERTIFICATE") return "Matric: "+(d.matricResult==="Pass"?"Pass":"on file");
+  if(d.type==="PROOF_OF_ADDRESS") return "Address: "+PROFILE.city.slice(0,1)+"••";
+  return "Document on file";
+}
+const vault = {
+  db:null, key:null, ready:false, mem:{blobs:{}},
+  async open(){
+    if(this.ready) return;
+    try{
+      this.db = await new Promise((res,rej)=>{
+        const rq=indexedDB.open("bz_vault",1);
+        rq.onupgradeneeded=()=>{ const d=rq.result; if(!d.objectStoreNames.contains("kv")) d.createObjectStore("kv"); if(!d.objectStoreNames.contains("blobs")) d.createObjectStore("blobs"); };
+        rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error);
+      });
+    }catch(e){ this.db=null; }
+    if(this.db){
+      const getK=()=>new Promise(res=>{ try{ const tx=this.db.transaction("kv","readonly"); const rq=tx.objectStore("kv").get("vaultKey"); rq.onsuccess=()=>res(rq.result||null); rq.onerror=()=>res(null); }catch(e){ res(null); } });
+      this.key=await getK();
+      if(!this.key && window.crypto && crypto.subtle){
+        this.key=await crypto.subtle.generateKey({name:"AES-GCM",length:256}, false, ["encrypt","decrypt"]);
+        await new Promise(res=>{ try{ const tx=this.db.transaction("kv","readwrite"); tx.objectStore("kv").put(this.key,"vaultKey"); tx.oncomplete=res; tx.onerror=res; }catch(e){ res(); } });
+      }
+    } else if(window.crypto && crypto.subtle){
+      this.key=await crypto.subtle.generateKey({name:"AES-GCM",length:256}, false, ["encrypt","decrypt"]);
+    }
+    this.ready=true;
+  },
+  async putBlob(id, iv, ct){
+    if(this.db){ await new Promise(res=>{ try{ const tx=this.db.transaction("blobs","readwrite"); tx.objectStore("blobs").put({iv:iv,ct:ct},id); tx.oncomplete=res; tx.onerror=res; }catch(e){ res(); } }); }
+    else { this.mem.blobs[id]={iv:iv,ct:ct}; }
+  },
+  async getBlob(id){
+    if(this.db){ return await new Promise(res=>{ try{ const tx=this.db.transaction("blobs","readonly"); const rq=tx.objectStore("blobs").get(id); rq.onsuccess=()=>res(rq.result||null); rq.onerror=()=>res(null); }catch(e){ res(null); } }); }
+    return this.mem.blobs[id]||null;
+  },
+  async delBlob(id){
+    if(this.db){ await new Promise(res=>{ try{ const tx=this.db.transaction("blobs","readwrite"); tx.objectStore("blobs").delete(id); tx.oncomplete=res; tx.onerror=res; }catch(e){ res(); } }); }
+    delete this.mem.blobs[id];
+  },
+  async wipeAll(){
+    try{ if(this.db){ try{ this.db.close(); }catch(e){} this.db=null; await new Promise(res=>{ try{ const rq=indexedDB.deleteDatabase("bz_vault"); rq.onsuccess=rq.onerror=rq.onblocked=res; }catch(e){ res(); } }); } }catch(e){}
+    this.mem={blobs:{}}; this.key=null; this.ready=false;
+  }
+};
+async function vaultEncrypt(buf){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv}, vault.key, buf);
+  return {iv:iv, ct:ct};
+}
+async function vaultDecrypt(rec){
+  return await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(rec.iv)}, vault.key, rec.ct);
+}
+function renderDocTypeChips(){
+  const el=document.getElementById("docTypeChips"); if(!el) return;
+  el.innerHTML=DOC_TYPES.map(([k,l])=>`<span class="chip ${docTypeSel===k?'on':''}" onclick="docTypeSel='${k}';renderDocTypeChips()">${l}</span>`).join("");
+  const row=document.getElementById("matricResultRow");
+  if(row) row.style.display=(docTypeSel==="MATRIC_CERTIFICATE")?"block":"none";
+}
+async function vaultFileChosen(inp){
+  const f=inp.files&&inp.files[0]; inp.value=""; if(!f) return;
+  const name=(f.name||"document");
+  const extOk=/\.(pdf|jpe?g|png)$/i.test(name);
+  const mimeOk=(["application/pdf","image/jpeg","image/png"].indexOf(f.type)>=0);
+  if(!(mimeOk||extOk)){ toast("Only PDF, JPG or PNG allowed"); return; }
+  if(f.size>5*1024*1024){ toast("That file is larger than 5 MB"); return; }
+  if(store.docs.length>=10){ toast("Vault full — maximum 10 documents"); return; }
+  await vault.open();
+  if(!(window.crypto&&crypto.subtle&&vault.key)){ toast("Encrypted vault needs a secure browser (HTTPS)"); return; }
+  let mime=f.type||"";
+  if(!mime){ mime=/\.pdf$/i.test(name)?"application/pdf":(/\.png$/i.test(name)?"image/png":"image/jpeg"); }
+  const buf=new Uint8Array(await f.arrayBuffer());
+  const enc=await vaultEncrypt(buf);
+  const id="D"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  await vault.putBlob(id, enc.iv, enc.ct);
+  const sel=document.getElementById("matricResult");
+  const d={id:id,type:docTypeSel,name:name,mime:mime,size:f.size,at:Date.now(),matricResult:(docTypeSel==="MATRIC_CERTIFICATE"&&sel)?sel.value:"",shares:[]};
+  store.docs.unshift(d);
+  store.audit.unshift({action:"DOC_UPLOAD",detail:"Document added to encrypted on-device vault — "+docLabel(d)+" (never uploaded to a server)",at:now()});
+  store.save(); renderVault();
+  toast("Saved to your encrypted vault");
+}
+function docActiveShares(d){ const t0=Date.now(); return (d.shares||[]).filter(s=>!s.revokedAt&&s.until>t0); }
+function docStatus(d){
+  const a=docActiveShares(d);
+  if(!a.length) return {t:L10N("vault_status_notshared","Not Shared"),cls:"grey"};
+  const s=a[0];
+  return {t:"Shared with "+s.employer+" until "+fmtDate(s.until),cls:"gold"};
+}
+function docsSweep(){
+  const t0=Date.now(); let changed=false;
+  (store.docs||[]).forEach(d=>{
+    (d.shares||[]).forEach(s=>{
+      if(s.revokedAt) return;
+      if(s.until<=t0){
+        if(s.consent2At&&!s.fullWipedAt){ s.fullWipedAt=t0; store.audit.unshift({action:"DOC_AUTOWIPE",detail:"Full copy auto-wiped after 7 days — "+docLabel(d)+" ("+s.employer+")",at:now()}); }
+        s.revokedAt=t0; changed=true;
+        store.audit.unshift({action:"DOC_SHARE_EXPIRED",detail:"Share expired after 7 days — "+docLabel(d)+" ("+s.employer+")",at:now()});
+      }
+    });
+  });
+  if(changed) store.save();
+}
+function renderVault(){
+  try{ docsSweep(); }catch(e){}
+  renderDocTypeChips();
+  const el=document.getElementById("vaultList"); if(!el) return;
+  el.innerHTML=store.docs.length?store.docs.map(d=>{
+    const st=docStatus(d); const act=docActiveShares(d);
+    return `<div class="card" style="cursor:default">
+      <div class="row"><h3>${esc(docLabel(d))}</h3><span class="tag ${st.cls}">${esc(st.t)}</span></div>
+      <div class="sub">${esc(d.name)} · ${Math.max(1,Math.round(d.size/1024))} KB · ${d.mime==="application/pdf"?"PDF":"Image"}</div>
+      <div class="field-row" style="border-bottom:none;padding:6px 0">
+        <div class="lbl"><b>${L10N("vault_share","Share with employer")}</b><small>${esc("Employer sees: "+docMaskedPreview(d))}</small></div>
+        <div class="switch ${act.length?'on':''}" onclick="toggleDocShare('${d.id}')"></div>
+      </div>
+      <div class="doc-actions">
+        <button class="btn out" onclick="openDocViewer('${d.id}')">${L10N("vault_view","View")}</button>
+        <button class="btn danger" onclick="deleteDoc('${d.id}')">${L10N("vault_delete","Delete")}</button>
+      </div>
+    </div>`;
+  }).join(""):`<div class="sub">${esc(L10N("vault_empty","No documents yet. Upload your SA ID copy, CV, matric certificate or proof of address — it stays encrypted on this device."))}</div>`;
+}
+function toggleDocShare(id){
+  const d=store.docs.find(x=>x.id===id); if(!d) return;
+  const act=docActiveShares(d);
+  if(act.length){
+    act.forEach(s=>{ s.revokedAt=Date.now(); });
+    store.audit.unshift({action:"DOC_SHARE_REVOKE",detail:"Document share switched off — token revoked for "+docLabel(d),at:now()});
+    store.save(); renderVault();
+    toast("Share switched off · token revoked");
+    return;
+  }
+  const apps=store.applications||[];
+  if(!apps.length){ toast("Apply for a job first — then you can share a document with that employer"); return; }
+  if(apps.length>1){
+    modal(L10N("vault_choose_app","Share with which application?"),
+      apps.map((a,i)=>`<button class="btn out" onclick="closeModal();shareDocWith('${id}',${i})">${esc(a.job)} — ${esc(a.employer)}</button>`).join(""));
+    return;
+  }
+  shareDocWith(id,0);
+}
+function shareDocWith(id,appIdx){
+  const d=store.docs.find(x=>x.id===id); if(!d) return;
+  const a=(store.applications||[])[appIdx]; if(!a) return;
+  const until=Date.now()+7*24*3600*1000;
+  const sh={id:"S"+Date.now().toString(36),employer:a.employer,jobTitle:a.job,code:a.code,at:Date.now(),until:until,token:fakeToken("DOC",id+a.employer),consent2At:null,revokedAt:null,fullWipedAt:null};
+  d.shares=d.shares||[]; d.shares.unshift(sh);
+  store.audit.unshift({action:"DOC_SHARE",detail:"Document share ON — "+docLabel(d)+" to "+a.employer+" ("+a.job+"), masked preview only, 7-day limit",at:now()});
+  store.save(); renderVault();
+  toast("Shared with "+a.employer+" — masked preview only");
+}
+async function deleteDoc(id){
+  const d=store.docs.find(x=>x.id===id); if(!d) return;
+  try{ await vault.delBlob(id); }catch(e){}
+  store.docs=store.docs.filter(x=>x.id!==id);
+  store.audit.unshift({action:"DOC_DELETE",detail:"Doc deleted by user — "+docLabel(d)+" · wiped from vault · tokens revoked",at:now()});
+  store.save(); renderVault();
+  toast("Doc deleted by user");
+}
+let openDoc=null;
+function closeDocViewer(){ openDoc=null; renderVault(); go("vault"); }
+async function openDocViewer(id){
+  const d=store.docs.find(x=>x.id===id); if(!d) return;
+  openDoc=d; go("docview");
+  const box=document.getElementById("docViewer");
+  if(!box) return;
+  box.classList.remove("covered");
+  box.innerHTML='<div class="sub">Decrypting on device…</div>';
+  const rec=await vault.getBlob(id);
+  if(!rec){ box.innerHTML='<div class="veil">Hidden for your protection</div><div class="banner red">Document data is not available in this session.</div>'; return; }
+  try{
+    const pt=await vaultDecrypt(rec);
+    const blob=new Blob([pt],{type:d.mime});
+    const url=URL.createObjectURL(blob);
+    if(d.mime.indexOf("image/")===0){
+      box.innerHTML=`<div class="veil">Hidden for your protection</div><img src="${url}" style="width:100%;border-radius:14px" alt="${esc(docLabel(d))}">`;
+    } else {
+      box.innerHTML=`<div class="veil">Hidden for your protection</div><iframe src="${url}" style="width:100%;height:380px;border:1px solid var(--line);border-radius:14px" title="${esc(docLabel(d))}"></iframe>`;
+    }
+  }catch(e){
+    box.innerHTML='<div class="veil">Hidden for your protection</div><div class="banner red">Could not decrypt this document in this session.</div>';
+  }
+}
+function empDocsHtml(a){
+  const t0=Date.now(); const rows=[];
+  (store.docs||[]).forEach(d=>{
+    (d.shares||[]).forEach(s=>{
+      if(s.code===a.code && !s.revokedAt && s.until>t0){
+        const full=!!s.consent2At;
+        rows.push(`<div class="field-row" style="border-bottom:1px dashed var(--line)">
+          <div class="lbl"><b>${esc(docLabel(d))}</b><small>${full?("FULL COPY · token until "+fmtDate(s.until)):("Masked preview: "+esc(docMaskedPreview(d)))}</small></div>
+          ${full?`<button class="btn out" style="width:auto;margin:0;padding:7px 10px;font-size:.72rem" onclick="openDocViewer('${d.id}')">Open</button>`
+                :`<button class="btn gold" style="width:auto;margin:0;padding:7px 10px;font-size:.72rem" onclick="requestFullCopy('${d.id}','${s.id}')">Request full copy</button>`}
+        </div>`);
+      }
+    });
+  });
+  if(!rows.length) return `<div class="sub">No documents shared for this application — documents are never shared by default.</div>`;
+  return `<div class="section-title" style="margin-top:8px">Documents shared (full copy needs 2nd consent)</div>`+rows.join("")+
+    `<div class="sub">Single protected view · no download · no forwarding · auto-wipe after 7 days.</div>`;
+}
+function requestFullCopy(docId, shareId){
+  const d=store.docs.find(x=>x.id===docId); if(!d) return;
+  const s=(d.shares||[]).find(x=>x.id===shareId); if(!s) return;
+  modal("Second explicit consent",
+    `<div class="sub">Share the <b>full copy</b> of <b>${esc(docLabel(d))}</b> with <b>${esc(s.employer)}</b> for 7 days?</div>
+     <div class="banner">🔒 The employer gets a single protected view (no download, no forwarding). The copy is wiped automatically after 7 days.</div>
+     <button class="btn gold" onclick="grantSecondConsent('${docId}','${shareId}')">Allow full copy (7 days)</button>
+     <button class="btn out" onclick="closeModal()">Decline</button>`);
+}
+function grantSecondConsent(docId, shareId){
+  const d=store.docs.find(x=>x.id===docId); if(!d) return;
+  const s=(d.shares||[]).find(x=>x.id===shareId); if(!s) return;
+  s.consent2At=Date.now(); s.until=Date.now()+7*24*3600*1000; s.token=fakeToken("DOC",docId+shareId+s.until);
+  store.audit.unshift({action:"CONSENT_FULL_COPY",detail:"Second explicit consent granted — full copy of "+docLabel(d)+" shared with "+s.employer+" until "+fmtDate(s.until)+" (7-day token)",at:now()});
+  store.audit.unshift({action:"DOC_TOKEN",detail:"Full-copy token "+s.token+" issued — expires in 7 days",at:now()});
+  store.save(); closeModal(); renderDash(); renderVault();
+  toast("Full copy allowed for 7 days — auto-wipe scheduled");
+}
+
+/* ============================ INIT ============================ */
+store.ads = JSON.parse(localStorage.getItem("bz_ads")||"null") || null;
+if(store.ads)store.ads.forEach((a,i)=>{if(!a.id)a.id="legacy-ad-"+i;if(!a.ownerEmail)a.ownerEmail=getBusinessEmail();if(!a.location)a.location="Mangaung Bloemfontein";if(!a.contactEmail)a.contactEmail=a.ownerEmail||"siseko@ilithafintech.co.za";if(a.status==="PENDING"){a.status="DRAFT";if(!a.desc||/hidden until payment/i.test(a.desc))a.desc="Local business promotion — preview is visible to you.";}});
+const _save=store.save.bind(store);
+store.save=function(){ if(store.ads)localStorage.setItem("bz_ads",JSON.stringify(store.ads)); _save(); };
+renderLangBars(); setLang(LANG);
+renderDirectory();renderJobs();renderTalent();renderDash();renderCompliance();renderCoach();renderVault();
+try{ vault.open().catch(function(){}); }catch(e){}
+window.addEventListener("blur",function(){ var p=document.getElementById("scr-docview"); if(p&&p.classList.contains("active")){ var dv=document.getElementById("docViewer"); if(dv) dv.classList.add("covered"); } });
+document.addEventListener("visibilitychange",function(){ var dv=document.getElementById("docViewer"); if(!dv) return; if(document.hidden){ dv.classList.add("covered"); } else { setTimeout(function(){ dv.classList.remove("covered"); },300); } });
+if(location.hash==="#pay"){go("dash");dashTab("pay");}
+</script>
+</body>
+</html>
