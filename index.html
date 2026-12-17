@@ -144,6 +144,7 @@
           <button class="big-btn" onclick="go('jobs')"><span class="b-ic">💼</span><span class="b-t" data-i18n="home_find_job">Find a Job</span><span class="b-s" data-i18n="home_find_job_sub">Browse jobs, filter, apply</span></button>
           <button class="big-btn gold" onclick="go('coach')"><span class="b-ic">🎤</span><span class="b-t" data-i18n="home_practice">Practice Interview</span><span class="b-s" data-i18n="home_practice_sub">Practise answers · get your Coach Score</span></button>
           <button class="big-btn" onclick="go('vault')"><span class="b-ic">🗂️</span><span class="b-t" data-i18n="home_docs">My Documents</span><span class="b-s" data-i18n="home_docs_sub">Your private document vault</span></button>
+          <div class="section-title">Live promotions</div><div id="homeAdsList"><div class="sub">Loading live promotions…</div></div>
           <div class="banner">🛡️ <span data-i18n="pledge_title">Your data stays on your device. Always.</span></div>
         </div>
       </div>
@@ -712,6 +713,57 @@ const store = {
 let activeJob=null, consentGiven=false, maskMode="employer", dashCur="ads", payDraft=null;
 let bulkRows=[], bulkErrors=[], bulkSelectedAds=new Set(), bulkProcessed=false;
 
+const SUPABASE_URL="https://dmyxvisfvhfylmocrszp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_4Ie_rsL1b391oB_BwpIMKA_kUPJSq_S";
+const AUTH_STORAGE_KEY="ilitha_supabase_session";
+function getCloudSession(){try{return JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY)||"null");}catch(e){return null;}}
+function cloudHeaders(token){return {"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+(token||SUPABASE_PUBLISHABLE_KEY),"Content-Type":"application/json"};}
+async function cloudRequest(path,options={}){
+  const response=await fetch(SUPABASE_URL+path,{...options,headers:{...cloudHeaders(options.token),...(options.headers||{})}});
+  const text=await response.text();let data=null;try{data=text?JSON.parse(text):null;}catch(e){data=text;}
+  if(!response.ok)throw new Error((data&&data.message)||data?.msg||"Database request failed ("+response.status+")");
+  return data;
+}
+function mapCloudAd(a,owner=false){return {id:a.id,title:a.title,desc:a.description||"",category:a.category||"Local business",location:a.location,province:a.province||"Free State",contactEmail:owner?a.contact_email:a.masked_contact,maskedContact:!owner,status:a.status||"LIVE",isFreeFirst:!!a.is_free_first,ownerEmail:owner?(getCloudSession()?.user?.email||""):"",publishedAt:a.published_at?Date.parse(a.published_at):0,expiresAt:a.expires_at?Date.parse(a.expires_at):0,databaseAd:true};}
+async function loadSharedAds(){
+  const local=Array.isArray(store.ads)?store.ads.filter(a=>a.status!=="LIVE"&&!a.databaseAd):[];
+  try{
+    const publicRows=await cloudRequest("/rest/v1/public_live_ads?select=id,title,description,category,location,province,masked_contact,is_free_first,published_at,expires_at&order=published_at.desc");
+    const publicAds=(publicRows||[]).map(a=>mapCloudAd(a,false));
+    const session=getCloudSession();let ownAds=[];
+    if(session?.access_token&&session.user?.id){
+      try{const rows=await cloudRequest("/rest/v1/business_ads?select=id,title,description,category,location,province,contact_email,status,is_free_first,published_at,expires_at&owner_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.desc",{token:session.access_token});ownAds=(rows||[]).map(a=>mapCloudAd(a,true));}catch(e){console.warn("Could not load your private adverts",e.message);}
+    }
+    const merged=new Map(publicAds.map(a=>[String(a.id),a]));ownAds.forEach(a=>merged.set(String(a.id),a));store.ads=[...local,...merged.values()];
+    renderDirectory();renderHomeAds();if(dashCur==="ads")renderDash();
+  }catch(e){console.warn("Shared advert feed is temporarily unavailable",e.message);renderHomeAds("Live promotions could not be loaded. Please try again.");}
+}
+async function registerBusiness(){
+  const email=(document.getElementById("businessEmail")?.value||"").trim().toLowerCase();
+  const password=document.getElementById("businessPassword")?.value||"";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8){toast("Enter a valid email and a password of at least 8 characters");return;}
+  try{
+    const result=await cloudRequest("/auth/v1/signup",{method:"POST",body:JSON.stringify({email,password})});
+    localStorage.setItem("bz_business_email",email);
+    if(result?.access_token){localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));await loadSharedAds();toast("Registered and signed in");}
+    else toast("Registration started — check your email to confirm, then sign in.");
+    renderDash();
+  }catch(e){toast(e.message||"Registration failed");}
+}
+async function loginBusiness(){
+  const email=(document.getElementById("businessEmail")?.value||"").trim().toLowerCase();
+  const password=document.getElementById("businessPassword")?.value||"";
+  try{const result=await cloudRequest("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));localStorage.setItem("bz_business_email",result.user?.email||email);await loadSharedAds();renderDash();toast("Signed in as "+(result.user?.email||email));}
+  catch(e){toast(e.message||"Sign in failed");}
+}
+async function logoutBusiness(){localStorage.removeItem(AUTH_STORAGE_KEY);renderDash();await loadSharedAds();toast("Signed out");}
+function renderHomeAds(message){
+  const box=document.getElementById("homeAdsList");if(!box)return;
+  const ads=(store.ads||[]).filter(a=>a.status==="LIVE"&&a.databaseAd&&(!a.expiresAt||a.expiresAt>Date.now())).slice(0,4);
+  box.innerHTML=ads.map(a=>`<div class="card" style="cursor:pointer" onclick="go('directory')"><div class="row"><h3>${esc(a.title)}</h3>${a.isFreeFirst?'<span class="tag">FREE</span>':''}</div><div class="sub">${esc(a.location||"")}</div><div class="sub" style="margin-top:5px">${esc(a.desc||"")}</div></div>`).join("")||`<div class="sub">${message||"No live promotions yet."}</div>`;
+}
+
+
 /* ============================ MASKING & TOKENS ============================ */
 function maskPhone(p,lv){lv=lv||"standard";const d=p.replace(/\D/g,"");if(lv==="revealed")return p;if(lv==="strict")return "•".repeat(Math.max(d.length-2,3))+d.slice(-2);return d.slice(0,3)+"***"+d.slice(-4)}
 function maskEmail(e,lv){lv=lv||"standard";const [l,d]=e.split("@");if(lv==="revealed")return e;if(lv==="strict")return "•••@"+d;return l.slice(0,2)+"***@"+d}
@@ -755,7 +807,7 @@ function getPublishedBusinessAds(){
     return a.status==="LIVE"&&(!expiry||expiry>nowMs);
   }).map(a=>({
     id:a.id,name:a.title||"Local business",desc:a.desc||"",location:a.location||"Mangaung Bloemfontein",
-    province:a.province||"Free State",contact:a.contactEmail||a.ownerEmail||"siseko@ilithafintech.co.za",isFreeFirst:!!(a.isFreeFirst||a.freeFirst),
+    province:a.province||"Free State",contact:a.contactEmail||a.ownerEmail||"Contact masked",isFreeFirst:!!(a.isFreeFirst||a.freeFirst),
     sponsored:!!a.sponsored,cat:a.category||"Local business",publishedAt:a.publishedAt||0
   }));
 }
@@ -777,7 +829,7 @@ function renderDirectory(){
       <div class="row"><h3>${esc(b.name)}</h3>${b.isFreeFirst?'<span class="tag">FREE</span>':''}${b.sponsored?'<span class="tag gold">Sponsored</span>':''}</div>
       <div class="sub">${esc(b.location)}</div>
       <div class="sub" style="margin-top:5px">${esc(b.desc)}</div>
-      <div class="sub" style="margin-top:7px">Contact: <a href="mailto:${esc(b.contact)}" onclick="event.stopPropagation()">${esc(b.contact)}</a></div>
+      <div class="sub" style="margin-top:7px">Contact: ${esc(b.contact)}</div>
     </div>`).join("")||(businesses.length?'<div class="sub">No results found</div>':'<div class="sub">No businesses yet. Be the first to publish free.</div>');
 }
 function openBiz(id){
@@ -788,7 +840,7 @@ function openBiz(id){
       <div class="row"><h3>${esc(b.name)}</h3>${b.isFreeFirst?'<span class="tag">FREE</span>':''}${b.sponsored?'<span class="tag gold">Sponsored</span>':''}</div>
       <div class="sub">${esc(b.location)}</div>
       <div style="font-size:.86rem;line-height:1.6;margin:8px 0">${esc(b.desc)}</div>
-      <div class="sub">Contact: <a href="mailto:${esc(b.contact)}">${esc(b.contact)}</a></div>
+      <div class="sub">Contact: ${esc(b.contact)}</div>
     </div>
     <button class="btn out" onclick="go('directory')">← Back to Directory</button>`;
   go("biz");
@@ -934,7 +986,10 @@ function renderDash(){
         <div class="row"><h3>First promotion is on us</h3><span class="tag">FREE · 30 DAYS</span></div>
         <div class="sub">Every business gets one free live ad for 30 days. Sponsored placement, boosts and additional ads use a quotation.</div>
         <label class="sub" for="businessEmail" style="display:block;margin-top:10px">Business account email</label>
-        <div class="ad-account"><input type="email" id="businessEmail" value="${esc(email)}" autocomplete="email" placeholder="you@business.co.za"><button class="btn out" onclick="saveBusinessEmail()">Save</button></div>
+        <div class="ad-account"><input type="email" id="businessEmail" value="${esc(email)}" autocomplete="email" placeholder="you@business.co.za"></div>
+        <label class="sub" for="businessPassword">Password (8+ characters)</label><div class="ad-account"><input type="password" id="businessPassword" autocomplete="current-password" minlength="8" placeholder="Create or enter your password"></div>
+        <div class="ad-actions"><button class="btn out" onclick="registerBusiness()">Register</button><button class="btn" onclick="loginBusiness()">Sign in</button>${getCloudSession()?.access_token?'<button class="btn out" onclick="logoutBusiness()">Sign out</button>':''}</div>
+        <div class="sub">${getCloudSession()?.user?.email?'Signed in and verified for publishing.':'Register/sign in to publish. Everyone can browse live promotions without signing in.'}</div>
       </div>
       <button class="btn" onclick="createAd()">+ New promotion</button>
       ${bulkAdsToolbarHtml()}
@@ -943,7 +998,7 @@ function renderDash(){
       <div class="sub">Sponsored · Verified · Storefront · Recruitment Pro · Analytics</div></div>
       ${ads.map(a=>{
         const adEmail=a.ownerEmail||email;
-        const freeAvailable=canPublishFreeFirstAd(adEmail,a);
+        const freeAvailable=!!(getCloudSession()?.access_token)&&!ads.some(x=>x!==a&&x.status==="LIVE"&&x.isFreeFirst&&String(x.ownerEmail||"").toLowerCase()===String(getCloudSession()?.user?.email||"").toLowerCase());
         const expiry=a.expiresAt?new Date(a.expiresAt).toLocaleDateString("en-ZA"):"";
         const status=a.status==="LIVE"?'<span class="tag">● LIVE</span>':a.status==="EXPIRED"?'<span class="tag grey">EXPIRED</span>':'<span class="tag gold">DRAFT PREVIEW</span>';
         return `<div class="card" style="cursor:default"><div class="row"><label style="display:flex;align-items:center;gap:7px"><input type="checkbox" class="bulk-ad-check" ${bulkSelectedAds.has(String(a.id))?"checked":""} onchange="toggleBulkAd('${esc(a.id)}',this.checked)"> Select</label><h3>${esc(a.title||"Promotion")}</h3>${status}</div>
@@ -1226,16 +1281,10 @@ function payConfirm(){
   toast("Payment confirmed — placement is now LIVE");
 }
 function getBusinessEmail(){return (localStorage.getItem("bz_business_email")||"siseko@ilithafintech.co.za").trim().toLowerCase();}
-function saveBusinessEmail(){
-  const input=document.getElementById("businessEmail"), email=(input&&input.value||"").trim().toLowerCase();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast("Enter a valid business email");return;}
-  localStorage.setItem("bz_business_email",email);renderDash();toast("Business account saved on this device");
-}
+function saveBusinessEmail(){toast("Register or sign in to verify your business email across devices.");}
 function canPublishFreeFirstAd(email,ad){
-  if(!email)return false;
-  const key="bz_free_first_ad_"+email;
-  if(localStorage.getItem(key)==="used")return false;
-  return !(store.ads||[]).some(x=>x!==ad&&x.status==="LIVE"&&(!x.ownerEmail||String(x.ownerEmail).toLowerCase()===email));
+  const session=getCloudSession();if(!session?.access_token||String(session.user?.email||"").toLowerCase()!==String(email||"").toLowerCase())return false;
+  return !(store.ads||[]).some(x=>x!==ad&&x.status==="LIVE"&&x.isFreeFirst&&String(x.ownerEmail||"").toLowerCase()===String(email||"").toLowerCase());
 }
 function createAd(){
   const n=(store.ads||[]).length+1;
@@ -1257,15 +1306,16 @@ function saveDraftAd(){
   store.audit.unshift({action:"AD_DRAFT",detail:"Promotion draft created locally — visible preview; no payment required for first ad",at:now()});
   store.save();closeModal();dashTab("ads");toast("Draft saved — preview shown. Publish your first ad free.");
 }
-function publishFreeFirstAd(id){
-  const ad=(store.ads||[]).find(x=>x.id===id);if(!ad)return;
-  const email=String(ad.ownerEmail||getBusinessEmail()).trim().toLowerCase();
-  if(!canPublishFreeFirstAd(email,ad)){toast("The free first-ad offer has already been used for this business. Use RFQ for another ad or a boost.");renderDash();return;}
-  const admin=email==="siseko@ilithafintech.co.za";
-  ad.status="LIVE";ad.isFreeFirst=true;ad.paid=false;ad.publishedAt=Date.now();ad.expiresAt=Date.now()+30*24*60*60*1000;ad.ownerEmail=email;
-  localStorage.setItem("bz_free_first_ad_"+email,"used");
-  store.audit.unshift({action:"AD_FREE_PUBLISHED",detail:`${admin?"Founder/admin":"Business"} published first ad free for 30 days — ${ad.title}`,at:now()});
-  store.save();renderDash();toast("Published LIVE — free for 30 days. No payment required.");
+async function publishFreeFirstAd(id){
+  const ad=(store.ads||[]).find(x=>String(x.id)===String(id));if(!ad)return;
+  const session=getCloudSession();
+  if(!session?.access_token){toast("Register and sign in before publishing; browsing remains open to everyone.");return;}
+  const email=String(session.user?.email||"").trim().toLowerCase();
+  try{
+    await cloudRequest("/rest/v1/rpc/publish_first_free_ad",{method:"POST",token:session.access_token,body:JSON.stringify({p_title:ad.title,p_description:ad.desc,p_category:ad.category||"Local business",p_location:ad.location||"Mangaung Bloemfontein",p_province:ad.province||"Free State",p_contact_email:ad.contactEmail||email})});
+    store.audit.unshift({action:"AD_FREE_PUBLISHED",detail:`Business published first ad free for 30 days — ${ad.title}`,at:now()});
+    await loadSharedAds();renderDash();toast("Published LIVE for everyone — free for 30 days.");
+  }catch(e){toast(e.message||"Could not publish. The free first-ad offer may already have been used.");}
 }
 function openAdQuote(id){
   paySelect(0);payDraft.adId=id;dashTab("pay");
@@ -1643,12 +1693,13 @@ function grantSecondConsent(docId, shareId){
 }
 
 /* ============================ INIT ============================ */
-store.ads = JSON.parse(localStorage.getItem("bz_ads")||"null") || null;
-if(store.ads)store.ads.forEach((a,i)=>{if(!a.id)a.id="legacy-ad-"+i;if(!a.ownerEmail)a.ownerEmail=getBusinessEmail();if(!a.location)a.location="Mangaung Bloemfontein";if(!a.contactEmail)a.contactEmail=a.ownerEmail||"siseko@ilithafintech.co.za";if(a.status==="PENDING"){a.status="DRAFT";if(!a.desc||/hidden until payment/i.test(a.desc))a.desc="Local business promotion — preview is visible to you.";}});
+store.ads = (JSON.parse(localStorage.getItem("bz_ads")||"[]")||[]).filter(a=>a&&a.status!=="LIVE"&&!a.databaseAd);
+store.ads.forEach((a,i)=>{if(!a.id)a.id="draft-"+i;if(!a.ownerEmail)a.ownerEmail=getBusinessEmail();if(!a.location)a.location="Mangaung Bloemfontein";if(!a.contactEmail)a.contactEmail=a.ownerEmail||"";if(a.status==="PENDING")a.status="DRAFT";});
 const _save=store.save.bind(store);
-store.save=function(){ if(store.ads)localStorage.setItem("bz_ads",JSON.stringify(store.ads)); _save(); };
+store.save=function(){ if(store.ads)localStorage.setItem("bz_ads",JSON.stringify(store.ads.filter(a=>a.status!=="LIVE"&&!a.databaseAd))); _save(); };
 renderLangBars(); setLang(LANG);
-renderDirectory();renderJobs();renderTalent();renderDash();renderCompliance();renderCoach();renderVault();
+renderDirectory();renderHomeAds();renderJobs();renderTalent();renderDash();renderCompliance();renderCoach();renderVault();
+loadSharedAds();
 try{ vault.open().catch(function(){}); }catch(e){}
 window.addEventListener("blur",function(){ var p=document.getElementById("scr-docview"); if(p&&p.classList.contains("active")){ var dv=document.getElementById("docViewer"); if(dv) dv.classList.add("covered"); } });
 document.addEventListener("visibilitychange",function(){ var dv=document.getElementById("docViewer"); if(!dv) return; if(document.hidden){ dv.classList.add("covered"); } else { setTimeout(function(){ dv.classList.remove("covered"); },300); } });
