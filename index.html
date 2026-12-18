@@ -183,44 +183,44 @@
 
         <div id="applyStep1">
           <div class="section-title" data-i18n="choose_share_t">Choose what to share</div>
-          <div class="banner" data-i18n="choose_share">Only the fields you tick are sent to this employer. Everything else stays private on your device.</div>
+          <div class="banner">Choose the fields for this application. This release saves the application, selected field names and consent record in your account; it does not upload profile values.</div>
           <div id="fieldToggles"></div>
           <button class="btn" onclick="applyGoConsent()" data-i18n="continue_btn">Continue</button>
         </div>
 
         <div id="applyStep2" style="display:none">
           <div class="section-title" data-i18n="step2">2 Your consent</div>
-          <div class="banner"><b data-i18n="purpose_t">Purpose:</b> <span data-i18n="purpose_body">assessing your suitability for this vacancy. The employer receives only the fields you selected.</span></div>
-          <div class="banner gold"><b data-i18n="retention_t">Retention:</b> <span data-i18n="retention_body">your information is not retained on BizConnect servers after transmission. It goes directly to the employer.</span></div>
+          <div class="banner"><b>Purpose:</b> record your application for this vacancy and the fields you selected.</div>
+          <div class="banner gold"><b>Storage:</b> application, selected field names, consent timestamp and audit events are stored in Supabase. Unmasked profile/contact values are not uploaded in this release.</div>
           <div class="section-title" data-i18n="info_shared">Information to be shared</div>
           <div class="chips" id="consentFields"></div>
-          <div class="section-title" data-i18n="employer_sees">What the employer will see</div>
-          <div class="banner">🛡️ <span data-i18n="employer_sees_note">This is exactly how your information appears before you authorise full release — contact details stay masked.</span></div>
+          <div class="section-title">Application preview</div>
+          <div class="banner">🛡️ This preview is illustrative. Only the selected field names and consent are recorded; no unmasked profile values or contact details are sent.</div>
           <div id="employerPreview"></div>
           <div class="checkrow">
             <div class="check" id="consentBox" onclick="toggleConsent()">✓</div>
             <div style="font-size:.82rem;line-height:1.5" data-i18n="consent_cb">I consent to sharing the selected information with this employer for this purpose only.</div>
           </div>
-          <button class="btn" id="shareBtn" disabled onclick="applySubmit()">🔒 <span data-i18n="share_now">Encrypt &amp; send</span></button>
+          <button class="btn" id="shareBtn" disabled onclick="applySubmit()">🔒 Submit application</button>
           <button class="btn out" onclick="applyBackToFields()" data-i18n="back_btn">Back</button>
         </div>
 
         <div id="applyStep3" style="display:none">
-          <div class="section-title" data-i18n="step3">3 Encrypting &amp; sending</div>
+          <div class="section-title">3 Saving application securely</div>
           <div class="spin"></div>
-          <div style="text-align:center;font-size:.9rem;font-weight:600" id="progressLabel">Encrypting on device…</div>
+          <div style="text-align:center;font-size:.9rem;font-weight:600" id="progressLabel">Saving application and consent record…</div>
           <div class="banner gold" style="margin-top:20px">🛡️ <span data-i18n="antiscreenshot">Anti-screenshot protection is active on this screen.</span></div>
         </div>
 
         <div id="applyStep4" style="display:none">
-          <div class="section-title" data-i18n="step4">Application sent ✓</div>
+          <div class="section-title">Application saved ✓</div>
           <div class="sub" data-i18n="confirm_code">Confirmation code</div>
           <div class="code" id="confirmCode">BZ-0000</div>
           <div class="section-title" data-i18n="info_shared">Information shared</div>
           <div class="chips" id="sharedSummary"></div>
-          <div class="chips"><span class="tag gold" data-i18n="not_retained">NOT RETAINED BY BIZCONNECT</span></div>
+          <div class="chips"><span class="tag gold">APPLICATION AND CONSENT RECORD SAVED</span></div>
           <div class="section-title" data-i18n="what_next">What happens next</div>
-          <div class="sub" data-i18n="what_next_body">The employer sees your information masked until you authorise full release, they request contact unlocking, or you both agree to connect.</div>
+          <div class="sub">Your application, selected field names and consent are stored in your account. Profile/contact values are not sent in this release.</div>
           <button class="btn" onclick="go('compliance')" data-i18n="view_history">View sharing history</button>
           <button class="btn out" onclick="go('jobs')" data-i18n="done_btn">Done</button>
         </div>
@@ -643,18 +643,9 @@ const BUSINESSES = [
 ];
 const CATEGORIES = ["Construction","Legal","Accounting","Education","Healthcare","Transport","Mining","Agriculture","Manufacturing","Technology","Hospitality","Real Estate"];
 const PROVINCES = ["Gauteng","KwaZulu-Natal","Western Cape","Eastern Cape","Limpopo","Mpumalanga","North West","Northern Cape","Free State"];
-const JOBS = [
-  {id:1,bi:1,title:"Site Foreman",type:"Full-time",prov:"Gauteng",city:"Johannesburg",remote:false,band:"R25 000 – R32 000 CTC",featured:true,skills:["Site management","Blueprint reading","Health & safety"],desc:"Oversee residential building sites in Gauteng. Trade test required, 5+ years experience."},
-  {id:2,bi:7,title:"Mining Learnership (NQF 3)",type:"Learnership",prov:"North West",city:"Rustenburg",remote:false,band:"R3 500 stipend",featured:true,skills:["Willingness to learn","Physical fitness","Safety awareness"],desc:"12-month learnership with practical exposure on site. Stipend provided. Grade 10 minimum."},
-  {id:3,bi:10,title:"Junior Android Developer (Internship)",type:"Internship",prov:"Gauteng",city:"Pretoria",remote:true,band:"R7 000 – R9 000",featured:false,skills:["Kotlin","Git","Problem solving"],desc:"6-month paid internship. Kotlin and Jetpack Compose training included."},
-  {id:4,bi:5,title:"Professional Nurse",type:"Full-time",prov:"Eastern Cape",city:"Gqeberha",remote:false,band:"R28 000 CTC",featured:false,skills:["Nursing","Patient care","Chronic medication"],desc:"Primary healthcare clinic in Gqeberha. SANC registration required."},
-  {id:5,bi:3,title:"Bookkeeper (Part-time)",type:"Part-time",prov:"Limpopo",city:"Polokwane",remote:true,band:"R6 500 pm",featured:false,skills:["Bookkeeping","Sage One","VAT returns"],desc:"15 hours per week for a growing SMME portfolio."},
-  {id:6,bi:6,title:"Code 14 Driver",type:"Contract",prov:"KwaZulu-Natal",city:"Durban",remote:false,band:"R14 000",featured:false,skills:["Code 14","PDP","Long distance"],desc:"Freight routes in KZN and Gauteng. PDP required."},
-  {id:7,bi:9,title:"Machine Operator Apprentice",type:"Apprenticeship",prov:"Free State",city:"Mangaung",remote:false,band:"R5 200 escalating",featured:false,skills:["Mechanical aptitude","Maths & Science","Teamwork"],desc:"4-year artisan apprenticeship with block release."},
-  {id:8,bi:11,title:"Events Waiter (Volunteer)",type:"Volunteer",prov:"KwaZulu-Natal",city:"Durban",remote:false,band:"Expenses covered",featured:false,skills:["Customer service","Reliability","Punctuality"],desc:"Volunteer at community events; meals, transport and reference provided."},
-  {id:9,bi:8,title:"Agronomy Field Assistant",type:"Full-time",prov:"Mpumalanga",city:"Emalahleni",remote:false,band:"R11 500",featured:false,skills:["Agronomy","Driver licence","Communication"],desc:"Support farmer visits across Emalahleni and Witbank districts."},
-];
+let JOBS = [];
 const TYPES = ["Full-time","Part-time","Contract","Learnership","Internship","Apprenticeship","Volunteer"];
+let activeType=null, activeJobProv=null;
 const TALENT = [
   {n:"T.M.",h:"Certified diesel mechanic",city:"Emalahleni",skills:["Diesel mechanics","Hydraulics","Maintenance planning"],yrs:8,proj:3},
   {n:"N.P.",h:"Junior bookkeeper",city:"Polokwane",skills:["Bookkeeping","Payroll","Sage One"],yrs:3,proj:2},
@@ -700,14 +691,10 @@ const PLANS=[
 
 /* ============================ STATE ============================ */
 const store = {
-  consents: JSON.parse(lsGet("bz_consents")||"[]"),
-  history: JSON.parse(lsGet("bz_history")||"[]"),
-  audit:   JSON.parse(lsGet("bz_audit")||"[]"),
-  applications: JSON.parse(lsGet("bz_apps")||"[]"),
-  payments: JSON.parse(lsGet("bz_payments")||"[]"),
+  audit: JSON.parse(lsGet("bz_audit")||"[]"),
   docs: JSON.parse(lsGet("bz_docs")||"[]"),
-  save(){ ["consents","history","audit","applications","payments","docs"].forEach(k=>lsSet("bz_"+k,JSON.stringify(this[k]))); },
-  wipe(){ this.consents=[];this.history=[];this.audit=[];this.applications=[];this.payments=[];this.docs=[];
+  save(){ ["audit","docs"].forEach(k=>lsSet("bz_"+k,JSON.stringify(this[k]))); },
+  wipe(){ this.audit=[];this.docs=[];
           ["bz_consents","bz_history","bz_audit","bz_apps","bz_payments","bz_docs","bz_coach","bz_profile"].forEach(k=>lsDel(k)); }
 };
 let activeJob=null, consentGiven=false, maskMode="employer", dashCur="ads", payDraft=null;
@@ -782,7 +769,7 @@ async function registerBusiness(){
 async function loginBusiness(){
   const email=(document.getElementById("businessEmail")?.value||"").trim().toLowerCase();
   const password=document.getElementById("businessPassword")?.value||"";
-  try{const result=await cloudRequest("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));localStorage.setItem("bz_business_email",result.user?.email||email);await loadSharedAds();renderDash();toast("Signed in as "+(result.user?.email||email));}
+  try{const result=await cloudRequest("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));localStorage.setItem("bz_business_email",result.user?.email||email);await loadSharedAds();await loadPublicJobs();renderDash();toast("Signed in as "+(result.user?.email||email));}
   catch(e){toast(e.message||"Sign in failed");}
 }
 async function logoutBusiness(){localStorage.removeItem(AUTH_STORAGE_KEY);renderDash();await loadSharedAds();toast("Signed out");}
@@ -876,7 +863,19 @@ function openBiz(id){
 }
 
 /* ============================ JOBS ============================ */
-let activeType=null, activeJobProv=null;
+function mapCloudJob(j){return {...j,type:j.employment_type,prov:j.province,remote:!!j.is_remote,band:j.salary_band||"As advertised",desc:j.description||""};}
+let jobsLoadGeneration=0;
+async function loadPublicJobs(){
+  const generation=++jobsLoadGeneration;
+  try{
+    const rows=await cloudRequest("/rest/v1/jobs?select=*&status=eq.published&order=featured.desc,created_at.desc");
+    if(generation!==jobsLoadGeneration)return;
+    JOBS=(rows||[]).map(mapCloudJob);renderJobs();
+  }catch(e){
+    console.warn("Live jobs could not be loaded",e.message);
+    const root=document.getElementById("jobList");if(root)root.innerHTML='<div class="banner red">Job listings could not be loaded. Please try again.</div>';
+  }
+}
 function renderJobs(){
   document.getElementById("typeChips").innerHTML=`<span class="chip ${activeType===null?'on':''}" onclick="activeType=null;renderJobs()">${t("all")}</span>`+
     TYPES.map(x=>`<span class="chip ${activeType===x?'on':''}" onclick="activeType='${x}';renderJobs()">${x}</span>`).join("");
@@ -884,29 +883,25 @@ function renderJobs(){
     PROVINCES.map(p=>`<span class="chip ${activeJobProv===p?'on':''}" onclick="activeJobProv='${p}';renderJobs()">${p}</span>`).join("");
   const q=(document.getElementById("jobSearch").value||"").toLowerCase();
   const remote=document.getElementById("remoteOnly").checked;
-  const list=JOBS.filter(j=>
-    (!q||j.title.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q))&&
-    (!activeType||j.type===activeType)&&(!activeJobProv||j.prov===activeJobProv)&&(!remote||j.remote)
-  ).sort((a,b)=>b.featured-a.featured);
+  const list=JOBS.filter(j=>(!q||j.title.toLowerCase().includes(q)||j.desc.toLowerCase().includes(q)||j.employer_name.toLowerCase().includes(q))&&(!activeType||j.type===activeType)&&(!activeJobProv||j.prov===activeJobProv)&&(!remote||j.remote)).sort((a,b)=>Number(b.featured)-Number(a.featured));
   document.getElementById("jobList").innerHTML=list.map(j=>`
-    <div class="card" onclick="openJob(${j.id})">
-      <div class="row"><h3>${j.title}</h3>${j.featured?'<span class="tag gold">Featured</span>':''}</div>
-      <div class="sub">${BUSINESSES.find(b=>b.id===j.bi).name} · ${j.city}${j.remote?' · Remote':''}</div>
-      <div class="chips" style="padding-bottom:0"><span class="tag grey">${j.type}</span><span class="tag grey">${j.band}</span></div>
+    <div class="card" onclick="openJob('${esc(j.id)}')">
+      <div class="row"><h3>${esc(j.title)}</h3>${j.featured?'<span class="tag gold">Featured</span>':''}</div>
+      <div class="sub">${esc(j.employer_name)} · ${esc(j.city)}${j.remote?' · Remote':''}</div>
+      <div class="chips" style="padding-bottom:0"><span class="tag grey">${esc(j.type)}</span><span class="tag grey">${esc(j.band)}</span></div>
     </div>`).join("")||'<div class="sub">No results found</div>';
 }
 function openJob(id){
-  activeJob=JOBS.find(x=>x.id===id);
-  const b=BUSINESSES.find(x=>x.id===activeJob.bi);
+  activeJob=JOBS.find(x=>String(x.id)===String(id));if(!activeJob)return;
   document.getElementById("jobDetail").innerHTML=`
-    <h2 style="font-size:1.15rem">${activeJob.title}</h2>
-    <div class="sub" style="color:#0E5B4A;font-weight:600">${b.name}</div>
-    <div class="sub">${activeJob.city}, ${activeJob.prov}${activeJob.remote?' · Remote':''}</div>
-    <div class="chips"><span class="tag grey">${activeJob.type}</span><span class="tag grey">${activeJob.band}</span></div>
+    <h2 style="font-size:1.15rem">${esc(activeJob.title)}</h2>
+    <div class="sub" style="color:#0E5B4A;font-weight:600">${esc(activeJob.employer_name)}</div>
+    <div class="sub">${esc(activeJob.city)}, ${esc(activeJob.prov)}${activeJob.remote?' · Remote':''}</div>
+    <div class="chips"><span class="tag grey">${esc(activeJob.type)}</span><span class="tag grey">${esc(activeJob.band)}</span></div>
     <div class="section-title">Description</div>
-    <div style="font-size:.86rem;line-height:1.6">${activeJob.desc}</div>
+    <div style="font-size:.86rem;line-height:1.6">${esc(activeJob.desc)}</div>
     <div class="section-title">Skills required</div>
-    <div class="chips">${activeJob.skills.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+    <div class="chips">${(activeJob.skills||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
     <button class="btn" onclick="startApply()">${t("apply_now")}</button>`;
   go("job");
 }
@@ -917,18 +912,14 @@ function startApply(){
 }
 function renderApply(){
   if(!activeJob){document.getElementById("applyJobLine").textContent="";return}
-  const b=BUSINESSES.find(x=>x.id===activeJob.bi);
-  document.getElementById("applyJobLine").innerHTML=`<b>${activeJob.title}</b> · ${b.name}`;
+  document.getElementById("applyJobLine").innerHTML=`<b>${esc(activeJob.title)}</b> · ${esc(activeJob.employer_name)}`;
   document.getElementById("fieldToggles").innerHTML=FIELDS.map((f,i)=>`
-    <div class="field-row">
-      <div class="lbl"><b>${f.label}</b><small>${f.prev()}</small></div>
-      <div class="switch ${f.on?'on':''}" onclick="toggleField(${i})"></div>
-    </div>`).join("");
+    <div class="field-row"><div class="lbl"><b>${esc(f.label)}</b><small>${esc(f.prev())}</small></div>
+      <div class="switch ${f.on?'on':''}" onclick="toggleField(${i})"></div></div>`).join("");
 }
 function toggleField(i){FIELDS[i].on=!FIELDS[i].on;renderApply()}
 function applySetStep(n){
-  const pct=[25,50,75,100][n-1];
-  document.getElementById("applyFill").style.width=pct+"%";
+  const pct=[25,50,75,100][n-1];document.getElementById("applyFill").style.width=pct+"%";
   for(let s=1;s<=4;s++){
     document.getElementById("applyStep"+s).style.display=(s===n)?"block":"none";
     document.getElementById("stp"+s).innerHTML=(s===n||s<n)?`<b>${s} ${["Share","Consent","Send","Done"][s-1]}</b>`:`${s} ${["Share","Consent","Send","Done"][s-1]}`;
@@ -936,46 +927,36 @@ function applySetStep(n){
 }
 function applyGoConsent(){
   if(!FIELDS.some(f=>f.on)){toast("Select at least one field to share");return}
-  document.getElementById("consentFields").innerHTML=FIELDS.filter(f=>f.on).map(f=>`<span class="tag">${f.label}</span>`).join("");
+  document.getElementById("consentFields").innerHTML=FIELDS.filter(f=>f.on).map(f=>`<span class="tag">${esc(f.label)}</span>`).join("");
   const raw={FULL_NAME:PROFILE.name,PHONE:PROFILE.phone,EMAIL:PROFILE.email,ID_NUMBER:PROFILE.id,CITY:PROFILE.city};
-  document.getElementById("employerPreview").innerHTML=FIELDS.filter(f=>f.on&&raw[f.key]).map(f=>
-    `<div class="field-row"><div class="lbl"><b>${f.label}</b></div><small style="font-family:monospace;color:#0E5B4A;font-size:.78rem">${employerPreview(f.key,raw[f.key])}</small></div>`
-  ).join("");
-  consentGiven=false;
-  document.getElementById("consentBox").classList.remove("on");
-  document.getElementById("shareBtn").disabled=true;
-  applySetStep(2);
+  document.getElementById("employerPreview").innerHTML=FIELDS.filter(f=>f.on&&raw[f.key]).map(f=>`<div class="field-row"><div class="lbl"><b>${esc(f.label)}</b></div><small style="font-family:monospace;color:#0E5B4A;font-size:.78rem">${esc(employerPreview(f.key,raw[f.key]))}</small></div>`).join("");
+  consentGiven=false;document.getElementById("consentBox").classList.remove("on");document.getElementById("shareBtn").disabled=true;applySetStep(2);
 }
 function applyBackToFields(){applySetStep(1)}
-function toggleConsent(){
-  consentGiven=!consentGiven;
-  document.getElementById("consentBox").classList.toggle("on",consentGiven);
-  document.getElementById("shareBtn").disabled=!consentGiven;
+function toggleConsent(){consentGiven=!consentGiven;document.getElementById("consentBox").classList.toggle("on",consentGiven);document.getElementById("shareBtn").disabled=!consentGiven;}
+let applicationRecords=[];
+function applicationNeedSignIn(next){
+  if(getCloudSession()?.access_token)return true;
+  applicationAfterAuth=next;
+  modal("Sign in to continue",`<div class="banner">Sign in or create an Ilitha Biz account to apply. Your application and consent record will be saved securely to your account.</div><label class="sub">Email</label><input id="tradeAuthEmail" type="email" autocomplete="email" class="search"><label class="sub">Password</label><input id="tradeAuthPassword" type="password" minlength="8" autocomplete="current-password" class="search"><button class="btn" onclick="tradeAuth('login')">Sign in</button><button class="btn out" onclick="tradeAuth('signup')">Create account</button>`);
+  return false;
 }
-function applySubmit(){
-  applySetStep(3);
-  const labels=["Encrypting on device…","Sending directly to employer…","Wiping temporary data…"];
-  let i=0;
-  document.getElementById("progressLabel").textContent=labels[0];
-  const tt=setInterval(()=>{
-    i++;
-    if(i<labels.length){document.getElementById("progressLabel").textContent=labels[i]}
-    else{
-      clearInterval(tt);
-      const code="BZ-"+Math.random().toString(16).slice(2,6).toUpperCase();
-      const fields=FIELDS.filter(f=>f.on).map(f=>f.key);
-      document.getElementById("confirmCode").textContent=code;
-      document.getElementById("sharedSummary").innerHTML=fields.map(k=>`<span class="tag">${k.replace("_"," ")}</span>`).join("");
-      const rec={code,job:activeJob.title,employer:BUSINESSES.find(b=>b.id===activeJob.bi).name,fields,at:now()};
-      store.history.unshift(rec);
-      store.consents.unshift({purpose:`Application for '${activeJob.title}'`,recipient:rec.employer,fields,at:now()});
-      store.audit.unshift({action:"GRANT",detail:`Consent granted to ${rec.employer} — application for '${activeJob.title}'`,at:now()});
-      store.audit.unshift({action:"SHARE",detail:`Shared ${fields.join(",")} with ${rec.employer} — not retained`,at:now()});
-      store.applications.unshift({...rec,phone:maskPhone(PROFILE.phone),email:maskEmail(PROFILE.email),name:maskName(PROFILE.name)});
-      store.save();
-      applySetStep(4);
-    }
-  },900);
+let applicationAfterAuth=null;
+async function applySubmit(){
+  if(!activeJob)return toast("Choose a job first");
+  if(!FIELDS.some(f=>f.on))return toast("Select at least one field to share");
+  if(!consentGiven)return toast("Please confirm your consent before applying");
+  if(!getCloudSession()?.access_token){applicationNeedSignIn(applySubmit);return;}
+  const fields=FIELDS.filter(f=>f.on).map(f=>f.key);
+  const code="BZ-"+Math.random().toString(16).slice(2,8).toUpperCase();
+  applySetStep(3);document.getElementById("progressLabel").textContent="Saving your application and consent securely…";
+  try{
+    const session=getCloudSession();
+    await cloudRequest("/rest/v1/job_applications",{method:"POST",token:session.access_token,headers:{Prefer:"return=representation"},body:JSON.stringify({job_id:activeJob.id,applicant_id:session.user.id,application_code:code,consented_fields:fields,consent_at:new Date().toISOString(),status:"submitted"})});
+    document.getElementById("confirmCode").textContent=code;
+    document.getElementById("sharedSummary").innerHTML=fields.map(k=>`<span class="tag">${esc(k.replace("_"," "))}</span>`).join("");
+    applySetStep(4);await loadRemoteApplications();
+  }catch(e){applySetStep(2);toast(e.message||"Application could not be saved. Please try again.");}
 }
 
 /* ============================ TALENT ============================ */
@@ -1005,6 +986,103 @@ function setMaskMode(m){maskMode=m;
   ["strict","employer","revealed"].forEach(x=>document.getElementById("m_"+x).classList.toggle("on",x===m));
   renderDash();
 }
+let paymentRecords=[];
+function isCloudAdmin(){return getCloudSession()?.user?.app_metadata?.role==="admin";}
+function renderEmployerJobs(){
+  const body=document.getElementById("dashBody");if(!body)return;
+  body.innerHTML=`<button class="btn" onclick="openJobDraftForm()">+ Draft a job</button><div class="banner">Job listings and drafts are saved to your Ilitha Biz account. Drafts are private until published.</div><div id="employerJobList"><div class="spin"></div></div>`;
+  loadEmployerJobs();
+}
+async function loadEmployerJobs(){
+  const box=document.getElementById("employerJobList");if(!box)return;
+  const session=getCloudSession();if(!session?.access_token){box.innerHTML='<div class="banner">Sign in to manage your job listings.</div><button class="btn out" onclick="applicationNeedSignIn(loadEmployerJobs)">Sign in / Register</button>';return;}
+  try{
+    const rows=await cloudRequest('/rest/v1/jobs?select=*&owner_id=eq.'+encodeURIComponent(session.user.id)+'&order=created_at.desc',{token:session.access_token});
+    box.innerHTML=(rows||[]).map(j=>`<div class="card" style="cursor:default"><div class="row"><h3>${esc(j.title)}</h3><span class="tag ${j.status==='published'?'':'gold'}">${esc(j.status.toUpperCase())}</span></div><div class="sub">${esc(j.employer_name)} · ${esc(j.province)} · ${esc(j.salary_band||'As advertised')}</div><div class="sub">${esc(j.description||'')}</div>${j.status==='draft'?`<button class="btn out" onclick="publishJob('${esc(j.id)}')">Publish listing</button>`:''}</div>`).join('')||'<div class="sub">No jobs yet. Save a draft to get started.</div>';
+  }catch(e){box.innerHTML=`<div class="banner red">Could not load your jobs: ${esc(e.message)}</div>`;}
+}
+function openJobDraftForm(){
+  if(!getCloudSession()?.access_token)return applicationNeedSignIn(openJobDraftForm);
+  const email=getCloudSession()?.user?.email||'';
+  modal('Draft a job',`<div class="banner">This saves a private draft to Supabase. You can publish it when ready.</div><label class="sub">Employer / business name *</label><input id="newJobEmployer" maxlength="120" class="search" value="${esc(email.split('@')[0]||'')}" placeholder="Business name"><label class="sub">Job title *</label><input id="newJobTitle" maxlength="140" class="search" placeholder="e.g. Motor Mechanic"><label class="sub">Employment type</label><select id="newJobType" class="search">${TYPES.map(x=>`<option>${esc(x)}</option>`).join('')}</select><label class="sub">Province</label><select id="newJobProvince" class="search">${PROVINCES.map(x=>`<option>${esc(x)}</option>`).join('')}</select><label class="sub">Town / city</label><input id="newJobCity" maxlength="100" class="search" placeholder="Town or city"><label class="sub">Salary / stipend</label><input id="newJobSalary" maxlength="100" class="search" placeholder="e.g. R18 000 per month"><label class="sub">Skills (comma separated)</label><input id="newJobSkills" maxlength="500" class="search" placeholder="Repairs, customer service"><label class="checkrow"><input id="newJobRemote" type="checkbox"> Remote work</label><label class="sub">Description *</label><textarea id="newJobDescription" maxlength="5000" class="search" rows="5" placeholder="Describe responsibilities and requirements"></textarea><button class="btn" onclick="saveJobDraft()">Save draft</button>`);
+}
+async function saveJobDraft(){
+  const session=getCloudSession(),employer=(document.getElementById('newJobEmployer')?.value||'').trim(),title=(document.getElementById('newJobTitle')?.value||'').trim(),description=(document.getElementById('newJobDescription')?.value||'').trim();
+  if(!session?.access_token)return applicationNeedSignIn(saveJobDraft);
+  if(!employer||!title||!description)return toast('Employer, job title and description are required.');
+  const payload={owner_id:session.user.id,created_by:session.user.id,employer_name:employer,title,employment_type:document.getElementById('newJobType')?.value||'Full-time',province:document.getElementById('newJobProvince')?.value||'',city:(document.getElementById('newJobCity')?.value||'').trim(),salary_band:(document.getElementById('newJobSalary')?.value||'').trim()||'As advertised',skills:(document.getElementById('newJobSkills')?.value||'').split(',').map(x=>x.trim()).filter(Boolean),is_remote:!!document.getElementById('newJobRemote')?.checked,description,status:'draft'};
+  try{await cloudRequest('/rest/v1/jobs',{method:'POST',token:session.access_token,headers:{Prefer:'return=minimal'},body:JSON.stringify(payload)});closeModal();toast('Job draft saved to Supabase.');await loadEmployerJobs();}
+  catch(e){toast(e.message||'Could not save the job draft.');}
+}
+async function publishJob(id){
+  const session=getCloudSession();if(!session?.access_token)return applicationNeedSignIn(()=>publishJob(id));
+  try{await cloudRequest('/rest/v1/rpc/owner_publish_job',{method:'POST',token:session.access_token,body:JSON.stringify({p_job_id:id})});toast('Job published and audited.');await loadEmployerJobs();await loadPublicJobs();}
+  catch(e){toast(e.message||'Could not publish job.');}
+}
+async function loadRemoteApplications(){
+  const session=getCloudSession();if(!session?.access_token){applicationRecords=[];return;}
+  try{
+    const rows=await cloudRequest('/rest/v1/job_applications?select=*,jobs(title,employer_name,owner_id),job_application_events(id,event_type,event_data,created_at)&order=created_at.desc',{token:session.access_token});
+    applicationRecords=rows||[];
+    if(dashCur==='apps')renderApplicationDashboard();
+  }catch(e){console.warn('Could not load cloud applications',e.message);if(dashCur==='apps'){const box=document.getElementById('applicationList');if(box)box.innerHTML=`<div class="banner red">Could not load applications: ${esc(e.message)}</div>`;}}
+}
+function renderApplicationDashboard(){
+  const box=document.getElementById('applicationList');if(!box)return;
+  const session=getCloudSession();if(!session?.access_token){box.innerHTML='<div class="banner">Sign in to view your applications and applications for your jobs.</div><button class="btn out" onclick="applicationNeedSignIn(loadRemoteApplications)">Sign in / Register</button>';return;}
+  box.innerHTML=applicationRecords.map(a=>{const job=Array.isArray(a.jobs)?a.jobs[0]:a.jobs||{}, own=a.applicant_id===session.user.id, fields=a.consented_fields||[];return `<div class="card" style="cursor:default"><div class="row"><h3>${esc(job.title||'Job application')}</h3><span class="tag ${a.status==='submitted'?'gold':''}">${esc(a.status)}</span></div><div class="sub">${own?'Your application':'Applicant'} · ${esc(a.application_code)} · ${new Date(a.created_at).toLocaleString()}</div><div class="sub">${esc(job.employer_name||'Employer')}</div><div class="chips">${fields.map(f=>`<span class="tag">${esc(f.replaceAll('_',' '))}</span>`).join('')}</div><div class="sub">Consent recorded ${new Date(a.consent_at).toLocaleString()} · No unmasked profile data is stored in this application record.</div>${own&&['submitted','reviewing'].includes(a.status)?`<button class="btn out" onclick="withdrawCloudApplication('${esc(a.id)}')">Withdraw application</button>`:''}<details><summary class="sub">Application consent / history / audit</summary>${(a.job_application_events||[]).map(ev=>`<div class="log">${new Date(ev.created_at).toLocaleString()} · <b>${esc(ev.event_type)}</b> · ${esc(JSON.stringify(ev.event_data))}</div>`).join('')||'<div class="sub">No event details available.</div>'}</details></div>`;}).join('')||'<div class="sub">No applications yet.</div>';
+}
+async function withdrawCloudApplication(id){
+  if(!confirm('Withdraw this application?'))return;
+  try{await cloudRequest('/rest/v1/rpc/withdraw_job_application',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_application_id:id})});toast('Application withdrawn and recorded.');await loadRemoteApplications();renderCompliance();}
+  catch(e){toast(e.message||'Could not withdraw application.');}
+}
+function paymentStatusLabel(status){return ({rfq_requested:'Quotation requested',quotation_issued:'Quotation issued',proof_submitted:'Proof submitted · awaiting review',payment_confirmed:'Payment confirmed',rejected:'Rejected'})[status]||status;}
+function renderPaymentHub(){
+  const body=document.getElementById('dashBody');if(!body)return;
+  body.innerHTML=`<div class="banner gold">🏦 Payment Hub · EFT quotation workflow. Payment records are private to your account; authorized admins handle quotation issuance and confirmation.</div><div class="section-title">Choose a product</div><div class="chips">${PLANS.slice(0,6).map((p,i)=>`<span class="chip ${payDraft&&payDraft.plan===i?'on':''}" onclick="paySelect(${i})">${esc(p[0])}</span>`).join('')}</div><button class="btn gold" onclick="requestQuote()">Request quotation</button><div id="paymentRecordsList"><div class="spin"></div></div>`;
+  loadPaymentRecords();
+}
+async function loadPaymentRecords(){
+  const box=document.getElementById('paymentRecordsList');if(!box)return;
+  const session=getCloudSession();if(!session?.access_token){box.innerHTML='<div class="banner">Sign in to view or request quotations and payments.</div><button class="btn out" onclick="applicationNeedSignIn(loadPaymentRecords)">Sign in / Register</button>';return;}
+  try{
+    paymentRecords=await cloudRequest('/rest/v1/payment_records?select=*&order=created_at.desc',{token:session.access_token})||[];
+    box.innerHTML='<div class="section-title">Your payment / quotation records</div>'+(paymentRecords.map(r=>`<div class="card" style="cursor:default"><div class="row"><h3>${esc(r.product_label)}</h3><span class="tag ${r.status==='payment_confirmed'?'':'gold'}">${esc(paymentStatusLabel(r.status))}</span></div><div class="sub">${esc(r.reference)} · ${new Date(r.created_at).toLocaleString()} · ${esc(r.currency||'ZAR')}${r.amount==null?'':' '+Number(r.amount).toFixed(2)}</div>${r.quotation_reference?`<div class="sub">Quotation reference: ${esc(r.quotation_reference)}</div>`:''}${r.proof_reference?`<div class="sub">Proof reference: ${esc(r.proof_reference)}</div>`:''}${r.admin_notes?`<div class="sub">Admin note: ${esc(r.admin_notes)}</div>`:''}${r.status==='quotation_issued'?`<button class="btn" onclick="paySubmit('${esc(r.id)}')">Submit proof of payment</button>`:''}${isCloudAdmin()&&r.status==='rfq_requested'?`<button class="btn gold" onclick="adminIssueQuotation('${esc(r.id)}')">Issue quotation</button>`:''}${isCloudAdmin()&&r.status==='proof_submitted'?`<button class="btn gold" onclick="adminConfirmPayment('${esc(r.id)}')">Confirm payment</button><button class="btn out" onclick="adminRejectPayment('${esc(r.id)}')">Reject</button>`:''}</div>`).join('')||'<div class="sub">No payment records yet.</div>');
+  }catch(e){box.innerHTML=`<div class="banner red">Could not load payment records: ${esc(e.message)}</div>`;}
+}
+async function requestQuote(){
+  if(!Number.isInteger(payDraft?.plan)){toast('Choose a product first');return;}
+  if(!getCloudSession()?.access_token){applicationNeedSignIn(requestQuote);return;}
+  const session=getCloudSession(),label=PLANS[payDraft.plan][0];
+  try{
+    const rows=await cloudRequest('/rest/v1/payment_records',{method:'POST',token:session.access_token,headers:{Prefer:'return=representation'},body:JSON.stringify({owner_id:session.user.id,product_key:String(payDraft.plan),product_label:label,status:'rfq_requested'})});
+    const row=(rows||[])[0];if(!row)throw new Error('The payment record was not returned.');
+    payDraft={plan:payDraft.plan,id:row.id,ref:row.reference,status:row.status};toast('Quotation request saved securely.');await loadPaymentRecords();
+  }catch(e){toast(e.message||'Could not request a quotation.');}
+}
+async function adminIssueQuotation(id){
+  const ref=prompt('Enter the official quotation / pro-forma invoice reference:');if(!ref)return;
+  const amountText=prompt('Enter quoted amount in ZAR (optional):','');const amount=amountText&&Number.isFinite(Number(amountText))?Number(amountText):null;
+  try{await cloudRequest('/rest/v1/rpc/admin_update_payment_record',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_payment_id:id,p_status:'quotation_issued',p_quotation_reference:ref,p_amount:amount,p_admin_notes:null})});toast('Quotation issued.');await loadPaymentRecords();}
+  catch(e){toast(e.message||'Could not issue quotation.');}
+}
+async function paySubmit(id){
+  const proof=prompt('Enter your bank payment reference or a short proof-of-payment note (do not enter bank login details):');if(!proof)return;
+  try{await cloudRequest('/rest/v1/rpc/submit_payment_proof',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_payment_id:id,p_proof_reference:proof})});toast('Proof recorded; awaiting administrator review.');await loadPaymentRecords();}
+  catch(e){toast(e.message||'Could not record proof of payment.');}
+}
+async function adminConfirmPayment(id){
+  if(!confirm('Confirm this payment after verifying it against the bank statement?'))return;
+  try{await cloudRequest('/rest/v1/rpc/admin_update_payment_record',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_payment_id:id,p_status:'payment_confirmed',p_quotation_reference:null,p_amount:null,p_admin_notes:null})});toast('Payment confirmation recorded.');await loadPaymentRecords();}
+  catch(e){toast(e.message||'Could not confirm payment.');}
+}
+async function adminRejectPayment(id){
+  const note=prompt('Reason for rejecting this payment record:');if(note===null)return;
+  try{await cloudRequest('/rest/v1/rpc/admin_update_payment_record',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_payment_id:id,p_status:'rejected',p_quotation_reference:null,p_amount:null,p_admin_notes:note})});toast('Payment record rejected.');await loadPaymentRecords();}
+  catch(e){toast(e.message||'Could not reject payment record.');}
+}
+
 function renderDash(){
   const body=document.getElementById("dashBody");
   if(dashCur==="ads"){
@@ -1037,72 +1115,18 @@ function renderDash(){
         </div>`;
       }).join("") || `<div class="sub">No promotions yet. Create a draft to see its customer preview, then publish your first ad free for 30 days.</div>`}`;
   } else if(dashCur==="jobs"){
-    body.innerHTML=`
-      <button class="btn" onclick="toast('Job drafted — goes live after payment confirmation')">+ ${t("tab_jobs")}</button>
-      <div class="card" style="cursor:default;background:#FDF3D4"><div class="row"><h3>✓ Verified badge</h3><span class="tag gold">Price on Quotation</span></div>
-      <div class="sub">Optional extras — core access is always free.</div></div>
-      ${JOBS.filter(j=>j.bi===1).map(j=>`<div class="card" style="cursor:default"><div class="row"><h3>${j.title}</h3><span class="tag grey">${j.type}</span></div>
-        <div class="sub">${j.prov} · ${j.band}</div></div>`).join("")}`;
+    renderEmployerJobs();
   } else if(dashCur==="apps"){
-    const apps=store.applications;
-    const lv=maskMode==="employer"?"standard":maskMode;
-    body.innerHTML=`
-      <div class="banner">🛡️ Applicant information is masked — only the fields each candidate chose to share.</div>
-      ${apps.length?apps.map(a=>`
-        <div class="card" style="cursor:default">
-          <div class="row"><h3>${a.job}</h3><span class="tag gold">${a.code}</span></div>
-          <div class="sub" style="font-family:monospace">Name: ${maskName(PROFILE.name,lv)} | Phone: ${maskPhone(PROFILE.phone,lv)}</div>
-          <div class="sub" style="font-family:monospace">Email: ${maskEmail(PROFILE.email,lv)} | ID: ${maskId(PROFILE.id,lv)}</div>
-          <div class="chips" style="padding-bottom:0">${a.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
-          ${maskMode==="revealed"?'<div class="banner gold">🔓 Authorised reveal (auto re-masks after 30s in the app).</div>':'<div class="sub">🔒 Hidden — revealed only with candidate authorisation</div>'}
-          <button class="btn out" onclick="toast('Unlock request sent — the candidate is in control.')">Request contact unlock</button>
-          ${empDocsHtml(a)}
-        </div>`).join(""):'<div class="sub">No applications yet — when someone applies to your job, it appears here.</div>'}`;
+    body.innerHTML=`<div class="banner">Applications, consent selections and their audit events are stored in Supabase. Applicants see their own; employers see applications for their own jobs.</div><div id="applicationList"><div class="spin"></div></div>`;
+    renderApplicationDashboard();loadRemoteApplications();
   } else {
-    // -------- PAYMENT HUB — quotation-only (bank details live on the invoice) --------
-    body.innerHTML=`
-      <div class="banner gold">🏦 <b>${t("payment_hub")||"Payment Hub"}</b> — Payment by EFT — Bank details are provided ONLY on your official Quotation / Pro-forma Invoice after RFQ. No bank details are shown on the public app or website.</div>
-      <div class="section-title">1 · Choose a product</div>
-      <div class="chips">${PLANS.slice(0,6).map((p,i)=>`<span class="chip ${payDraft&&payDraft.plan===i?'on':''}" onclick="paySelect(${i})">${p[0]}</span>`).join("")}</div>
-      ${payDraft?`
-        <div class="section-title">2 · Request Quotation (RFQ)</div>
-        ${payDraft.status==="QUOTATION_REQUESTED"?`
-          <div class="banner">📨 <b>RFQ sent to the Advisor console</b> (reference ${payDraft.ref}). An administrator issues your official Quotation / Pro-forma Invoice — with VAT, bank details, refund rules and the payment reference — and delivers it to you.</div>
-          <button class="btn gold" onclick="quotationIssued()">📄 I have received my quotation</button>
-        `:`
-          <div class="card" style="cursor:default">
-            ${payDetailsBlock()}
-            <div class="field-row"><div class="lbl"><b>Amount</b></div><b style="color:#0E5B4A">As quoted on your invoice</b></div>
-            <div class="sub">🔒 Bank details appear ONLY on your official Quotation / Pro-forma Invoice document — never in the app or on the website.</div>
-          </div>
-          <div class="section-title">3 · Pay & confirm</div>
-          <button class="btn" onclick="paySubmit()">✅ ${t("i_have_paid")||"I have paid — submit proof"}</button>
-          ${payDraft.status==="PROOF_SUBMITTED"?`
-            <div class="banner red">⏳ <b>${t("awaiting_confirm")||"Awaiting confirmation"}</b> — dual control: bank statement match + operator sign-off. Nothing goes live before both.</div>
-            <button class="btn gold" onclick="payConfirm()">👮 Operator: confirm payment (dual control)</button>
-          `:""}
-          ${payDraft.status==="PAYMENT_CONFIRMED"?`
-            <div class="banner">✅ <b>PAYMENT CONFIRMED</b> — your ad is now LIVE. Reference ${payDraft.ref} logged in the audit trail.</div>
-          `:""}
-        `}
-      `:`
-        <div class="sub">Select a product, then request a quotation — pricing is set per RFQ.</div>
-        <button class="btn gold" onclick="requestQuote()">Request Quotation (RFQ)</button>
-      `}`;
+    renderPaymentHub();
   }
 }
 /* ============================ BULK ADVERT LOADING ============================ */
-function getBulkUserRole(){
-  const stored=localStorage.getItem("bz_user_role");
-  const role=String(stored||"").trim().toLowerCase().replace(/[\s-]+/g,"_");
-  if(role==="admin")return "admin";
-  if(role==="official"||role==="state_loader"||role==="state")return "official";
-  if(role==="business")return "business";
-  return getBusinessEmail()==="siseko@ilithafintech.co.za"?"admin":"business";
-}
-function getBulkRoleLabel(){const r=getBulkUserRole();return r==="admin"?"Admin":r==="official"?"Official / State loader":"Business";}
-function setBulkRole(role){if(!["business","official","admin"].includes(role))return;localStorage.setItem("bz_user_role",role);bulkSelectedAds.clear();renderDash();toast("Prototype role set to "+getBulkRoleLabel());}
-function canBulkManageAll(){return getBulkUserRole()!=="business";}
+function getBulkUserRole(){return "business";}
+function getBulkRoleLabel(){return "Business";}
+function canBulkManageAll(){return false;}
 function getBulkVisibleAds(){
   const all=store.ads||[];
   if(canBulkManageAll())return all;
@@ -1113,13 +1137,11 @@ function bulkAdsToolbarHtml(){
   const all=getBulkVisibleAds();
   const selected=all.filter(a=>bulkSelectedAds.has(String(a.id))).length;
   return `<div class="card" style="cursor:default;background:#F7FAF8;margin:10px 0">
-    <div class="row"><h3>Bulk advert tools</h3><span class="tag">${esc(getBulkRoleLabel())}</span></div>
-    <label class="sub" for="bulkRoleSelect">Prototype role (local demo only)</label><select id="bulkRoleSelect" onchange="setBulkRole(this.value)" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:5px 0 10px"><option value="business" ${getBulkUserRole()==="business"?"selected":""}>Business</option><option value="official" ${getBulkUserRole()==="official"?"selected":""}>Official / State loader</option><option value="admin" ${getBulkUserRole()==="admin"?"selected":""}>Admin</option></select>
-    <div class="sub">Bulk loading is local to this device. Businesses can load up to 20 adverts per CSV and manage only their own.</div>
+    <div class="row"><h3>Bulk advert tools</h3></div>
+    <div class="sub">Bulk loading and advert management are local to this device; each business account manages its own local adverts.</div>
     <div class="ad-actions"><button class="btn" onclick="openBulkUpload()">Bulk Upload Adverts</button><button class="btn out" onclick="downloadBulkTemplate()">Download Template (CSV)</button></div>
     <div class="ad-actions"><button class="btn out" onclick="selectAllBulkAds()">${selected===all.length&&all.length?"Clear Selection":"Select All"}</button><button class="btn out" onclick="publishSelectedAds()">Publish Selected</button><button class="btn out" onclick="deleteSelectedAds()">Delete Selected</button><button class="btn out" onclick="extendSelectedAds()">Extend 30 Days</button></div>
-    <div class="sub">${selected} selected · Admin and Official / State loader roles can manage all local adverts.</div>
-    <div class="sub" style="font-size:.68rem">Prototype role: <code>localStorage.bz_user_role</code> = admin, official, state_loader, or business. This is not secure authorization.</div>
+    <div class="sub">${selected} selected · Local preview only; this control does not publish to the shared listings database.</div>
   </div>`;
 }
 const BULK_COLUMNS=["Title","Description","Category","Location","Province","Contact Email","Website","Price","Expiry Date"];
@@ -1260,55 +1282,8 @@ function extendSelectedAds(){
   store.save();renderDash();renderDirectory();toast(`${count} live adverts extended 30 days${skipped?` · ${skipped} non-live skipped`:""}`);
 }
 
-function paySelect(i){
-  const seq=String(100000+Math.floor(Math.random()*899999)).slice(0,6);
-  payDraft={plan:i,ref:"IB-2026-"+seq,status:"SELECTED"};
-  renderDash();
-}
-function requestQuote(){
-  if(!payDraft){toast("Choose a product first");return;}
-  payDraft.status="QUOTATION_REQUESTED";
-  store.audit.unshift({action:"RFQ",detail:`RFQ ${payDraft.ref} created in the Advisor console — quotation requested for ${PLANS[payDraft.plan][0]}`,at:now()});
-  store.save(); renderDash();
-  toast("RFQ sent — your quotation will be issued");
-}
-function quotationIssued(){
-  payDraft.status="QUOTATION_ISSUED";
-  store.audit.unshift({action:"QUOTATION",detail:`Official Quotation / Pro-forma Invoice issued for ${payDraft.ref} — VAT, bank details and refund rules on the document`,at:now()});
-  store.save(); renderDash();
-  toast("Quotation issued — pay by EFT using the reference on the document");
-}
-function copyRow(btn){
-  const v=btn.getAttribute("data-v")||"";
-  const done=()=>toast(t("copied")||"Copied!");
-  const fb=()=>{const ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(fb);}else fb();
-}
-function payDetailsBlock(){
-  // Bank details NEVER render in the app — they appear ONLY on the official
-  // Quotation / Pro-forma Invoice document issued after the RFQ.
-  const cp=(val)=>`<button class="btn out" style="padding:5px 12px;font-size:.72rem;margin-left:8px" data-v="${val}" onclick="copyRow(this)">${t("copy_btn")||"Copy"}</button>`;
-  return `<div class="field-row"><div class="lbl"><b>Quotation</b></div><b style="font-family:monospace;color:#0E5B4A">${payDraft.ref}</b>${cp(payDraft.ref)}</div>`+
-    `<div class="sub">Pay by EFT using the reference printed on your official Quotation / Pro-forma Invoice.</div>`;
-}
-function paySubmit(){
-  payDraft.status="PROOF_SUBMITTED";
-  store.payments.unshift({ref:payDraft.ref,plan:PLANS[payDraft.plan][0],status:"PROOF_SUBMITTED",at:now()});
-  store.audit.unshift({action:"PAYMENT",detail:`Proof of payment submitted for quotation ${payDraft.ref} — awaiting dual confirmation`,at:now()});
-  store.save(); renderDash();
-  toast("Proof submitted — awaiting strict confirmation");
-}
-function payConfirm(){
-  payDraft.status="PAYMENT_CONFIRMED";
-  const p=store.payments.find(x=>x.ref===payDraft.ref); if(p)p.status="PAYMENT_CONFIRMED";
-  store.audit.unshift({action:"PAYMENT_CONFIRMED",detail:`Payment ${payDraft.ref} dual-confirmed (bank statement + operator sign-off) — placement is LIVE`,at:now()});
-  if(!store.ads)store.ads=[];
-  const ad=payDraft.adId&&store.ads.find(x=>x.id===payDraft.adId);
-  if(ad){ad.status="LIVE";ad.isFreeFirst=false;ad.paid=true;ad.publishedAt=Date.now();ad.expiresAt=Date.now()+30*24*60*60*1000;ad.desc=ad.desc||"Published promotion";}
-  else store.ads.unshift({id:"ad-"+Date.now(),title:PLANS[payDraft.plan][0],desc:"Quotation "+payDraft.ref+" paid & confirmed",status:"LIVE",ownerEmail:getBusinessEmail(),paid:true,publishedAt:Date.now(),expiresAt:Date.now()+30*24*60*60*1000});
-  store.save(); renderDash();
-  toast("Payment confirmed — placement is now LIVE");
-}
+function paySelect(i){payDraft={plan:i};renderDash();}
+function quotationIssued(){toast("Only an authorized Supabase admin can issue a quotation.");}
 function getBusinessEmail(){return (localStorage.getItem("bz_business_email")||"siseko@ilithafintech.co.za").trim().toLowerCase();}
 function saveBusinessEmail(){toast("Register or sign in to verify your business email across devices.");}
 function canPublishFreeFirstAd(email,ad){
@@ -1377,46 +1352,41 @@ function openPricing(){
     `<div class="banner gold"><b>Ilitha Biz is a business platform. Government and companies pay for advert slots via Quotation. Youth is always free.</b> Revenue collected by Siseko Cengcani Innovation.</div>`+
     PLANS.map(p=>`<div class="field-row"><div class="lbl"><b>${p[0]}</b><small>${p[2]}</small></div><b style="color:#0E5B4A;white-space:nowrap;font-size:.8rem">${p[1]}</b></div>`).join("")+
     `<div class="banner gold" style="margin-top:10px">💳 <b>Request Quotation (RFQ)</b> — pricing is set per quotation. VAT, bank details and refund rules appear ONLY on your official Quotation / Pro-forma Invoice.</div>
-    <button class="btn gold" onclick="closeModal();dashTab('pay')">Request Quotation (RFQ)</button>
+    <div id="publishedPricingBox"></div><button class="btn gold" onclick="closeModal();dashTab('pay')">Request Quotation (RFQ)</button>
     <div class="sub" style="margin-top:8px">EFT from your own banking app · Core access is always free</div>`);
+  loadPublishedPricing();
 }
+async function loadPublishedPricing(){const box=document.getElementById('publishedPricingBox');if(!box)return;try{const rows=await cloudRequest('/rest/v1/business_pricing_drafts?select=business_owner_id,product_key,product_label,proposed_price,currency,description,published_at&status=eq.published&order=published_at.desc');const latest=new Map();(rows||[]).forEach(r=>{const k=r.business_owner_id+'|'+r.product_key;if(!latest.has(k))latest.set(k,r);});const data=[...latest.values()];box.innerHTML=data.length?'<div class="section-title">Owner-approved pricing</div>'+data.map(r=>`<div class="field-row"><div class="lbl"><b>${esc(r.product_label)}</b><small>${esc(r.description||'')}${r.published_at?' · Updated '+new Date(r.published_at).toLocaleDateString():''}</small></div><b style="color:#0E5B4A">${esc(r.currency||'ZAR')} ${Number(r.proposed_price).toFixed(2)}</b></div>`).join(''):'';}catch(e){console.warn('Published pricing unavailable',e.message);}}
+
 
 /* ============================ COMPLIANCE ============================ */
 function renderCompliance(){
-  document.getElementById("condList").innerHTML=CONDITIONS.map((c,i)=>`
-    <div class="cond"><span class="n">${i+1}.</span><div><b>${c[0]}</b> — ${c[1]} <span class="tag">✓</span></div></div>`).join("");
-  document.getElementById("consentList").innerHTML=store.consents.length?store.consents.map((c,i)=>`
-    <div class="card" style="cursor:default">
-      <div class="row"><h3>${c.purpose}</h3></div>
-      <div class="sub">for ${c.recipient} · ${c.at}</div>
-      <div class="chips" style="padding-bottom:0">${c.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
-      <button class="btn out" onclick="withdraw(${i})">${t("withdraw")}</button>
-    </div>`).join(""):`<div class="sub">${t("no_consents")}</div>`;
-  document.getElementById("historyList").innerHTML=store.history.length?store.history.map(h=>`
-    <div class="card" style="cursor:default">
-      <div class="row"><h3>${h.job}</h3><span class="tag gold">${t("not_retained")}</span></div>
-      <div class="sub">${h.employer} · ${h.at} · <b style="font-family:monospace">${h.code}</b></div>
-      <div class="chips" style="padding-bottom:0">${h.fields.map(f=>`<span class="tag">${f.replace("_"," ")}</span>`).join("")}</div>
-    </div>`).join(""):`<div class="sub">${t("no_history")}</div>`;
-  document.getElementById("auditList").innerHTML=store.audit.length?store.audit.map(a=>`
-    <div class="log">[${a.at}] <b>${a.action}</b> — ${a.detail}</div>`).join(""):'<div class="sub">Empty</div>';
-  document.getElementById("tokenList").innerHTML=[
-    ["Phone number","PH",PROFILE.phone,maskPhone(PROFILE.phone,"strict")],
-    ["Email address","EM",PROFILE.email,maskEmail(PROFILE.email,"strict")],
-    ["ID number","ID",PROFILE.id,maskId(PROFILE.id,"strict")],
-    ["Full name","NM",PROFILE.name,maskName(PROFILE.name,"strict")]
-  ].map(([l,tag,v,masked])=>`
-    <div class="field-row"><div class="lbl"><b>${l}</b><small>${masked} → <b style="font-family:monospace;color:#0E5B4A">${fakeToken(tag,v)}</b></small></div><span class="tag">stateless</span></div>`).join("");
+  document.getElementById("condList").innerHTML=CONDITIONS.map((c,i)=>`<div class="cond"><span class="n">${i+1}.</span><div><b>${esc(c[0])}</b> — ${esc(c[1])} <span class="tag">✓</span></div></div>`).join("");
+  document.getElementById("consentList").innerHTML='<div class="sub">Loading cloud consent records…</div>';
+  document.getElementById("historyList").innerHTML='<div class="sub">Loading application history…</div>';
+  const localAudit=(store.audit||[]).filter(a=>!(a.action==='GRANT'||a.action==='SHARE'||a.action==='WITHDRAW')&&!/application for/i.test(a.detail||''));
+  document.getElementById("auditList").innerHTML=localAudit.length?localAudit.map(a=>`<div class="log">[${esc(a.at)}] <b>${esc(a.action)}</b> — ${esc(a.detail)}</div>`).join(""):'<div class="sub">No local non-application audit entries.</div>';
+  document.getElementById("tokenList").innerHTML=[["Phone number","PH",PROFILE.phone,maskPhone(PROFILE.phone,"strict")],["Email address","EM",PROFILE.email,maskEmail(PROFILE.email,"strict")],["ID number","ID",PROFILE.id,maskId(PROFILE.id,"strict")],["Full name","NM",PROFILE.name,maskName(PROFILE.name,"strict")]].map(([l,tag,v,masked])=>`<div class="field-row"><div class="lbl"><b>${esc(l)}</b><small>${esc(masked)} → <b style="font-family:monospace;color:#0E5B4A">${esc(fakeToken(tag,v))}</b></small></div><span class="tag">stateless</span></div>`).join("");
+  loadCloudApplicationCompliance();
 }
-function withdraw(i){
-  const c=store.consents[i];
-  store.audit.unshift({action:"WITHDRAW",detail:`Consent withdrawn — ${c.purpose}`,at:now()});
-  store.consents.splice(i,1);store.save();renderCompliance();
-  toast("Consent withdrawn and logged");
+async function loadCloudApplicationCompliance(){
+  const consentBox=document.getElementById('consentList'),historyBox=document.getElementById('historyList');if(!consentBox||!historyBox)return;
+  const session=getCloudSession();if(!session?.access_token){consentBox.innerHTML='<div class="banner">Sign in to view cloud consent records and application history.</div>';historyBox.innerHTML='<div class="sub">Sign in to view your application history.</div>';return;}
+  try{
+    const rows=await cloudRequest('/rest/v1/job_applications?select=id,application_code,status,consented_fields,consent_at,created_at,jobs(title,employer_name),job_application_events(id,event_type,event_data,created_at)&applicant_id=eq.'+encodeURIComponent(session.user.id)+'&order=created_at.desc',{token:session.access_token});
+    const apps=rows||[];applicationRecords=apps.concat(applicationRecords.filter(a=>a.applicant_id!==session.user.id));
+    consentBox.innerHTML=apps.filter(a=>a.status!=='withdrawn').map(a=>{const j=Array.isArray(a.jobs)?a.jobs[0]:a.jobs||{};return `<div class="card" style="cursor:default"><div class="row"><h3>Application for ${esc(j.title||'job')}</h3><span class="tag gold">Consent recorded</span></div><div class="sub">${esc(j.employer_name||'Employer')} · ${new Date(a.consent_at).toLocaleString()}</div><div class="chips">${(a.consented_fields||[]).map(f=>`<span class="tag">${esc(f.replaceAll('_',' '))}</span>`).join('')}</div><button class="btn out" onclick="withdrawCloudApplication('${esc(a.id)}')">${t('withdraw')}</button></div>`;}).join('')||`<div class="sub">${t('no_consents')} No active cloud application consents.</div>`;
+    historyBox.innerHTML=apps.map(a=>{const j=Array.isArray(a.jobs)?a.jobs[0]:a.jobs||{};return `<div class="card" style="cursor:default"><div class="row"><h3>${esc(j.title||'Job application')}</h3><span class="tag ${a.status==='withdrawn'?'grey':'gold'}">${esc(a.status)}</span></div><div class="sub">${esc(j.employer_name||'Employer')} · ${new Date(a.created_at).toLocaleString()} · <b style="font-family:monospace">${esc(a.application_code)}</b></div><div class="chips">${(a.consented_fields||[]).map(f=>`<span class="tag">${esc(f.replaceAll('_',' '))}</span>`).join('')}</div></div>`;}).join('')||`<div class="sub">${t('no_history')}</div>`;
+    const eventLines=apps.flatMap(a=>{const j=Array.isArray(a.jobs)?a.jobs[0]:a.jobs||{};return (a.job_application_events||[]).map(ev=>`<div class="log">[${new Date(ev.created_at).toLocaleString()}] <b>${esc(ev.event_type)}</b> — ${esc(j.title||'Job application')} · ${esc(JSON.stringify(ev.event_data))}</div>`);}).join('');
+    const audit=document.getElementById('auditList');if(audit)audit.innerHTML=eventLines+(audit.innerHTML.includes('No local non-application')?'':audit.innerHTML);
+  }catch(e){consentBox.innerHTML=`<div class="banner red">Could not load cloud consent records: ${esc(e.message)}</div>`;historyBox.innerHTML=`<div class="banner red">Could not load application history: ${esc(e.message)}</div>`;}
 }
-function exportData(){
-  const data={profile:PROFILE,consents:store.consents,sharedHistory:store.history.map(h=>({...h,retained:false})),auditLog:store.audit,payments:store.payments,documents:store.docs.map(d=>({type:docLabel(d),name:d.name,size:d.size,sharedWith:docActiveShares(d).map(s=>s.employer),encryptedOnDevice:true}))};
-  modal("Export my data (DSAR)",`<pre>${JSON.stringify(data,null,2)}</pre>`);
+async function exportData(){
+  const session=getCloudSession();let applications=[],payments=[];
+  try{if(session?.access_token){[applications,payments]=await Promise.all([cloudRequest('/rest/v1/job_applications?select=*,jobs(title,employer_name),job_application_events(*)&applicant_id=eq.'+encodeURIComponent(session.user.id),{token:session.access_token}),cloudRequest('/rest/v1/payment_records?select=*&order=created_at.desc',{token:session.access_token})]);}}
+  catch(e){toast('Cloud export could not be loaded: '+e.message);return;}
+  const data={profile:PROFILE,applications:applications||[],payments:payments||[],auditLog:store.audit,documents:store.docs.map(d=>({type:docLabel(d),name:d.name,size:d.size,sharedWith:docActiveShares(d).map(s=>s.employer),encryptedOnDevice:true}))};
+  modal("Export my data (DSAR)",`<pre>${esc(JSON.stringify(data,null,2))}</pre>`);
   store.audit.unshift({action:"ACCESS_EXPORT",detail:"Data subject access export generated",at:now()});store.save();
 }
 function confirmDelete(){
@@ -1623,7 +1593,7 @@ function renderVault(){
     </div>`;
   }).join(""):`<div class="sub">${esc(L10N("vault_empty","No documents yet. Upload your SA ID copy, CV, matric certificate or proof of address — it stays encrypted on this device."))}</div>`;
 }
-function toggleDocShare(id){
+async function toggleDocShare(id){
   const d=store.docs.find(x=>x.id===id); if(!d) return;
   const act=docActiveShares(d);
   if(act.length){
@@ -1633,7 +1603,9 @@ function toggleDocShare(id){
     toast("Share switched off · token revoked");
     return;
   }
-  const apps=store.applications||[];
+  if(!getCloudSession()?.access_token)return applicationNeedSignIn(()=>toggleDocShare(id));
+  await loadRemoteApplications();
+  const apps=applicationRecords.filter(a=>a.applicant_id===getCloudSession()?.user?.id).map(a=>{const j=Array.isArray(a.jobs)?a.jobs[0]:a.jobs||{};return {...a,job:j.title||"Job",employer:j.employer_name||"Employer",code:a.application_code};});
   if(!apps.length){ toast("Apply for a job first — then you can share a document with that employer"); return; }
   if(apps.length>1){
     modal(L10N("vault_choose_app","Share with which application?"),
@@ -1644,7 +1616,7 @@ function toggleDocShare(id){
 }
 function shareDocWith(id,appIdx){
   const d=store.docs.find(x=>x.id===id); if(!d) return;
-  const a=(store.applications||[])[appIdx]; if(!a) return;
+  const a=applicationRecords.filter(x=>x.applicant_id===getCloudSession()?.user?.id).map(x=>{const j=Array.isArray(x.jobs)?x.jobs[0]:x.jobs||{};return {...x,job:j.title||'Job',employer:j.employer_name||'Employer',code:x.application_code};})[appIdx]; if(!a) return;
   const until=Date.now()+7*24*3600*1000;
   const sh={id:"S"+Date.now().toString(36),employer:a.employer,jobTitle:a.job,code:a.code,at:Date.now(),until:until,token:fakeToken("DOC",id+a.employer),consent2At:null,revokedAt:null,fullWipedAt:null};
   d.shares=d.shares||[]; d.shares.unshift(sh);
@@ -1728,7 +1700,7 @@ const _save=store.save.bind(store);
 store.save=function(){ if(store.ads)localStorage.setItem("bz_ads",JSON.stringify(store.ads.filter(a=>a.status!=="LIVE"&&!a.databaseAd))); _save(); };
 renderLangBars(); setLang(LANG);
 renderDirectory();renderHomeAds();renderJobs();renderTalent();renderDash();renderCompliance();renderCoach();renderVault();
-loadSharedAds();
+loadPublicJobs();loadSharedAds();
 try{ vault.open().catch(function(){}); }catch(e){}
 window.addEventListener("blur",function(){ var p=document.getElementById("scr-docview"); if(p&&p.classList.contains("active")){ var dv=document.getElementById("docViewer"); if(dv) dv.classList.add("covered"); } });
 document.addEventListener("visibilitychange",function(){ var dv=document.getElementById("docViewer"); if(!dv) return; if(document.hidden){ dv.classList.add("covered"); } else { setTimeout(function(){ dv.classList.remove("covered"); },300); } });
@@ -1739,7 +1711,7 @@ let tradeBusinesses=[], tradeSelected=null, tradeCurrent=null, tradeInbox=[];
 function tradeSession(){return getCloudSession();}
 function tradeNeedSignIn(next){if(tradeSession()?.access_token)return true;tradeAfterAuth=next;modal('Sign in to Ilitha Biz',`<div class="banner">Create an Ilitha Biz account or sign in to send enquiries, receive quotes and manage orders. Your email stays private.</div><label class="sub">Email</label><input id="tradeAuthEmail" type="email" autocomplete="email" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:4px 0 10px"><label class="sub">Password</label><input id="tradeAuthPassword" type="password" minlength="8" autocomplete="current-password" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:4px 0 10px"><button class="btn" onclick="tradeAuth('login')">Sign in</button><button class="btn out" onclick="tradeAuth('signup')">Create account</button><div class="sub">Email confirmation may be required before your first sign-in.</div>`);return false;}
 let tradeAfterAuth=null;
-async function tradeAuth(mode){const email=(document.getElementById('tradeAuthEmail').value||'').trim().toLowerCase(),password=document.getElementById('tradeAuthPassword').value||'';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8){toast('Enter a valid email and password (8+ characters).');return;}try{const path=mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';const result=await cloudRequest(path,{method:'POST',body:JSON.stringify({email,password})});if(result?.access_token){localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));localStorage.setItem('bz_business_email',email);closeModal();toast('Signed in.');if(tradeAfterAuth){const fn=tradeAfterAuth;tradeAfterAuth=null;fn();}else tradeOpenWorkspace();}else{toast('Account created. Check your email to confirm, then sign in.');}}catch(e){toast(e.message||'Could not sign in.');}}
+async function tradeAuth(mode){const email=(document.getElementById('tradeAuthEmail').value||'').trim().toLowerCase(),password=document.getElementById('tradeAuthPassword').value||'';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8){toast('Enter a valid email and password (8+ characters).');return;}try{const path=mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';const result=await cloudRequest(path,{method:'POST',body:JSON.stringify({email,password})});if(result?.access_token){localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(result));localStorage.setItem('bz_business_email',email);closeModal();toast('Signed in.');if(applicationAfterAuth){const fn=applicationAfterAuth;applicationAfterAuth=null;fn();}else if(tradeAfterAuth){const fn=tradeAfterAuth;tradeAfterAuth=null;fn();}else tradeOpenWorkspace();}else{toast('Account created. Check your email to confirm, then sign in.');}}catch(e){toast(e.message||'Could not sign in.');}}
 async function tradeLoadDirectory(){try{const rows=await cloudRequest('/rest/v1/directory_businesses?select=*&order=published_at.desc');tradeBusinesses=(rows||[]).map(x=>({id:x.business_id,name:x.business_name,category:x.category||'Other',area:x.area_served||'',province:x.province||'',desc:x.description||'',services:x.services||[],hours:x.trading_hours||{},delivery:!!x.delivery_available,adId:x.advert_id,adTitle:x.advert_title,adDesc:x.advert_description,free:!!x.is_free_first,rating:Number(x.rating)||0,ratingCount:Number(x.rating_count)||0,publishedAt:x.published_at}));renderDirectory();}catch(e){console.warn('Directory database unavailable',e);tradeBusinesses=getPublishedBusinessAds().map(b=>({id:b.id,name:b.name,category:b.cat,area:b.location,province:b.province,desc:b.desc,services:[],hours:{},delivery:false,adId:b.id,adTitle:b.name,adDesc:b.desc,free:b.isFreeFirst,rating:0,ratingCount:0,publishedAt:b.publishedAt,legacy:true}));renderDirectory();}}
 function tradeOpenNow(hours){if(!hours||!Object.keys(hours).length)return false;const days=['sun','mon','tue','wed','thu','fri','sat'],d=days[new Date().getDay()],slot=hours[d]||hours[d.toUpperCase()]||hours[d[0].toUpperCase()+d.slice(1)];if(!slot)return false;const start=String(slot.open||'').split(':').map(Number),end=String(slot.close||'').split(':').map(Number);if(start.length<2||end.length<2)return false;const now=new Date(),m=now.getHours()*60+now.getMinutes();return m>=start[0]*60+start[1]&&m<end[0]*60+end[1];}
 function tradeOpenProfile(id){let b=tradeBusinesses.find(x=>String(x.id)===String(id));if(!b){const a=getPublishedBusinessAds().find(x=>String(x.id)===String(id));if(a)b={id:a.id,name:a.name,category:a.cat,area:a.location,province:a.province,desc:a.desc,services:[],hours:{},delivery:false,adId:a.id,adTitle:a.name,adDesc:a.desc,free:a.isFreeFirst,rating:0,ratingCount:0,legacy:true};}if(!b)return;tradeSelected=b;document.getElementById('bizDetail').innerHTML=`<div class="card" style="cursor:default"><div class="row"><h3>${esc(b.name)}</h3>${b.free?'<span class="tag">FREE advert</span>':''}</div><div class="sub">${esc(b.category)} · ${esc(b.area||b.province)}</div><div class="banner">Area served only — no home address is shown.</div><p style="line-height:1.6;margin:10px 0">${esc(b.desc||'Local business profile')}</p><div class="sub"><b>Services:</b> ${esc((b.services||[]).join(', ')||'See advert or enquire')}</div><div class="sub"><b>Trading hours:</b> ${esc(tradeHoursText(b.hours)||'Ask the business')}</div><div class="sub"><b>Delivery:</b> ${b.delivery?'Available':'Ask the business'}</div><div class="sub">★ ${b.rating.toFixed(1)} · ${b.ratingCount} ratings</div><div class="section-title">Advert / Promotion</div><b>${esc(b.adTitle||b.name)}</b><div class="sub">${esc(b.adDesc||b.desc)}</div><div class="banner">Masked. Consented. Your Data, Your Terms. Contact numbers are hidden unless both parties consent.</div></div><button class="btn" onclick="tradeStartEnquiry('${esc(b.id)}')">Send Enquiry</button><button class="btn gold" onclick="tradeStartEnquiry('${esc(b.id)}')">Request Quote</button><button class="btn out" onclick="go('directory')">← Directory</button>`;go('biz');}
@@ -1775,8 +1747,38 @@ function tradeInjectScreen(){if(document.getElementById('scr-trade'))return;cons
 tradeInjectScreen();
 const tradeOldLoadShared=loadSharedAds;loadSharedAds=async function(){await tradeOldLoadShared();await tradeLoadDirectory();};
 
+/* ============================ INTERNAL AI ADVISOR · OWNER REVIEW ============================ */
+function renderInternalAiAdvisorQueue(){
+  const body=document.getElementById('dashBody');if(!body)return;
+  if(!isCloudAdmin()){body.innerHTML='<div class="banner red">Owner app_metadata.role=admin is required to review internal AI proposals.</div>';return;}
+  const s=getCloudSession();body.innerHTML='<div class="spin"></div><div class="sub">Loading AI Advisor proposals…</div>';
+  Promise.all([
+    cloudRequest('/rest/v1/internal_ai_advisor_proposals?select=*&status=eq.pending_owner_approval&order=proposed_at.asc',{token:s?.access_token}),
+    cloudRequest('/rest/v1/internal_ai_advisor_audit?select=*&order=occurred_at.desc&limit=50',{token:s?.access_token})
+  ]).then(([proposals,audit])=>{
+    const items=proposals||[],events=audit||[];
+    body.innerHTML=`<div class="banner gold"><b>Internal AI Advisor · Owner approval only</b><br>This queue contains internal business proposals only. The AI Advisor has no login, Supabase user, patron-data reads, or approval/publishing authority. Nothing takes effect until the Owner approves.</div><div class="section-title">Pending proposals (${items.length})</div>${items.map(p=>`<div class="card" style="cursor:default"><div class="row"><h3>${esc(p.title)}</h3><span class="tag gold">${esc(p.proposal_type)} · pending</span></div><div class="sub">Proposed by ${esc(p.proposed_by)} · ${new Date(p.proposed_at).toLocaleString()}</div><div class="sub">${esc(p.rationale||'')}</div><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f6;border-radius:10px;padding:12px">${esc(JSON.stringify(p.proposal_data,null,2))}</pre><button class="btn" onclick="ownerApproveAiProposal('${esc(p.id)}')">Approve</button><button class="btn out" onclick="ownerRejectAiProposal('${esc(p.id)}')">Reject</button></div>`).join('')||'<div class="sub">No pending AI Advisor proposals.</div>'}<div class="section-title">Recent AI Advisor audit</div>${events.map(e=>`<div class="log">${new Date(e.occurred_at).toLocaleString()} · ${esc(e.event_type)} · ${esc(e.actor_type)}${e.actor_id?' · '+esc(e.actor_id):''} · proposal ${esc(e.proposal_id)} · ${esc(JSON.stringify(e.details||{}))}</div>`).join('')||'<div class="sub">No AI Advisor audit events yet.</div>'}`;
+  }).catch(e=>{body.innerHTML=`<div class="banner red">Could not load the internal AI approval queue: ${esc(e.message)}</div>`;});
+}
+async function ownerApproveAiProposal(id){if(!confirm('Approve this internal AI Advisor proposal?'))return;const note=prompt('Owner decision note (optional):','')||'';try{await cloudRequest('/rest/v1/rpc/owner_approve_internal_ai_advisor_proposal',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_proposal_id:id,p_decision_note:note})});toast('Approved. The Owner decision and time were recorded.');renderInternalAiAdvisorQueue();}catch(e){toast(e.message||'Owner approval failed.');}}
+async function ownerRejectAiProposal(id){const note=prompt('Reason for rejecting this proposal:','');if(note===null)return;try{await cloudRequest('/rest/v1/rpc/owner_reject_internal_ai_advisor_proposal',{method:'POST',token:getCloudSession()?.access_token,body:JSON.stringify({p_proposal_id:id,p_decision_note:note})});toast('Rejected. The Owner decision and time were recorded.');renderInternalAiAdvisorQueue();}catch(e){toast(e.message||'Owner rejection failed.');}}
+const aiAdvisorBaseRenderDash=renderDash;
+renderDash=function(){
+  const chips=document.querySelector('#scr-dash .chips');
+  if(chips){
+    if(isCloudAdmin()){
+      if(!document.getElementById('tabAiAdvisorQueue'))chips.insertAdjacentHTML('beforeend','<span class="chip" id="tabAiAdvisorQueue" onclick="dashTab(\'aiapprovals\')">AI Advisor approvals</span>');
+      document.getElementById('tabAiAdvisorQueue')?.classList.toggle('on',dashCur==='aiapprovals');
+    }else document.getElementById('tabAiAdvisorQueue')?.remove();
+  }
+  if(dashCur==='aiapprovals'){if(!isCloudAdmin()){dashCur='ads';aiAdvisorBaseRenderDash();return;}renderInternalAiAdvisorQueue();return;}
+  aiAdvisorBaseRenderDash();
+};
+const aiAdvisorBaseDashTab=dashTab;
+dashTab=function(c){if(c==='aiapprovals'){dashCur=c;document.querySelectorAll('#scr-dash .chips .chip').forEach(x=>x.classList.remove('on'));document.getElementById('tabAiAdvisorQueue')?.classList.add('on');renderDash();return;}aiAdvisorBaseDashTab(c);};
+
 renderDirectory();tradeInjectScreen();tradeLoadDirectory();renderDash();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6be10450b6873cc',t:'MTc5NzU5NTgxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6be10450b6873cc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
