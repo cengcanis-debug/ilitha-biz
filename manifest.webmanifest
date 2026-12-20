@@ -1,0 +1,9 @@
+{
+  "name": "Ilitha Biz",
+  "short_name": "Ilitha Biz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F6F4",
+  "theme_color": "#0E5B4A"
+}
