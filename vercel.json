@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/market-directory", "destination": "/index.html" }
+  ]
+}
